@@ -1,0 +1,139 @@
+import type { Content } from '@/lib/types'
+import { day, inr, todayIST } from '@/lib/format'
+import { feedItems } from '@/lib/feed'
+import { Feed } from './Feed'
+import { Moments } from './Gallery'
+import { ProgrammeIndex } from './ProgrammeIndex'
+import { QuickGive } from './QuickGive'
+import { Share } from './Share'
+import { More, Paras, Pic, Progress, To } from './ui'
+
+const Head = ({ title, text, className = '' }: { title: string; text?: string; className?: string }) => (
+  <div className={`mb-10 grid gap-4 md:mb-14 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-16 ${className}`}><h2 className="h-lg">{title}</h2>{text && <p className="lead max-w-[52ch] text-soft">{text}</p>}</div>
+)
+type S = (p: { c: Content }) => React.ReactNode
+
+const Campaign: S = ({ c }) => {
+  const k = c.campaigns.find((x) => x.status === 'active')
+  if (!k) return null
+  const facts = [['Age', k.age], ['Condition', k.condition], ['Treatment', k.treatment]].filter(([, v]) => v)
+  const share = <><p className="h-md mb-4 max-w-[24ch] font-[620]" style={{ fontStretch: '88%', lineHeight: 1.15 }}>Cannot give today? One share can reach the person who can.</p><Share dark path={`/children/${k.slug}`} text={`${k.headline}. ${k.goal ? `The treatment costs ${inr(k.goal)}. ` : ''}Please help, or pass this on.`} /></>
+  return (
+    <section className="band" aria-labelledby="campaign">
+      <div className="wrap">
+        <Head title={c.home.campaignTitle} text={c.home.campaignText} />
+        <div className="grid overflow-hidden rounded-3xl bg-mist lg:grid-cols-[1.12fr_1fr]">
+          <div className="flex flex-col">
+            <div className="relative min-h-[17rem] flex-1 sm:min-h-[26rem]"><Pic src={k.image} alt={k.imageAlt} sizes="(min-width:1024px) 55vw, 100vw" className="object-[50%_100%]" /></div>
+            <div className="on-dark bg-leaf p-6 text-white max-lg:hidden sm:px-10 sm:py-8">{share}</div>
+          </div>
+          <div className="flex flex-col p-6 sm:p-10">
+            <h3 id="campaign" className="h-lg !text-[clamp(1.9rem,3vw,2.7rem)]">{k.headline}</h3>
+            <p className="mt-4">{k.summary}</p>
+            <dl className="my-6 divide-y divide-leaf/15 border-y border-leaf/15">
+              {facts.map(([a, b]) => <div key={a} className="flex gap-4 py-2 pt-2.5"><dt className="w-28 shrink-0 text-soft">{a}</dt><dd className="font-medium">{b}</dd></div>)}
+            </dl>
+            <Progress c={k} />
+            <div className="mt-6"><QuickGive amounts={c.donate.amounts} campaign={k.slug} label={`Donate for ${k.name}`} /></div>
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2"><More href={`/children/${k.slug}`}>Read {k.name}&rsquo;s story</More></div>
+          </div>
+        </div>
+        <div className="on-dark mt-3 rounded-3xl bg-leaf p-6 text-white lg:hidden">{share}</div>
+      </div>
+    </section>
+  )
+}
+const Programmes: S = ({ c }) => c.programmes.length ? (
+  <section className="band border-t border-line"><div className="wrap"><Head title={c.home.programmesTitle} text={c.home.programmesText} /><ProgrammeIndex items={c.programmes} /></div></section>
+) : null
+
+const Founder: S = ({ c }) => (
+  <section className="on-dark relative isolate overflow-hidden bg-ribbon text-white">
+    {/* The awareness ribbon from the foundation's logo, drawn as one long loop behind the story. */}
+    <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 -z-10 size-full" aria-hidden><path d="M-80 720C340 620 640 420 820 210 930 80 1120 20 1190 130c80 125-90 220-250 160C700 200 560 40 500-120" fill="none" stroke="#fff" strokeOpacity=".07" strokeWidth="110" strokeLinecap="round" /></svg>
+    <div className="wrap grid items-center gap-10 py-16 lg:grid-cols-[.8fr_1.2fr] lg:gap-20 lg:py-28">
+      {c.home.founderImage && <div className="relative aspect-[4/5] overflow-hidden rounded-3xl max-lg:max-w-md"><Pic src={c.home.founderImage} alt={c.home.founderImageAlt} sizes="(min-width:1024px) 38vw, 90vw" className="object-[22%_50%]" /></div>}
+      <figure>
+        <blockquote className="h-lg font-[620] text-balance" style={{ fontStretch: '88%', lineHeight: 1.1 }}>&ldquo;{c.home.founderQuote}&rdquo;</blockquote>
+        <div className="lead mt-7 max-w-[56ch] space-y-4 text-white/85"><Paras>{c.home.founderText}</Paras></div>
+        <figcaption className="mt-7"><b className="text-xl">{c.home.founderName}</b><span className="block text-white/75">{c.home.founderRole}</span></figcaption>
+        {c.home.founderLinkLabel && <To href="/about" className="btn btn-line mt-7">{c.home.founderLinkLabel}</To>}
+      </figure>
+    </div>
+  </section>
+)
+const Process: S = ({ c }) => (
+  <section className="band"><div className="wrap">
+    <Head title={c.home.processTitle} text={c.home.processText} />
+    <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+      {c.home.processSteps.map((s: any, i: number) => (
+        <li key={i} className="border-t-[3px] border-leaf pt-5"><span className="text-[2.6rem] leading-none font-[650] text-ribbon" style={{ fontStretch: '80%' }} aria-hidden>{i + 1}</span><h3 className="mt-3 text-[1.4rem]">{s.title}</h3><p className="mt-2 text-soft">{s.text}</p></li>
+      ))}
+    </ol>
+    <More href="/ask-for-help" className="mt-10">Ask for help for a child</More>
+  </div></section>
+)
+const MomentsS: S = ({ c }) => {
+  const items = c.gallery.filter((g) => g.featured)
+  return items.length ? <section className="band bg-mist"><div className="wrap"><Head title={c.home.momentsTitle} text={c.home.momentsText} className={c.home.momentsText ? '' : 'lg:!grid-cols-1'} /><Moments items={items} /><More href="/media" className="mt-8">See all photos and videos</More></div></section> : null
+}
+const Social: S = ({ c }) => {
+  const items = feedItems(c, true).slice(0, 8)
+  return items.length ? (
+    <section className="band"><div className="wrap"><Head title={c.home.socialTitle} text={c.home.socialText} /><Feed items={items} />
+      <div className="mt-9 flex flex-wrap gap-x-8 gap-y-3">{c.site.instagram && <More href={c.site.instagram}>Follow on Instagram</More>}{c.site.youtube && <More href={c.site.youtube}>Subscribe on YouTube</More>}</div></div></section>
+  ) : null
+}
+const Events: S = ({ c }) => {
+  const items = c.events.filter((e) => e.date >= todayIST()).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 4)
+  return items.length ? <section className="band border-t border-line"><div className="wrap"><Head title={c.home.eventsTitle} /><EventList items={items} /></div></section> : null
+}
+export const EventList = ({ items }: { items: Content['events'] }) => (
+  <ul className="border-t border-line">{items.map((e) => (
+    <li key={e.id} className="border-b border-line"><To href={`/stories/${e.slug}`} className="group grid gap-2 py-6 sm:grid-cols-[13rem_1fr] sm:gap-8"><p className="font-semibold text-ribbon">{day(e.date)}{e.time && <span className="block font-normal text-soft">{e.time}</span>}</p><div><h3 className="h-md group-hover:text-ribbon">{e.title}</h3>{e.place && <p className="mt-1 text-soft">{e.place}</p>}{e.summary && <p className="mt-2">{e.summary}</p>}</div></To></li>
+  ))}</ul>
+)
+const Reviews: S = ({ c }) => c.reviews.length ? (
+  <section className="band bg-mist"><div className="wrap"><Head title={c.home.reviewsTitle} text={c.home.reviewsText} /><ReviewList items={c.reviews.slice(0, 6)} /><More href="/reviews" className="mt-8">Read more, or write your own</More></div></section>
+) : null
+export const ReviewList = ({ items }: { items: Content['reviews'] }) => (
+  <ul className="columns-1 gap-5 md:columns-2 lg:columns-3">{items.map((r) => (
+    <li key={r.id} className="mb-5 break-inside-avoid rounded-2xl bg-white p-7 ring-1 ring-line"><blockquote className="text-[1.2rem] leading-normal whitespace-pre-line">{r.text}</blockquote>
+      <p className="mt-5 flex items-center gap-3">{r.photo && <span className="relative size-11 overflow-hidden rounded-full"><Pic src={r.photo} sizes="44px" /></span>}<span className="leading-tight"><b className="block">{r.name}</b>{r.role && <span className="text-soft">{r.role}</span>}</span>{r.link && <a href={r.link} target="_blank" rel="noopener noreferrer" className="link ml-auto text-base">Original</a>}</p></li>
+  ))}</ul>
+)
+const News: S = ({ c }) => c.news.length ? <section className="band border-t border-line"><div className="wrap"><Head title={c.home.newsTitle} /><NewsList items={[...c.news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3)} /><More href="/stories" className="mt-9">All stories</More></div></section> : null
+export const NewsList = ({ items }: { items: Content['news'] }) => items.length === 1 ? (
+  <To href={`/stories/${items[0].slug}`} className="group grid items-center gap-8 lg:grid-cols-2 lg:gap-14"><div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-mist"><Pic src={items[0].image} alt={items[0].imageAlt} sizes="(min-width:1024px) 50vw, 100vw" /></div><div><p className="text-soft">{day(items[0].date)}</p><h3 className="h-lg mt-2 !text-[clamp(1.8rem,3vw,2.6rem)] group-hover:text-ribbon">{items[0].title}</h3><p className="lead mt-4">{items[0].summary}</p></div></To>
+) : (
+  <ul className="grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3">{items.map((n) => <li key={n.id}><To href={`/stories/${n.slug}`} className="group block"><div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-mist"><Pic src={n.image} alt={n.imageAlt} sizes="(min-width:1024px) 33vw, 100vw" /></div><p className="mt-4 text-soft">{day(n.date)}</p><h3 className="h-md mt-1 group-hover:text-ribbon">{n.title}</h3><p className="mt-2 text-soft">{n.summary}</p></To></li>)}</ul>
+)
+const Press: S = ({ c }) => c.press.length ? <section className="band border-t border-line"><div className="wrap"><Head title={c.home.pressTitle} /><PressList items={c.press.slice(0, 3)} /></div></section> : null
+export const PressList = ({ items }: { items: Content['press'] }) => (
+  <ul className="space-y-10">{items.map((p) => (
+    <li key={p.id} className="grid items-center gap-7 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
+      {p.image && <a href={p.link || p.image} target="_blank" rel="noopener noreferrer" aria-label={`Open the article: ${p.title}`} className="block bg-white p-3 shadow-[0_18px_50px_-22px_rgb(0_0_0/.5)] ring-1 ring-line"><span className="relative block aspect-[2/1]"><Pic src={p.image} alt={p.imageAlt} sizes="(min-width:1024px) 55vw, 100vw" className="!object-contain" /></span></a>}
+      <div><p className="font-semibold text-ribbon">{p.outlet}{p.date && <span className="font-normal text-soft">, {day(p.date)}</span>}</p><h3 className="h-md mt-1">{p.title}</h3><p className="mt-3 text-soft">{p.summary}</p>{p.link && <More href={p.link} className="mt-3">Read the article</More>}</div>
+    </li>
+  ))}</ul>
+)
+const Ways: S = ({ c }) => (
+  <section className="on-dark band bg-leaf text-white"><div className="wrap">
+    <h2 className="h-lg max-w-[18ch]">{c.home.waysTitle}</h2>
+    <ul className="mt-12 grid gap-x-14 md:grid-cols-2">{c.home.ways.map((w: any, i: number) => (
+      <li key={i} className="border-t border-white/25 py-7"><h3 className="h-md">{w.title}</h3><p className="mt-2 max-w-[48ch] text-white/80">{w.text}</p>{w.link && w.linkLabel && <To href={w.link} className="mt-4 inline-block font-semibold text-marigold underline underline-offset-4 hover:decoration-2">{w.linkLabel}</To>}</li>
+    ))}</ul>
+  </div></section>
+)
+export const Trust: S = ({ c }) => (
+  <section className="band"><div className="wrap grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+    <div><h2 className="h-lg">{c.home.trustTitle}</h2><p className="lead mt-5 max-w-[46ch] text-soft">{c.home.trustText}</p><More href="/transparency" className="mt-5">Papers and policies</More></div>
+    <Registrations c={c} />
+  </div></section>
+)
+export const Registrations: S = ({ c }) => (
+  <dl className="border-t border-line">{c.site.registrations.map((r: any, i: number) => (
+    <div key={i} className="border-b border-line py-5"><dt className="text-soft">{r.label}</dt><dd className="text-[1.45rem] leading-tight font-[640] break-words" style={{ fontStretch: '92%' }}>{r.value}</dd>{r.note && <dd className="mt-1 text-base text-soft">{r.note}</dd>}</div>
+  ))}</dl>
+)
+export const SECTIONS: Record<string, S> = { campaign: Campaign, programmes: Programmes, founder: Founder, process: Process, moments: MomentsS, social: Social, events: Events, reviews: Reviews, news: News, press: Press, ways: Ways, trust: Trust }

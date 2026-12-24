@@ -1,0 +1,21 @@
+# Render Blueprint for the backend. In Render: New > Blueprint > choose this repository.
+services:
+  - type: web
+    name: aigiri-backend
+    runtime: node
+    region: singapore # closest to Bengaluru
+    plan: free # sleeps after 15 quiet minutes. Change to "starter" before launch so the admin and donations never wait.
+    rootDir: backend
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: NODE_VERSION, value: "22" }
+      - { key: APP_SECRET, generateValue: true }
+      - { key: ADMIN_SETUP_KEY, generateValue: true }
+      - { key: REVALIDATE_SECRET, generateValue: true }
+      - { key: SITE_URL, sync: false }
+      - { key: DATABASE_URL, sync: false }
+      - { key: SUPABASE_URL, sync: false }
+      - { key: SUPABASE_SERVICE_ROLE_KEY, sync: false }

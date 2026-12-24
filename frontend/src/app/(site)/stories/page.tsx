@@ -1,0 +1,21 @@
+import type { Metadata } from 'next'
+import { EventList, NewsList, PressList } from '@/components/site/HomeSections'
+import { PageHead } from '@/components/site/ui'
+import { getContent } from '@/lib/content'
+import { todayIST } from '@/lib/format'
+
+export async function generateMetadata(): Promise<Metadata> { const { pages } = await getContent(); return { title: 'Stories', description: pages.storiesIntro } }
+export default async function Stories() {
+  const c = await getContent(), today = todayIST()
+  const soon = c.events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date)), past = c.events.filter((e) => e.date < today).sort((a, b) => b.date.localeCompare(a.date))
+  const block = 'wrap band border-b border-line last:border-0'
+  return (
+    <>
+      <PageHead title={c.pages.storiesTitle} intro={c.pages.storiesIntro} />
+      {soon.length > 0 && <section className={block}><h2 className="h-lg mb-10">Coming up</h2><EventList items={soon} /></section>}
+      {c.news.length > 0 && <section className={block}><h2 className="h-lg mb-10">News</h2><NewsList items={[...c.news].sort((a, b) => b.date.localeCompare(a.date))} /></section>}
+      {c.press.length > 0 && <section className={block}><h2 className="h-lg mb-10">In the press</h2><PressList items={c.press} /></section>}
+      {past.length > 0 && <section className={block}><h2 className="h-lg mb-10">Past events</h2><EventList items={past} /></section>}
+    </>
+  )
+}

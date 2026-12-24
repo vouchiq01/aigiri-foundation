@@ -1,0 +1,1055 @@
+{
+ "builtAt": 1798131874801,
+ "home": {
+  "heroTitle": "No child should lose the chance to live because of money.",
+  "heroText": "Aigiri Foundation stands beside families in Karnataka whose children need treatment they cannot pay for. We take one child at a time, and give that child everything we have.",
+  "heroImage": "/images/hero-child.webp",
+  "heroImageAlt": "A smiling woman with her arm around a little girl in a pink dress, beside a cow in a dim shed",
+  "heroPrimaryLabel": "Help Chirasvi",
+  "heroPrimaryLink": "/children/chirasvi",
+  "heroSecondaryLabel": "See what we do",
+  "heroSecondaryLink": "/programmes",
+  "sections": [
+   {
+    "key": "campaign",
+    "visible": true
+   },
+   {
+    "key": "programmes",
+    "visible": true
+   },
+   {
+    "key": "founder",
+    "visible": true
+   },
+   {
+    "key": "process",
+    "visible": true
+   },
+   {
+    "key": "moments",
+    "visible": true
+   },
+   {
+    "key": "social",
+    "visible": true
+   },
+   {
+    "key": "events",
+    "visible": true
+   },
+   {
+    "key": "reviews",
+    "visible": true
+   },
+   {
+    "key": "news",
+    "visible": false
+   },
+   {
+    "key": "press",
+    "visible": true
+   },
+   {
+    "key": "ways",
+    "visible": true
+   },
+   {
+    "key": "trust",
+    "visible": true
+   }
+  ],
+  "campaignTitle": "One child at a time",
+  "campaignText": "We run a single major campaign, so that no family has to compete for our attention. Right now, that child is Chirasvi.",
+  "programmesTitle": "Healing goes further than a hospital",
+  "programmesText": "Between campaigns we are in villages, classrooms, old-age homes, goshalas and fields.",
+  "founderQuote": "If I cannot take away their pain, what can I do to make their journey a little easier?",
+  "founderText": "In 2023, Rithiksha was diagnosed with breast cancer. While going through her own treatment she began to notice everyone else in the room: people fighting illness with no money left, children and elders with no one beside them.\n\nWhen life gave her a second chance, she chose not to live it for herself alone. That question became Aigiri Foundation.",
+  "founderName": "Rithiksha",
+  "founderRole": "Founder, Aigiri Foundation",
+  "founderImage": "/images/united-hospital.webp",
+  "founderImageAlt": "A smiling woman in a yellow and blue saree holding a bouquet of white flowers at United Hospital",
+  "founderLinkLabel": "Read the full story",
+  "processTitle": "How we decide which child to help",
+  "processText": "Every rupee is given in trust. Before a campaign begins, each request goes through the same checks.",
+  "processSteps": [
+   {
+    "text": "We raise funds only for children, and only for critical or life-saving treatment.",
+    "title": "The child is under 18"
+   },
+   {
+    "text": "Records, the diagnosis and the hospital’s estimate have to be submitted and verified.",
+    "title": "Medical papers are checked"
+   },
+   {
+    "text": "Income, assets and ability to pay are assessed, so help goes to those who truly cannot afford it.",
+    "title": "The family’s means are checked"
+   },
+   {
+    "text": "We do not start another while it is active. That child gets all of our time.",
+    "title": "One campaign begins"
+   }
+  ],
+  "momentsTitle": "Days we remember",
+  "momentsText": "",
+  "socialTitle": "Straight from our phones",
+  "socialText": "Videos and posts from the field, by our team and the people who stand with us.",
+  "reviewsTitle": "What people say",
+  "reviewsText": "",
+  "eventsTitle": "Come and join us",
+  "newsTitle": "Latest news",
+  "pressTitle": "In the press",
+  "waysTitle": "You can help without giving money too",
+  "ways": [
+   {
+    "link": "/blood-donors",
+    "text": "Government hospitals often call us for urgent blood. Tell us your group and area, and we will call when someone near you needs it.",
+    "title": "Give blood",
+    "linkLabel": "Join the blood donor list"
+   },
+   {
+    "link": "/get-involved",
+    "text": "Help at a health camp, teach a class, clean a goshala or carry a collection box.",
+    "title": "Give a day",
+    "linkLabel": "Volunteer with us"
+   },
+   {
+    "link": "/children/chirasvi",
+    "text": "One message in your family group can reach the person who is able to help.",
+    "title": "Share a child’s story",
+    "linkLabel": "Share Chirasvi’s story"
+   },
+   {
+    "link": "/ask-for-help",
+    "text": "If a family you know cannot pay for critical treatment, send us the details.",
+    "title": "Know a child who needs help?",
+    "linkLabel": "Ask for help"
+   }
+  ],
+  "trustTitle": "Registered and accountable",
+  "trustText": "Aigiri Foundation is a charitable organisation with provisional registration under the Income Tax Act. Eligible donations may qualify for deduction under Section 80G."
+ },
+ "about": {
+  "title": "It began with one question",
+  "intro": "Aigiri Foundation is a non-profit organisation in Bengaluru, committed to saving lives, improving access to healthcare and supporting families in need.",
+  "image": "/images/women-gathering.webp",
+  "imageAlt": "Five women in sarees smiling together at a community programme",
+  "storyTitle": "Rithiksha’s story",
+  "story": "I am Rithiksha, founder of Aigiri Foundation.\n\nIn 2023, my life took an unexpected turn when I was diagnosed with breast cancer. What followed was a journey that challenged me physically, emotionally and mentally. But while going through my own battle, I began to look beyond my personal experience, and noticed something much larger: the struggles of countless people around me.\n\nI saw people battling serious illnesses, facing financial difficulties, and struggling with the emotional, mental and physical weight of hardship. I saw elderly people and young children going through difficult situations without anyone beside them, not just for practical help, but sometimes simply for compassion, care and love.\n\nI realised I could never fully understand or take away another person’s pain. But I began asking myself a different question: **if I cannot take away their pain, what can I do to make their journey a little easier?**\n\nI began to believe that meaningful change doesn’t always have to start with something extraordinary. Sometimes it begins with awareness, education, compassion, and simply choosing to be there for someone who needs support.\n\nWhen life gave me a second chance, I didn’t want to live it only for myself. I wanted to stand beside people in vulnerable situations, to raise awareness, to support those in need, and to work towards a kinder, more compassionate world.\n\nAnd that is how Aigiri Foundation was born.",
+  "storyImage": "/images/calf-care.webp",
+  "storyImageAlt": "Two women crouching to feed a young calf by hand",
+  "storyQuote": "When we cannot change every person’s circumstances, we can still choose to make a difference in the lives we are able to reach.",
+  "vision": "A healthier, more compassionate, educated, environmentally responsible and empowered society, where vulnerable people receive support, communities have access to opportunity, and people recognise their responsibility towards one another, animals and the environment.",
+  "mission": "To serve communities through healthcare, education, social support, environmental protection, animal welfare and rural development, while building partnerships and mobilising resources to create meaningful and measurable impact.",
+  "focusTitle": "Where we put our energy",
+  "focus": [
+   {
+    "text": "Fundraising for critical cases such as bone marrow transplants, ECMO, lung transplants and advanced therapies for rare diseases like Spinal Muscular Atrophy.",
+    "title": "Life-saving treatment for children"
+   },
+   {
+    "text": "Programmes in rural areas that promote early detection and timely treatment.",
+    "title": "Cancer awareness"
+   },
+   {
+    "text": "Medical check-ups for communities that do not have easy access to a hospital.",
+    "title": "Free health camps"
+   },
+   {
+    "text": "Camps, and help for government hospitals with urgent blood requirements.",
+    "title": "Blood donation"
+   }
+  ],
+  "goalsTitle": "Working towards the UN Sustainable Development Goals",
+  "goalsText": "",
+  "goals": [
+   {
+    "title": "Good health and well-being",
+    "number": "3"
+   },
+   {
+    "title": "Quality education",
+    "number": "4"
+   },
+   {
+    "title": "Climate action",
+    "number": "13"
+   },
+   {
+    "title": "Life on land",
+    "number": "15"
+   }
+  ]
+ },
+ "pages": {
+  "programmesTitle": "What we do",
+  "programmesIntro": "Eight areas of work, one belief: healing begins with compassion.",
+  "campaignsTitle": "One child at a time",
+  "campaignsIntro": "Each of these children needed treatment far beyond what their family could pay. We take up one major campaign at a time, after checking the medical papers and the family’s situation.",
+  "storiesTitle": "Stories",
+  "storiesIntro": "News from the field, events you can join, and what the papers wrote.",
+  "mediaTitle": "Photos and videos",
+  "mediaIntro": "From villages, classrooms, goshalas and streets across Karnataka.",
+  "involvedTitle": "Get involved",
+  "involvedIntro": "Time, blood, skills or a shared message: every kind of help reaches someone.",
+  "contactTitle": "Talk to us",
+  "contactIntro": "WhatsApp is the fastest way to reach us.",
+  "reviewsTitle": "What people say",
+  "reviewsIntro": "Have you volunteered with us, donated, or been helped? Tell others in your own words.",
+  "helpTitle": "Ask for help for a child",
+  "helpIntro": "If your child, or a child you know, needs critical treatment the family cannot afford, tell us here. Please read these points first.",
+  "helpRules": [
+   {
+    "text": "We cannot take fundraising requests for adults, or for anything other than medical treatment.",
+    "title": "Children under 18 only"
+   },
+   {
+    "text": "Serious conditions and life-saving care.",
+    "title": "Critical treatment only"
+   },
+   {
+    "text": "Medical records, the hospital’s estimate and the family’s financial details have to be verified.",
+    "title": "Papers will be needed"
+   },
+   {
+    "text": "We cannot start a new major campaign while another is active, and sending a request does not guarantee support. Every case is considered on its own.",
+    "title": "One campaign at a time"
+   }
+  ],
+  "bloodTitle": "Become a blood donor",
+  "bloodIntro": "We help government hospitals meet urgent blood requirements. Leave your blood group and area, and we will call you only when someone nearby needs it.",
+  "volunteerTitle": "Volunteer with us",
+  "volunteerIntro": "Tell us a little about yourself and we will get in touch before the next activity."
+ },
+ "donate": {
+  "title": "Give a child a chance",
+  "intro": "Your donation goes to treatment for children and to our work in health, education, animal welfare and nature.",
+  "image": "/images/campaign-volunteers.webp",
+  "imageAlt": "A group of young volunteers in white T-shirts holding up donation boxes on a street",
+  "amounts": [
+   {
+    "note": "",
+    "value": 500
+   },
+   {
+    "note": "",
+    "value": 1000
+   },
+   {
+    "note": "",
+    "value": 2000
+   },
+   {
+    "note": "",
+    "value": 5000
+   }
+  ],
+  "upiId": "MAB.037349031260089@AXISBANK",
+  "upiName": "AIGIRI FOUNDATION",
+  "bankName": "",
+  "accountName": "",
+  "accountNumber": "",
+  "ifsc": "",
+  "taxNote": "Aigiri Foundation has provisional approval under Section 80G of the Income Tax Act. Eligible donations may qualify for a deduction, subject to the conditions and limits of the Act. Please give accurate details, including your PAN, and keep your receipt.",
+  "refundNote": "Donations cannot be refunded or cancelled once received.",
+  "foreignNote": "Donating from outside India? Please message us first, so we can tell you what the law allows.",
+  "showDonors": true
+ },
+ "site": {
+  "name": "Aigiri Foundation",
+  "nameLocal": "ಐಗಿರಿ ಸಂಸ್ಥೆ",
+  "tagline": "Healing Lives, Healing Earth",
+  "logo": "/images/emblem.webp",
+  "logoFull": "/images/logo-full.webp",
+  "about": "We raise funds for children whose families cannot pay for life-saving treatment, and work in healthcare, education, elder care, animal welfare and nature across Karnataka.",
+  "phone": "+91 86600 28048",
+  "whatsapp": "918660028048",
+  "email": "aigirifoundation.org@gmail.com",
+  "address": "Aigiri Foundation, Kengeri, Bengaluru, Karnataka 560060",
+  "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kengeri+Bengaluru+560060",
+  "instagram": "https://www.instagram.com/aigiri_foundation/",
+  "youtube": "",
+  "facebook": "",
+  "noticeOn": true,
+  "noticeText": "Chirasvi, a baby with SMA Type 1, needs treatment now.",
+  "noticeLinkLabel": "Help her",
+  "noticeLink": "/children/chirasvi",
+  "registrations": [
+   {
+    "note": "",
+    "label": "PAN",
+    "value": "AAMTA5680J"
+   },
+   {
+    "note": "Dated 19 August 2026. Valid for tax years 2026–27 to 2028–29.",
+    "label": "12AB (provisional registration)",
+    "value": "AAMTA5680JE20261"
+   },
+   {
+    "note": "Dated 19 August 2026. Valid for tax years 2026–27 to 2028–29.",
+    "label": "80G (provisional approval)",
+    "value": "AAMTA5680JF20261"
+   }
+  ],
+  "seoTitle": "Aigiri Foundation, Bengaluru: helping children get life-saving treatment",
+  "seoText": "Aigiri Foundation raises funds for children who need critical medical treatment, and runs health camps, education, elder care, animal welfare and tree planting across Karnataka.",
+  "shareImage": "/images/hero-child.webp"
+ },
+ "menu": {
+  "header": [
+   {
+    "href": "/children",
+    "label": "Children"
+   },
+   {
+    "href": "/programmes",
+    "label": "What we do"
+   },
+   {
+    "href": "/about",
+    "label": "About"
+   },
+   {
+    "href": "/media",
+    "label": "Photos and videos"
+   },
+   {
+    "href": "/stories",
+    "label": "Stories"
+   },
+   {
+    "href": "/get-involved",
+    "label": "Get involved"
+   }
+  ],
+  "donateLabel": "Donate",
+  "donateLink": "/donate",
+  "footer": [
+   {
+    "href": "/children",
+    "label": "Children's campaigns"
+   },
+   {
+    "href": "/programmes",
+    "label": "What we do"
+   },
+   {
+    "href": "/about",
+    "label": "About us"
+   },
+   {
+    "href": "/ask-for-help",
+    "label": "Ask for help for a child"
+   },
+   {
+    "href": "/blood-donors",
+    "label": "Become a blood donor"
+   },
+   {
+    "href": "/get-involved",
+    "label": "Volunteer"
+   },
+   {
+    "href": "/reviews",
+    "label": "Reviews"
+   },
+   {
+    "href": "/transparency",
+    "label": "Transparency"
+   },
+   {
+    "href": "/contact",
+    "label": "Contact"
+   }
+  ],
+  "legal": [
+   {
+    "href": "/privacy",
+    "label": "Privacy policy"
+   },
+   {
+    "href": "/refunds",
+    "label": "Refunds and cancellations"
+   }
+  ]
+ },
+ "theme": {
+  "leaf": "#12382b",
+  "marigold": "#f5a524",
+  "ribbon": "#51318f",
+  "mist": "#eef4ea"
+ },
+ "campaigns": [
+  {
+   "name": "Chirasvi",
+   "headline": "Chirasvi needs treatment for SMA Type 1",
+   "summary": "Chirasvi is a baby girl with Spinal Muscular Atrophy Type 1, a rare genetic condition that weakens the muscles a child needs to move, swallow and breathe. Her treatment costs around ₹11 crore.",
+   "status": "active",
+   "age": "4 months (December 2026)",
+   "condition": "Spinal Muscular Atrophy, Type 1",
+   "treatment": "Specialised SMA treatment",
+   "place": "Karnataka",
+   "image": "/images/chirasvi-visit.webp",
+   "imageAlt": "Two women sitting on the floor of a home, talking closely, during the Save Chirasvi campaign",
+   "goal": 110000000,
+   "raisedAsOf": "",
+   "story": "Spinal Muscular Atrophy (SMA) is a rare genetic disease. In Type 1, the most serious form, a baby’s muscles grow weaker from the first months of life. Treatment works best when it is given early.\n\nThe treatment Chirasvi needs costs around **₹11 crore**. No ordinary family can find that amount alone.\n\nWe met Chirasvi’s family in November 2026 and began the #SaveChirasvi campaign. Since then people across Karnataka have come forward: neighbours, students, shopkeepers and Kannada creators who collected on the streets and brought the money to us.\n\nIf you can give, please give. If you cannot, share her story with one person who might.",
+   "updates": [
+    {
+     "date": "2026-11-24",
+     "text": "We visited the family and shared the first part of Chirasvi’s story.",
+     "image": "",
+     "title": "The #SaveChirasvi campaign begins"
+    }
+   ],
+   "documents": [],
+   "id": "10daefd8-080c-40b9-99a7-8eba080bb18a",
+   "slug": "chirasvi",
+   "raised": null,
+   "onlineDonors": 0
+  },
+  {
+   "name": "Mokshagna",
+   "headline": "Standing with Baby Mokshagna",
+   "summary": "Mokshagna was diagnosed with SMA Type 1 as a baby. His treatment, a Zolgensma injection, costs around ₹9 crore. Our volunteers went from street to street to collect for him.",
+   "status": "past",
+   "age": "5 months (April 2026)",
+   "condition": "Spinal Muscular Atrophy, Type 1",
+   "treatment": "Zolgensma gene therapy",
+   "place": "Karnataka",
+   "image": "/images/bidar-team.webp",
+   "imageAlt": "A row of volunteers standing outside an office in Bidar with a donation box",
+   "goal": 90000000,
+   "raisedAsOf": "2026-05-09",
+   "story": "Baby Mokshagna was diagnosed with Spinal Muscular Atrophy Type 1. The treatment that could help him, Zolgensma, costs around **₹9 crore**.\n\nOur volunteers spent days in Bidar and Bengaluru with collection boxes, stopping at markets, offices and temples. By 9 May 2026, on the eleventh day in Bidar, the total raised for his treatment had reached **₹1 crore 80 lakh**.\n\nThank you to everyone who stopped, listened and gave.",
+   "updates": [
+    {
+     "date": "2026-05-09",
+     "text": "Day 11. The total raised for Mokshagna’s treatment stands at ₹1 crore 80 lakh.",
+     "image": "",
+     "title": "Last day in Bidar"
+    }
+   ],
+   "documents": [],
+   "id": "cf64ee54-b5a9-41f7-beac-484dd527e1be",
+   "slug": "mokshagna",
+   "raised": 18000000,
+   "onlineDonors": 0
+  }
+ ],
+ "programmes": [
+  {
+   "title": "Treatment for children",
+   "summary": "Turning collective compassion into life-saving support for children who need it most.",
+   "image": "/images/campaign-volunteers.webp",
+   "imageAlt": "Young volunteers in white T-shirts holding donation boxes on a street",
+   "focus": "Helping children under 18 get critical treatment their families cannot afford.",
+   "body": "We support children from financially disadvantaged families who need highly specialised and expensive treatment that is not readily available through government hospitals.\n\nTo make sure help reaches those who genuinely need it, every request goes through medical, financial and document checks. We take up only one major campaign at a time.",
+   "initiatives": [
+    "Bone marrow transplants",
+    "ECMO",
+    "Lung transplants",
+    "Advanced therapies for rare diseases such as Spinal Muscular Atrophy (SMA)"
+   ],
+   "quote": "Financial limitations should never stand in the way of a child’s chance to live.",
+   "photos": [
+    {
+     "image": "/images/street-collection.webp",
+     "imageAlt": "Volunteers with a donation box outside a clothes stall"
+    },
+    {
+     "image": "/images/campaign-vidhana-soudha.webp",
+     "imageAlt": "A volunteer holding a donation box in front of Vidhana Soudha"
+    },
+    {
+     "image": "/images/campaign-women.webp",
+     "imageAlt": "Three women holding donation boxes under a decorated tent"
+    }
+   ],
+   "ctaLabel": "See the children",
+   "ctaLink": "/children",
+   "id": "35016a49-775f-420a-ab33-9ba16e95c38f",
+   "slug": "fundraising-for-children"
+  },
+  {
+   "title": "Healthcare and medical support",
+   "summary": "Health camps, medical awareness and support for urgent treatment.",
+   "image": "/images/cpr-training.webp",
+   "imageAlt": "A nurse guiding a young man as he practises CPR on a training dummy",
+   "focus": "Making healthcare and health information more accessible to rural and underserved communities.",
+   "body": "Our objective is not only to help when illness occurs, but to promote prevention, early awareness, healthy habits and timely access to care.\n\nAll medical programmes are run with qualified healthcare professionals.",
+   "initiatives": [
+    "Rural health camps and free screenings",
+    "Cancer awareness and early detection",
+    "HIV/AIDS awareness, prevention and reducing stigma",
+    "Health, hygiene and nutrition awareness",
+    "Hygiene kits for rural communities and government school students",
+    "Medical assistance for deserving families",
+    "Referrals to the right medical services",
+    "Menstrual hygiene awareness"
+   ],
+   "quote": "",
+   "photos": [
+    {
+     "image": "/images/cpr-practice.webp",
+     "imageAlt": "A nurse teaching a woman CPR on a training dummy"
+    },
+    {
+     "image": "/images/cancer-bus.webp",
+     "imageAlt": "Two women beside a cancer awareness bus in a village"
+    },
+    {
+     "image": "/images/hospital-visit.webp",
+     "imageAlt": "Visitors speaking with a patient in a hospital room"
+    }
+   ],
+   "ctaLabel": "Donate",
+   "ctaLink": "/donate",
+   "id": "901d378c-5cd7-4673-b580-4698acfcdf2b",
+   "slug": "healthcare"
+  },
+  {
+   "title": "Health and blood donation camps",
+   "summary": "Bringing check-ups, medical guidance and blood donation to villages.",
+   "image": "/images/blood-camp.webp",
+   "imageAlt": "Organisers and guests on stage at a blood donation camp",
+   "focus": "Bringing essential healthcare closer to communities that do not have easy access to it.",
+   "body": "Our free health camps give villagers basic check-ups, medical consultations and guidance on regular health monitoring.\n\nPeople learn the early warning signs of cancer and heart attacks, and why it matters to see a doctor in time. Chest discomfort, shortness of breath, sweating, nausea, or pain spreading to the arm, shoulder, back, neck or jaw should never be ignored.\n\nAlongside, the blood donation camp helps keep blood available for surgeries, treatment and emergencies.",
+   "initiatives": [
+    "Basic health check-ups",
+    "Consultations with doctors",
+    "Awareness of cancer and heart attack warning signs",
+    "Voluntary blood donation",
+    "Guidance on nutrition, hygiene and avoiding tobacco"
+   ],
+   "quote": "",
+   "photos": [
+    {
+     "image": "/images/blood-camp-volunteers.webp",
+     "imageAlt": "Medical students and volunteers holding saplings at a blood donation camp"
+    },
+    {
+     "image": "/images/health-camp-thanks.webp",
+     "imageAlt": "Two women presenting a book to a man at a health camp"
+    },
+    {
+     "image": "/images/village-camp.webp",
+     "imageAlt": "A large group photo on stage after a village camp"
+    }
+   ],
+   "ctaLabel": "Become a blood donor",
+   "ctaLink": "/blood-donors",
+   "id": "6c4e1bf2-c5ac-4759-bff3-116d59ad78b8",
+   "slug": "health-and-blood-camps"
+  },
+  {
+   "title": "Education and child development",
+   "summary": "Supporting students through knowledge, life skills, values and personal development.",
+   "image": "/images/school-session.webp",
+   "imageAlt": "Two women in sarees speaking to a classroom of girls in uniform",
+   "focus": "Helping children grow with knowledge, good health and strong values.",
+   "body": "We visit schools to talk with students about health, hygiene and life skills, and bring hygiene kits and learning materials to government schools.\n\nDuring the summer holidays our shibiras give children a place to learn, reflect and grow together.",
+   "initiatives": [
+    "Health education for children and adolescents",
+    "Hygiene kits and educational material for government school students",
+    "Awareness of menstrual and personal hygiene",
+    "Life skills, values and personal development",
+    "Summer shibiras"
+   ],
+   "quote": "True education is not only about gaining knowledge, but also about learning to care, serve, and give back to society.",
+   "photos": [
+    {
+     "image": "/images/students-tree.webp",
+     "imageAlt": "Dozens of students sitting together under a large tree"
+    },
+    {
+     "image": "/images/school-class.webp",
+     "imageAlt": "Students in uniform listening in a classroom"
+    }
+   ],
+   "ctaLabel": "Volunteer to teach",
+   "ctaLink": "/get-involved",
+   "id": "a7d322dc-44f9-48a1-81a9-571d288413b8",
+   "slug": "education"
+  },
+  {
+   "title": "Elderly and vulnerable people",
+   "summary": "Practical, compassionate support so that no one is left alone.",
+   "image": "/images/elder-felicitation.webp",
+   "imageAlt": "Two elders in white seated beside a young woman holding a sapling and a certificate",
+   "focus": "Supporting dignity, care and basic well-being.",
+   "body": "Many elderly and vulnerable people need more than financial help. We work with communities and institutions to offer practical support, and company.",
+   "initiatives": [
+    "Assistance to old-age homes",
+    "Food and essential needs",
+    "Medical assistance",
+    "Distribution of basic necessities",
+    "Volunteer visits",
+    "Emotional and social support"
+   ],
+   "quote": "",
+   "photos": [
+    {
+     "image": "/images/elder-blessing.webp",
+     "imageAlt": "An elder being honoured with a traditional turban at a ceremony"
+    }
+   ],
+   "ctaLabel": "Visit with us",
+   "ctaLink": "/get-involved",
+   "id": "c054c1d2-40e0-419c-a335-ee8c0b9267ec",
+   "slug": "elder-care"
+  },
+  {
+   "title": "Yoga and Bhagavad Gita shibiras",
+   "summary": "Summer camps focused on values, discipline, character and calm.",
+   "image": "/images/yoga-students.webp",
+   "imageAlt": "Rows of students stretching on yoga mats in a stone courtyard",
+   "focus": "A healthy body, a peaceful mind and a strong character.",
+   "body": "## Bhagavad Gita shibira\n\nThe Gita teaches us to face challenges with courage, stay focused on our responsibilities and keep a balanced mind. Meeting these ideas early helps children build honesty, humility and inner strength.\n\n## Yoga shibira\n\nParticipants learn basic yoga, breathing, stretching and relaxation under proper guidance. Regular practice builds concentration, flexibility and calm.\n\nInstead of spending the whole vacation on screens, students get to learn, reflect and grow.",
+   "initiatives": [],
+   "quote": "",
+   "photos": [
+    {
+     "image": "/images/gita-shibira.webp",
+     "imageAlt": "Women and children seated in a hall during a Gita session"
+    },
+    {
+     "image": "/images/yoga-practice.webp",
+     "imageAlt": "A yoga session under a tree beside a painted wall"
+    },
+    {
+     "image": "/images/shibira-group.webp",
+     "imageAlt": "Women and children gathered around a rangoli in a courtyard"
+    }
+   ],
+   "ctaLabel": "Ask about the next shibira",
+   "ctaLink": "/contact",
+   "id": "19b345e7-4aee-4b74-9a0e-c67454ad8004",
+   "slug": "yoga-and-gita"
+  },
+  {
+   "title": "Animal welfare",
+   "summary": "Cow adoption, goshala seva, and a voice for animals.",
+   "image": "/images/calf-hug.webp",
+   "imageAlt": "A man and a woman crouching with their arms around a brown calf",
+   "focus": "Protecting living beings and teaching compassion towards them.",
+   "body": "Animals cannot speak for themselves when they face cruelty or neglect. Through peaceful protests and awareness campaigns we ask people to look at animals with kindness and respect.\n\n## Cow adoption and goshala seva\n\nWe bring young people to goshalas to clean, feed and care for cows. It teaches hygiene, teamwork and serving without expecting anything in return.",
+   "initiatives": [
+    "Cow adoption",
+    "Goshala cleaning with students",
+    "Peaceful awareness campaigns"
+   ],
+   "quote": "",
+   "photos": [
+    {
+     "image": "/images/goshala-cleaning.webp",
+     "imageAlt": "A woman cleaning the floor of a cow shed"
+    },
+    {
+     "image": "/images/goshala-team.webp",
+     "imageAlt": "Volunteers lined up outside a building after cleaning a goshala"
+    },
+    {
+     "image": "/images/animal-voice.webp",
+     "imageAlt": "A woman and a girl holding animal welfare posters"
+    },
+    {
+     "image": "/images/cow-rest.webp",
+     "imageAlt": "A woman stroking a resting calf"
+    }
+   ],
+   "ctaLabel": "Join a goshala day",
+   "ctaLink": "/get-involved",
+   "id": "57cd4ae6-067e-44ef-aed0-a3dec0343bd8",
+   "slug": "animal-welfare"
+  },
+  {
+   "title": "Protecting nature",
+   "summary": "Planting trees, and looking after them until they stand on their own.",
+   "image": "/images/tree-planting.webp",
+   "imageAlt": "Five people planting a sapling in red soil",
+   "focus": "Building a greener, healthier environment together.",
+   "body": "Planting a tree takes only a few minutes, but its benefits can last for generations: cleaner air, shade, healthier soil and a home for other life.\n\nOur drives are not just about planting saplings. They are about nurturing them, and teaching children responsibility, teamwork and respect for nature.",
+   "initiatives": [
+    "Tree plantation drives",
+    "Caring for saplings after planting",
+    "Activities with students"
+   ],
+   "quote": "",
+   "photos": [
+    {
+     "image": "/images/tree-watering.webp",
+     "imageAlt": "People watering a new sapling from a clay pot"
+    },
+    {
+     "image": "/images/tree-drive.webp",
+     "imageAlt": "A group holding a banner on a village road during a plantation drive"
+    },
+    {
+     "image": "/images/tree-team.webp",
+     "imageAlt": "Volunteers standing on grass under young trees"
+    }
+   ],
+   "ctaLabel": "Plant with us",
+   "ctaLink": "/get-involved",
+   "id": "86be8d8a-092b-476f-84c9-e2e9edc5c732",
+   "slug": "environment"
+  }
+ ],
+ "gallery": [
+  {
+   "image": "/images/students-tree.webp",
+   "caption": "Shibira under the big tree",
+   "imageAlt": "Dozens of students sitting together under a large tree",
+   "category": "children",
+   "featured": true,
+   "id": "b800428f-82aa-427b-b55d-8d738ab72944",
+   "slug": "students-tree"
+  },
+  {
+   "image": "/images/calf-care.webp",
+   "caption": "A quiet morning at the goshala",
+   "imageAlt": "Two women feeding a young calf by hand",
+   "category": "animals",
+   "featured": true,
+   "id": "2bbae8ec-ba0f-4eac-b156-e15f484c9289",
+   "slug": "calf-care"
+  },
+  {
+   "image": "/images/campaign-volunteers.webp",
+   "caption": "Collecting for a child’s treatment",
+   "imageAlt": "Young volunteers holding donation boxes on a street",
+   "category": "health",
+   "featured": true,
+   "id": "dcccd988-ccae-488b-b0ed-de944f57a75f",
+   "slug": "campaign-volunteers"
+  },
+  {
+   "image": "/images/tree-watering.webp",
+   "caption": "The first drink of water",
+   "imageAlt": "People watering a new sapling from a clay pot",
+   "category": "earth",
+   "featured": true,
+   "id": "2eb641b1-9228-436e-9a07-278dd7d749d8",
+   "slug": "tree-watering"
+  },
+  {
+   "image": "/images/yoga-students.webp",
+   "caption": "Yoga camp",
+   "imageAlt": "Rows of students stretching on yoga mats",
+   "category": "values",
+   "featured": true,
+   "id": "762ec38b-0b75-4908-a452-c9643d1d05d1",
+   "slug": "yoga-students"
+  },
+  {
+   "image": "/images/cpr-practice.webp",
+   "caption": "Learning CPR",
+   "imageAlt": "A nurse teaching a woman CPR on a training dummy",
+   "category": "health",
+   "featured": true,
+   "id": "72ec856a-af0a-4306-86bb-8d0376a6c7ed",
+   "slug": "cpr-practice"
+  },
+  {
+   "image": "/images/animal-child.webp",
+   "caption": "Speaking up for animals",
+   "imageAlt": "A woman smiling at a girl while both hold animal welfare posters",
+   "category": "animals",
+   "featured": true,
+   "id": "40cd5372-2d1f-4f64-9ebd-c2cfc6d5af59",
+   "slug": "animal-child"
+  },
+  {
+   "image": "/images/shibira-group.webp",
+   "caption": "Shibira gathering",
+   "imageAlt": "Women and children gathered around a rangoli in a courtyard",
+   "category": "values",
+   "featured": true,
+   "id": "f83c8178-2756-4d3f-a75f-da3c3b05f32c",
+   "slug": "shibira-group"
+  },
+  {
+   "image": "/images/goshala-children.webp",
+   "caption": "Meeting the cows",
+   "imageAlt": "A woman and a small girl in a cow shed",
+   "category": "animals",
+   "featured": false,
+   "id": "046402aa-f2c4-43b1-80cb-bc3b68cc6ad2",
+   "slug": "goshala-children"
+  },
+  {
+   "image": "/images/school-class.webp",
+   "caption": "In the classroom",
+   "imageAlt": "Students in uniform listening to two speakers",
+   "category": "children",
+   "featured": false,
+   "id": "40c1d2a8-8ff5-4e47-b7ab-eea33346a2f6",
+   "slug": "school-class"
+  },
+  {
+   "image": "/images/cow-embrace.webp",
+   "caption": "Trust",
+   "imageAlt": "A cow resting its head on a woman’s shoulder",
+   "category": "animals",
+   "featured": false,
+   "id": "8e9ff7b5-0156-4ffb-a665-e1fa5ce084a3",
+   "slug": "cow-embrace"
+  },
+  {
+   "image": "/images/goshala-seva.webp",
+   "caption": "Goshala seva",
+   "imageAlt": "Two women sweeping the ground outside a goshala",
+   "category": "animals",
+   "featured": false,
+   "id": "4184f4b2-eea6-4b65-93c2-416735748bd8",
+   "slug": "goshala-seva"
+  },
+  {
+   "image": "/images/goshala-family.webp",
+   "caption": "Families at the goshala",
+   "imageAlt": "A family group standing in a cow shelter",
+   "category": "animals",
+   "featured": false,
+   "id": "95004fd6-22ee-4186-9ea2-d39e69e265a8",
+   "slug": "goshala-family"
+  },
+  {
+   "image": "/images/goshala-feeding.webp",
+   "caption": "Feeding time",
+   "imageAlt": "A volunteer feeding a calf under a tin roof",
+   "category": "animals",
+   "featured": false,
+   "id": "ea8b7390-654e-4428-aa9c-807a10bde873",
+   "slug": "goshala-feeding"
+  },
+  {
+   "image": "/images/blood-camp-volunteers.webp",
+   "caption": "Blood donation camp",
+   "imageAlt": "Medical students and volunteers holding saplings",
+   "category": "health",
+   "featured": false,
+   "id": "5b50caa4-31a0-4c6a-a018-deaa36cda627",
+   "slug": "blood-camp-volunteers"
+  },
+  {
+   "image": "/images/cancer-bus.webp",
+   "caption": "Cancer awareness in the village",
+   "imageAlt": "Two women beside a cancer awareness bus",
+   "category": "health",
+   "featured": false,
+   "id": "37aabfda-4551-4319-b8a4-9389faa719ab",
+   "slug": "cancer-bus"
+  },
+  {
+   "image": "/images/village-camp.webp",
+   "caption": "After a village camp",
+   "imageAlt": "A large group photo on a green stage",
+   "category": "community",
+   "featured": false,
+   "id": "338ab422-3ec0-4cc2-8b64-432ba1b13298",
+   "slug": "village-camp"
+  },
+  {
+   "image": "/images/lamp-lighting.webp",
+   "caption": "Lighting the lamp",
+   "imageAlt": "Guests lighting a ceremonial lamp on stage",
+   "category": "community",
+   "featured": false,
+   "id": "ca182f53-832e-4e63-8a39-3e04fd104ffc",
+   "slug": "lamp-lighting"
+  },
+  {
+   "image": "/images/village-meeting.webp",
+   "caption": "Meeting the community",
+   "imageAlt": "A line of people outside a building at night",
+   "category": "community",
+   "featured": false,
+   "id": "78195e4d-4eb9-4dfb-87b3-92eb3d6d442d",
+   "slug": "village-meeting"
+  },
+  {
+   "image": "/images/street-collection.webp",
+   "caption": "Every box counts",
+   "imageAlt": "Volunteers with a donation box outside a clothes stall",
+   "category": "health",
+   "featured": false,
+   "id": "b801b663-33ff-4e57-8adf-fe850bcfacba",
+   "slug": "street-collection"
+  },
+  {
+   "image": "/images/shibira-women.webp",
+   "caption": "Together",
+   "imageAlt": "A large group of women in colourful sarees in a courtyard",
+   "category": "community",
+   "featured": false,
+   "id": "16877f95-fd62-480e-b769-a2038fd2a47f",
+   "slug": "shibira-women"
+  },
+  {
+   "image": "/images/shibira-team.webp",
+   "caption": "The shibira team",
+   "imageAlt": "Teachers and children in front of a stone arch",
+   "category": "values",
+   "featured": false,
+   "id": "cf8bb473-443c-4438-bd9c-d945c2bb0b8a",
+   "slug": "shibira-team"
+  },
+  {
+   "image": "/images/yoga-day.webp",
+   "caption": "International Yoga Day",
+   "imageAlt": "Two women under a Yoga Day banner",
+   "category": "values",
+   "featured": false,
+   "id": "40b2af98-ae08-4f32-820e-96e88711e028",
+   "slug": "yoga-day"
+  },
+  {
+   "image": "/images/tree-drive.webp",
+   "caption": "Plantation drive",
+   "imageAlt": "A group holding a banner on a village road",
+   "category": "earth",
+   "featured": false,
+   "id": "1723799f-ad89-494e-9535-072e6eac3e97",
+   "slug": "tree-drive"
+  },
+  {
+   "image": "/images/tree-team.webp",
+   "caption": "After planting",
+   "imageAlt": "Volunteers on grass under young trees",
+   "category": "earth",
+   "featured": false,
+   "id": "5aede533-c954-4f6a-a902-fa34b98345cb",
+   "slug": "tree-team"
+  },
+  {
+   "image": "/images/elder-blessing.webp",
+   "caption": "Honouring our elders",
+   "imageAlt": "An elder being honoured at a ceremony",
+   "category": "community",
+   "featured": false,
+   "id": "f4dc615f-1442-4830-9bf6-08e14a6bc8dc",
+   "slug": "elder-blessing"
+  },
+  {
+   "image": "/images/women-gathering.webp",
+   "caption": "Community programme",
+   "imageAlt": "Five women in sarees smiling together",
+   "category": "community",
+   "featured": false,
+   "id": "628d2811-266e-48c9-ab31-286db09b8065",
+   "slug": "women-gathering"
+  },
+  {
+   "image": "/images/volunteers-tshirt.webp",
+   "caption": "Team Aigiri",
+   "imageAlt": "Two women in black Aigiri T-shirts",
+   "category": "community",
+   "featured": false,
+   "id": "c8ba5a03-f1d5-4696-8ce6-58a81415a360",
+   "slug": "volunteers-tshirt"
+  }
+ ],
+ "videos": [
+  {
+   "title": "A street collection for little Chirasvi",
+   "url": "https://www.youtube.com/watch?v=mUQEdfy5_Mk",
+   "credit": "Princess_Makeover",
+   "featured": true,
+   "id": "64166c28-9c82-40c9-8367-2df104a658cd",
+   "slug": "street-collection-for-chirasvi"
+  },
+  {
+   "title": "By train to Bengaluru, to bring funds for Chirasvi",
+   "url": "https://www.youtube.com/watch?v=ph_5oQ-Krh8",
+   "credit": "Shiva gowda mohan",
+   "featured": true,
+   "id": "10255c6d-9dc4-4245-b7f4-9521b817d8d4",
+   "slug": "bringing-funds-for-chirasvi"
+  }
+ ],
+ "reviews": [],
+ "events": [],
+ "news": [
+  {
+   "title": "The campaign for Chirasvi begins",
+   "date": "2026-11-24",
+   "summary": "We met Chirasvi’s family and shared the first part of her story. She has SMA Type 1, and her treatment costs around ₹11 crore.",
+   "body": "On 24 November 2026 we shared the first part of Chirasvi’s story.\n\nShe is a baby with Spinal Muscular Atrophy Type 1, and her treatment costs around ₹11 crore. After visiting the family, we made her our one active campaign.\n\nIn the weeks since, people across Karnataka have collected on streets, in shops and online.\n\n[Read about Chirasvi and help](/children/chirasvi)",
+   "image": "/images/chirasvi-visit.webp",
+   "imageAlt": "Two women sitting on the floor of a home, talking closely",
+   "id": "70f12902-5978-4a3e-8668-e73d08a63f7a",
+   "slug": "save-chirasvi-begins"
+  }
+ ],
+ "press": [
+  {
+   "title": "Trees planted at Gowdahalli for World Environment Day",
+   "outlet": "Kannada Prabha",
+   "date": "",
+   "summary": "Aigiri and Samarasya Trust planted saplings with Kadgal Resort in the grounds of the Muneshwara Swamy temple at Gowdahalli, Kanakapura.",
+   "image": "/images/press-kannadaprabha.webp",
+   "imageAlt": "Kannada newspaper article with a photo of people planting a sapling",
+   "link": "",
+   "id": "e8b29d14-c209-40b4-a996-3848b3ad8c73",
+   "slug": "kannada-prabha-tree-planting"
+  }
+ ],
+ "team": [
+  {
+   "name": "Rithiksha",
+   "role": "Founder",
+   "bio": "A breast cancer survivor who turned her second chance into a foundation.",
+   "photo": "",
+   "id": "43e1bb1f-487c-4777-98f8-025bdea8c6a1",
+   "slug": "rithiksha"
+  }
+ ],
+ "partners": [],
+ "faqs": [
+  {
+   "question": "How do you choose which child to help?",
+   "answer": "We consider children under 18 who need critical treatment. Medical records, the hospital’s estimate and the family’s financial situation are checked before we decide. We run one major campaign at a time.",
+   "id": "6c42ac98-bf5e-4270-9ffa-e4e64aafa97d",
+   "slug": "how-chosen"
+  },
+  {
+   "question": "Will I get a tax benefit?",
+   "answer": "Aigiri Foundation has provisional 80G approval (AAMTA5680JF20261), valid for tax years 2026–27 to 2028–29. Eligible donations may qualify for a deduction, subject to the Income Tax Act. Please ask your tax advisor about your own case.",
+   "id": "5a843585-6f90-4dfb-939b-59cf3bde45be",
+   "slug": "tax-benefit"
+  },
+  {
+   "question": "Why do you ask for my PAN?",
+   "answer": "Only if you want an 80G receipt. The law asks us to report the donor’s PAN for those donations. It is stored encrypted and never shown on the website.",
+   "id": "74f8d373-6eaf-4974-aaf1-2efba1a33c36",
+   "slug": "pan"
+  },
+  {
+   "question": "Can I get a refund?",
+   "answer": "No. Once a donation is received for a cause, it cannot be refunded or cancelled. Please check the amount before you pay.",
+   "id": "c5782c25-da95-4252-80c3-ce5513400420",
+   "slug": "refund"
+  }
+ ],
+ "documents": [],
+ "legal": [
+  {
+   "title": "Privacy policy",
+   "body": "Aigiri Foundation collects personal information only when you choose to give it: when you donate, send us a form, volunteer or join the blood donor list.\n\n## What we collect\n\n- Your name, phone number, email and address\n- Donation details, and your PAN if you ask for an 80G receipt\n- What you write to us, including details of a child who needs help\n\nGeneral browsing of this website is anonymous. We do not see or store your card, UPI PIN or bank password.\n\n## How we use it\n\n- To keep an accurate record of donations and send receipts\n- To reply to you and contact you about what you asked for\n- To check requests for medical help\n- To call blood donors when there is a need\n\nYour information is kept confidential and is used only by authorised people at the foundation. We do not sell, rent or lend it to anyone.\n\n## Payments\n\nPayments are made through UPI, your bank or a recognised payment gateway over a secure connection.\n\n## Cookies and other websites\n\nThis website does not use advertising cookies. Videos are shown from YouTube, and links may lead to other websites such as Instagram. Their own privacy policies apply there.\n\n## Asking us to delete your information\n\nWrite to us and we will delete information you have given within two working days, except donation records we must keep by law.\n\n## Contact\n\nQuestions about this policy: aigirifoundation.org@gmail.com",
+   "id": "12f49394-eef7-49b9-935d-d0c1c20fc548",
+   "slug": "privacy"
+  },
+  {
+   "title": "Refunds and cancellations",
+   "body": "- Donations made through this website cannot be refunded or cancelled.\n- No cash refunds will be issued.\n- Support given in kind is passed on to the communities and individuals most in need.\n- Donations are used for children’s treatment, healthcare, education, community development and related welfare work.\n\nIf you think a payment was made by mistake, please write to aigirifoundation.org@gmail.com with the payment reference.",
+   "id": "069f0acf-23d0-4f1f-9804-b9ab00974561",
+   "slug": "refunds"
+  }
+ ],
+ "social": [],
+ "donors": [],
+ "payments": {
+  "razorpay": false
+ }
+}

@@ -1,11 +1,12 @@
 'use client'
+import { ready } from './Img'
 import QRCode from 'qrcode'
 import { useMemo } from 'react'
 
 const QUIET = 4 // empty border every scanner expects, in squares
 /** Level H still reads with 30% covered; the logo covers about 6%. */
 const make = (text: string) => { const { size, data } = QRCode.create(text, { errorCorrectionLevel: 'H' }).modules; return { size, data, full: size + QUIET * 2, logo: Math.round(size * 0.25) } }
-const small = (logo: string) => `/_next/image?url=${encodeURIComponent(logo)}&w=256&q=75`
+const small = (logo: string) => ready(logo)?.near(256) ?? `/_next/image?url=${encodeURIComponent(logo)}&w=256&q=75`
 
 export function Qr({ text, logo, label, className = '' }: { text: string; logo: string; label: string; className?: string }) {
   const { q, path } = useMemo(() => {

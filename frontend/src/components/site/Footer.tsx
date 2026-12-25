@@ -1,5 +1,5 @@
 import { Mail, MapPin, Phone } from 'lucide-react'
-import NextImage from 'next/image'
+import { Img } from './Img'
 import type { Content } from '@/lib/types'
 import { Facebook, Instagram, WhatsApp, YouTube } from './icons'
 import { To } from './ui'
@@ -15,7 +15,7 @@ export function Footer({ c }: { c: Content }) {
       <div className="wrap grid gap-x-12 gap-y-6 pt-8 pb-6 sm:gap-y-12 sm:pt-14 sm:pb-12 lg:grid-cols-[1.35fr_2fr]">
         <div>
           <div className="flex items-center gap-4">
-            {site.logo && <NextImage src={site.logo} alt="" width={76} height={76} className="size-19 max-sm:size-14 rounded-full bg-white p-1" />}
+            {site.logo && <Img src={site.logo} alt="" width={76} height={76} className="size-19 max-sm:size-14 rounded-full bg-white p-1" />}
             <p className="pt-1 leading-tight"><b className="block text-[1.5rem] max-sm:text-[1.3rem] font-[680] tracking-tight" style={{ fontStretch: '92%' }}>{site.name}</b>{site.tagline && <span className="text-soft">{site.tagline}</span>}</p>
           </div>
           {site.about && <p className="mt-5 max-w-[44ch] text-[1.0625rem] max-sm:mt-3 max-sm:text-base max-sm:leading-normal leading-relaxed">{site.about}</p>}

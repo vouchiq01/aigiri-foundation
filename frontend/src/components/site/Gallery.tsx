@@ -1,6 +1,6 @@
 'use client'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
-import NextImage from 'next/image'
+import { Img } from './Img'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Pic } from './ui'
 
@@ -16,7 +16,7 @@ export function Lightbox({ items, at, setAt }: { items: Item[]; at: number | nul
       {it && (
         <div className="grid h-full grid-rows-[auto_1fr_auto] p-3 sm:p-6">
           <button type="button" onClick={() => setAt(null)} aria-label="Close" className="ml-auto grid size-11 place-items-center rounded-md hover:bg-white/15"><X aria-hidden /></button>
-          <div className="relative min-h-0"><NextImage key={it.id} src={it.image} alt={it.imageAlt || it.caption} fill sizes="100vw" className="swap object-contain" /></div>
+          <div className="relative min-h-0"><Img key={it.id} src={it.image} alt={it.imageAlt || it.caption} fill sizes="100vw" plain className="swap object-contain" /></div>
           <div className="flex items-center justify-center gap-4 pt-4">
             <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className="grid size-11 place-items-center rounded-md hover:bg-white/15"><ChevronLeft aria-hidden /></button>
             <p className="min-w-40 text-center" aria-live="polite">{it.caption}</p>
@@ -38,7 +38,7 @@ export function Moments({ items }: { items: Item[] }) {
   const [at, setAt] = useState<number | null>(null)
   return (
     <>
-      <div className="snap-row photo-wrap-lg max-lg:-mx-5 max-lg:px-5">{items.slice(0, 8).map((it, i) => <Tile key={it.id} it={it} onClick={() => setAt(i)} sizes="(min-width:1024px) 40vw, 78vw" className="max-sm:h-[14rem] sm:max-lg:h-[20rem]" />)}</div>
+      <div className="snap-row photo-wrap-lg max-lg:-mx-5 max-lg:px-5">{items.slice(0, 8).map((it, i) => <Tile key={it.id} it={it} onClick={() => setAt(i)} sizes="(min-width:1024px) 40vw, (min-width:640px) 78vw, 60vw" className="max-sm:h-[14rem] sm:max-lg:h-[20rem]" />)}</div>
       <Lightbox items={items} at={at} setAt={setAt} />
     </>
   )

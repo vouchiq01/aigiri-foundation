@@ -19,7 +19,7 @@ export async function Photo({ src, alt = '', sizes, eager, only, maxH = 60, fold
   return <div className={`photo relative w-full overflow-hidden rounded-2xl bg-mist ${className}`} style={{ aspectRatio: r ?? 4 / 3, maxWidth: `calc(${tall} * ${(r ?? 4 / 3).toFixed(4)})` }}><Pic src={src} alt={alt} sizes={sizes} eager={eager} only={only} className={fit(r)} />{children}</div>
 }
 /** Several photos at one height, all of them whole. */
-export async function PhotoRow({ photos, eager, sizes = '(min-width:1024px) 40vw, 80vw', className = '' }: { photos: Shot[]; eager?: boolean; sizes?: string; className?: string }) {
+export async function PhotoRow({ photos, eager, sizes = '(min-width:1024px) 40vw, (min-width:640px) 80vw, 63vw', className = '' }: { photos: Shot[]; eager?: boolean; sizes?: string; className?: string }) {
   const c = await getContent(), list = photos.filter((p) => p.image)
   if (!list.length) return null
   return <div className={`photo-row ${list.length > 1 ? 'many' : ''} ${className}`}>{list.map((p, i) => { const r = ratio(c, p.image); return <div key={i} style={box(r)} className="photo relative overflow-hidden rounded-2xl bg-mist"><Pic src={p.image} alt={p.imageAlt} sizes={sizes} eager={eager} className={fit(r)} /></div> })}</div>

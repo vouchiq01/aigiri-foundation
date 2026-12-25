@@ -19,6 +19,7 @@ const config: NextConfig = {
   images: {
     remotePatterns: [{ protocol: 'https', hostname: photos, pathname: '/storage/v1/object/public/**' }, { protocol: 'https', hostname: 'i.ytimg.com' }],
     qualities: [75],
+    minimumCacheTTL: 2678400, // a month: every upload gets its own address, so a photo never changes under it
   },
   // The browser only ever talks to this site; API calls are passed on to the backend. Keeps the admin cookie first-party.
   rewrites: async () => [{ source: '/api/:path*', destination: `${api}/api/:path*` }, { source: '/uploads/:path*', destination: `${api}/uploads/:path*` }],
@@ -29,7 +30,11 @@ const config: NextConfig = {
     '/elderly-and-vulnerable-people': '/programmes/elder-care', '/education-and-child-development': '/programmes/education', '/environmental-protection': '/programmes/environment',
     '/yoga-and-bhagavad-gita-shibiras': '/programmes/yoga-and-gita', '/animal-welfare': '/programmes/animal-welfare',
   }).map(([source, destination]) => ({ source, destination, permanent: true })),
-  headers: async () => [{ source: '/:path*', headers: [
+  headers: async () => [
+    // Prepared photos are named after their content (scripts/photos.mjs), so a phone keeps them and does not ask again on every page.
+    { source: '/photos/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+    { source: '/_next/image', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }] },
+    { source: '/:path*', headers: [
     { key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
     { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' }, { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' }, { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' }] },
     { source: '/((?!admin).*)', headers: [{ key: 'Content-Security-Policy', value: csp }] }],

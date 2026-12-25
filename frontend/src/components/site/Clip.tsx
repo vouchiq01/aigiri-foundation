@@ -1,6 +1,6 @@
 'use client'
 import { Play, X } from 'lucide-react'
-import NextImage from 'next/image'
+import { Img } from './Img'
 import { useEffect, useRef, useState } from 'react'
 import type { Video } from '@/lib/video'
 import { Instagram, YouTube } from './icons'
@@ -25,7 +25,7 @@ function Player({ v, title, poster }: { v: Video; title: string; poster?: string
     <div className="relative overflow-hidden rounded-2xl bg-leaf" style={{ height: height || '34rem' }}>
       <iframe ref={ref} src={v.embed} title={title} scrolling="no" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen inert={!height} className={`block size-full bg-white ${height ? '' : 'opacity-0'}`} />
       {!height && <a href={v.href} target="_blank" rel="noopener noreferrer" className="group absolute inset-0 grid place-items-center text-white">
-        {poster && <NextImage src={poster} alt="" fill sizes="(min-width:1024px) 30vw, 92vw" className="object-cover opacity-60" />}
+        {poster && <Img src={poster} alt="" fill sizes="(min-width:1024px) 30vw, 92vw" className="object-cover opacity-60" />}
         <span className="relative inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-5 font-semibold text-ink shadow-lg transition-transform group-hover:scale-[1.03]"><span className="text-[#e4405f]"><Instagram /></span><span className="pt-0.5">Watch on Instagram</span></span>
       </a>}
     </div>
@@ -41,7 +41,7 @@ export function Clip({ v, title, cover, poster }: { v: Video; title: string; cov
     <figure>
       {on || !pic ? <Player v={v} title={title} poster={cover || poster} /> : (
         <button type="button" onClick={() => setOn(true)} aria-label={`Play video: ${title}`} className={`group relative block w-full overflow-hidden rounded-2xl bg-leaf ${v.tall ? 'aspect-[9/16]' : 'aspect-video'}`}>
-          <NextImage src={pic} alt="" fill sizes="(min-width:1024px) 50vw, 92vw" className="object-cover transition-opacity duration-300 group-hover:opacity-85" />
+          <Img src={pic} alt="" fill sizes="(min-width:1024px) 50vw, 92vw" className="object-cover transition-opacity duration-300 group-hover:opacity-85" />
           <span className="absolute inset-0 grid place-items-center"><span className="grid size-16 place-items-center rounded-full bg-marigold text-[#1c1503] transition-transform group-hover:scale-110"><Play className="ml-1 size-7 fill-current" aria-hidden /></span></span>
           <span className="absolute top-3 left-3 grid size-9 place-items-center rounded-lg bg-white" style={{ color: v.provider === 'youtube' ? '#ff0000' : '#e4405f' }}><Icon /></span>
         </button>

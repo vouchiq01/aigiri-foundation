@@ -255,6 +255,13 @@ main details[open]::details-content { height: auto; opacity: 1; }
 
     main .tile, main .photo-wrap-lg > * { animation: appear linear both; animation-timeline: view(); animation-range: entry 0rem entry 11rem; }
 
+    /* On phones a photo is never see-through on its way in: it would look as if it were still loading. */
+    @media (max-width: 639.98px) {
+      main .tile, main .photo-wrap-lg > *, main .tone :is(ul, ol) > li:has(img) { animation-name: come-up; }
+      main :is(.tone, .moves) .photo, main :is(.tone, .moves) .photo img { animation: none; }
+      @keyframes come-up { from { transform: translateY(1.5rem); } }
+    }
+
     /* The rangoli turns a little as the section passes. */
     .tone::after { animation: turn linear both; animation-timeline: view(); }
     .tone:nth-child(even)::after { animation-direction: reverse; }

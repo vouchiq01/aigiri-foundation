@@ -1,6 +1,6 @@
 'use client'
 import { Play, X } from 'lucide-react'
-import NextImage from 'next/image'
+import { Img } from './Img'
 import { useEffect, useRef, useState } from 'react'
 import { day } from '@/lib/format'
 import { Instagram, YouTube } from './icons'
@@ -19,7 +19,7 @@ export function Feed({ items }: { items: FeedItem[] }) {
     return (
       <>
         <span className={`relative block overflow-hidden rounded-xl bg-leaf ${wide ? 'aspect-video' : 'aspect-[4/5]'}`}>
-          {it.thumb && <NextImage src={it.thumb} alt="" fill sizes="(min-width:1024px) 25vw, 70vw" className={`object-cover transition-opacity duration-300 group-hover:opacity-85 ${!wide && it.provider === 'youtube' ? 'scale-[1.36]' : ''}`} />}
+          {it.thumb && <Img src={it.thumb} alt="" fill sizes="(min-width:1024px) 25vw, 70vw" className={`object-cover transition-opacity duration-300 group-hover:opacity-85 ${!wide && it.provider === 'youtube' ? 'scale-[1.36]' : ''}`} />}
           {it.isVideo && <span className="absolute inset-0 grid place-items-center"><span className="grid size-16 place-items-center rounded-full bg-marigold text-[#1c1503] max-sm:size-12 transition-transform group-hover:scale-110"><Play className="ml-1 size-7 fill-current max-sm:size-5" aria-hidden /></span></span>}
           <span className="absolute top-3 left-3 grid size-9 place-items-center rounded-lg bg-white" style={{ color: it.provider === 'youtube' ? '#ff0000' : '#e4405f' }}><Icon /></span>
         </span>

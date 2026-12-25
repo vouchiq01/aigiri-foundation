@@ -137,7 +137,7 @@ const Press: S = ({ c }) => c.press.length ? <section className="tone tone-cream
 export const PressList = ({ items }: { items: Content['press'] }) => (
   <ul className="space-y-6 sm:space-y-10">{items.map((p) => (
     <li key={p.id} className="grid items-center gap-7 max-sm:grid-cols-[42%_1fr] max-sm:items-start max-sm:gap-4 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
-      {p.image && <a href={p.link || p.image} target="_blank" rel="noopener noreferrer" aria-label={`Open the article: ${p.title}`} className="block bg-white p-3 max-sm:p-1.5 shadow-[0_18px_50px_-22px_rgb(0_0_0/.5)] ring-1 ring-line"><span className="relative block aspect-[2/1]"><Pic src={p.image} alt={p.imageAlt} sizes="(min-width:1024px) 55vw, 100vw" className="!object-contain" /></span></a>}
+      {p.image && <a href={p.link || p.image} target="_blank" rel="noopener noreferrer" aria-label={`Open the article: ${p.title}`} className="block bg-white p-3 max-sm:p-1.5 shadow-[0_18px_50px_-22px_rgb(0_0_0/.5)] ring-1 ring-line"><span className="relative block aspect-[2/1]"><Pic src={p.image} alt={p.imageAlt} sizes="(min-width:1024px) 55vw, (min-width:640px) 100vw, 45vw" className="!object-contain" /></span></a>}
       <div><p className="font-semibold text-ribbon">{p.outlet}{p.date && <span className="font-normal text-soft">, {day(p.date)}</span>}</p><h3 className="h-md mt-1 max-sm:mt-0 max-sm:text-[1.2rem]">{p.title}</h3><p className="mt-3 text-soft max-sm:mt-1.5 max-sm:text-base max-sm:leading-normal">{p.summary}</p>{p.link && <More href={p.link} className="mt-3">Read the article</More>}</div>
     </li>
   ))}</ul>

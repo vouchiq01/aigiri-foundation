@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react'
-import NextImage, { getImageProps } from 'next/image'
+import { Img } from './Img'
 import Link from 'next/link'
 import Markdown from 'react-markdown'
 import { inr } from '@/lib/format'
@@ -9,14 +9,10 @@ import { CountUp, Fill } from './Motion'
 /** Fills its (relative, sized) parent. Renders nothing when no photo is set, so an empty field never breaks a page. */
 export function Pic({ src, alt = '', sizes = '100vw', className = '', eager = false, only }: { src?: string; alt?: string; sizes?: string; className?: string; eager?: boolean; only?: 'phone' | 'wide' }) {
   if (!src) return null
-  // A photo from an address we do not host is shown as it is, rather than failing.
-  const foreign = /^https?:/.test(src) && !/\.supabase\.co\//.test(src)
   // One of two first photos: the screen it is not meant for gets an empty picture and downloads nothing.
-  if (only) {
-    const { props } = getImageProps({ src, alt, unoptimized: foreign, fill: true, sizes, loading: 'eager', fetchPriority: 'high', className: `object-cover ${className}` })
-    return <picture><source media={only === 'phone' ? '(min-width: 640px)' : '(max-width: 639.98px)'} srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><img {...props} alt={alt} /></picture>
-  }
-  return <NextImage src={src} alt={alt} unoptimized={foreign} fill sizes={sizes} className={`object-cover ${className}`} {...(eager ? { preload: true, fetchPriority: 'high' as const } : {})} />
+  const img = <Img src={src} alt={alt} fill sizes={sizes} className={`object-cover ${className}`} eager={eager || !!only} />
+  if (only) return <picture><source media={only === 'phone' ? '(min-width: 640px)' : '(max-width: 639.98px)'} srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />{img}</picture>
+  return img
 }
 /** Internal links navigate instantly; outside links open safely in a new tab. */
 export function To({ href, children, ...rest }: { href: string; children: React.ReactNode } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href'>) {

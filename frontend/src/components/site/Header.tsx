@@ -1,6 +1,6 @@
 'use client'
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
-import NextImage from 'next/image'
+import { Img } from './Img'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
@@ -30,7 +30,7 @@ export function Header({ site, menu, mission }: { site: Record<string, any>; men
       <header className="site-head no-print sticky top-0 z-40 border-b border-line bg-white">
         <div className="wrap flex h-16 items-center sm:h-[4.75rem] gap-4">
           <Link href="/" className="mr-auto flex items-center gap-3">
-            {site.logo && <NextImage src={site.logo} alt="" width={58} height={58} className="size-[3.1rem] sm:size-[3.6rem]" />}
+            {site.logo && <Img src={site.logo} alt="" width={58} height={58} className="size-[3.1rem] sm:size-[3.6rem]" />}
             <span className="pt-1 leading-none">
               <b className="block text-[1.35rem] font-[680] tracking-tight" style={{ fontStretch: '92%' }}>{site.name}</b>
               {site.nameLocal && <span lang="kn" className="font-kannada mt-1 block text-[.95rem] leading-[1.35] text-soft">{site.nameLocal}</span>}

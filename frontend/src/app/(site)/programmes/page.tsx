@@ -13,9 +13,12 @@ export default async function Seva() {
   return (
     <>
       <PageTop title={pages.programmesTitle} intro={pages.programmesIntro} photos={pages.programmesPhotos} />
-      <nav aria-label="Areas of work" className="wrap pb-12"><ul className="flex flex-wrap gap-2">{programmes.map((p) => <li key={p.id}><a href={`#${p.slug}`} className="block rounded-lg px-4 pt-2.5 pb-1.5 font-medium ring-[1.5px] ring-line ring-inset hover:bg-mist hover:ring-leaf/50">{p.title}</a></li>)}</ul></nav>
+      <nav aria-label="Areas of work" className="wrap pb-12 max-sm:pt-1 max-sm:pb-8">
+        {/* On phones: one short row for each area. Everything about it is on its own page. */}
+        <ul className="divide-y divide-line sm:hidden">{programmes.map((p) => <li key={p.id}><Link href={`/programmes/${p.slug}`} className="grid grid-cols-[34%_1fr] items-center gap-4 py-3.5"><Photo src={p.image} sizes="35vw" maxH={7.5} className="mx-auto !rounded-xl" /><span><span className="h-md block leading-tight font-[640] text-leaf" style={{ fontStretch: '88%' }}>{p.title}</span><span className="mt-1 block text-base leading-snug text-soft">{p.summary || p.focus}</span></span></Link></li>)}</ul>
+        <ul className="flex flex-wrap gap-2 max-sm:hidden">{programmes.map((p) => <li key={p.id}><a href={`#${p.slug}`} className="block rounded-lg px-4 pt-2.5 pb-1.5 font-medium ring-[1.5px] ring-line ring-inset hover:bg-mist hover:ring-leaf/50">{p.title}</a></li>)}</ul></nav>
       {programmes.map((p, i) => (
-        <section key={p.id} id={p.slug} className={`tone ${['tone-lilac', 'tone-cream', 'tone-mist'][i % 3]}`}>
+        <section key={p.id} id={p.slug} className={`max-sm:hidden tone ${['tone-lilac', 'tone-cream', 'tone-mist'][i % 3]}`}>
           <div className={`wrap band grid items-start gap-9 lg:gap-20 ${i % 2 ? 'lg:grid-cols-[1.15fr_1fr]' : 'lg:grid-cols-[1fr_1.15fr]'}`}>
             <Link href={`/programmes/${p.slug}`} tabIndex={-1} aria-hidden className={`w-full ${i % 2 ? 'lg:order-2' : ''}`}><Photo src={p.image} sizes="(min-width:1024px) 45vw, 100vw" maxH={38} className={i % 2 ? 'lg:ml-auto' : ''} /></Link>
             <div>

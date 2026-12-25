@@ -23,14 +23,14 @@ export function Reckoner({ t, tight = false, className = '', children }: { t: To
           </label>
         ))}</div>
       </fieldset>
-      <p aria-live="polite" className="h-md mt-5 min-h-[2.4em] font-[620] text-balance" style={{ fontStretch: '88%', lineHeight: 1.2 }}><span key={each} className="bump block">If <span className="text-marigold">{crowd} people</span> give {rupees} each, {t.name}&rsquo;s treatment is fully paid for.</span></p>
+      <p aria-live="polite" className="h-md mt-3.5 min-h-[2.4em] sm:mt-5 font-[620] text-balance" style={{ fontStretch: '88%', lineHeight: 1.2 }}><span key={each} className="bump block">If <span className="text-marigold">{crowd} people</span> give {rupees} each, {t.name}&rsquo;s treatment is fully paid for.</span></p>
       {share > 0 && share <= 100 && (
-        <div className="mt-5">
-          <div role="img" aria-label={`A hundred lights, ${lit} of them lit`} className={`mb-3.5 grid grid-cols-20 gap-x-1.5 gap-y-2.5 ${tight ? 'max-sm:hidden' : ''}`}>{Array.from({ length: 100 }, (_, i) => <i key={i} className="lamp" data-lit={TURN.indexOf(i) < lit || undefined} />)}</div>
+        <div className="mt-3 sm:mt-5">
+          <div role="img" aria-label={`A hundred lights, ${lit} of them lit`} className={`mb-3.5 grid grid-cols-20 gap-x-1.5 gap-y-2.5 max-sm:gap-y-2 ${tight ? 'max-sm:hidden' : ''}`}>{Array.from({ length: 100 }, (_, i) => <i key={i} className="lamp" data-lit={TURN.indexOf(i) < lit || undefined} />)}</div>
           <p className="text-base text-white/85">That is {share < 0.5 ? 'fewer than 1' : `about ${lit}`} in every 100 people in {t.place}. {tight ? 'One of them can be you.' : 'One of those lights can be you.'}</p>
         </div>
       )}
-      <Link href={`/donate?amount=${each}&for=${t.slug}`} className={`btn btn-give mt-5 w-full text-xl ${tight ? 'sticky bottom-3 shadow-[0_0_0_.75rem_var(--leaf)]' : ''}`}>Give {rupees} now</Link>
+      <Link href={`/donate?amount=${each}&for=${t.slug}`} className={`btn btn-give mt-4 w-full text-xl sm:mt-5 ${tight ? 'sticky bottom-3 shadow-[0_0_0_.75rem_var(--leaf)]' : ''}`}>Give {rupees} now</Link>
       {children?.(each, crowd)}
     </div>
   )
@@ -40,13 +40,13 @@ export function Reckoner({ t, tight = false, className = '', children }: { t: To
 export function Together({ t }: { t: TogetherData }) {
   return (
     <section className="tone tone-cream band">
-      <div className="wrap grid items-center gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+      <div className="wrap grid items-center gap-5 sm:gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
         <div>
           <h2 className="h-lg max-w-[15ch] text-leaf">{t.title}</h2>
-          {t.text && <p className="lead mt-5 max-w-[44ch]">{t.text}</p>}
-          <p className="mt-7 border-l-[3px] border-marigold pl-5"><b className="h-md block font-[650]" style={{ fontStretch: '88%', lineHeight: 1.15 }}>{t.need}</b><span className="text-soft">still needed for {t.name}</span></p>
+          {t.text && <p className="lead mt-2.5 max-w-[44ch] sm:mt-5">{t.text}</p>}
+          <p className="mt-4 sm:mt-7 border-l-[3px] border-marigold pl-5"><b className="h-md block font-[650]" style={{ fontStretch: '88%', lineHeight: 1.15 }}>{t.need}</b><span className="text-soft">still needed for {t.name}</span></p>
         </div>
-        <Reckoner t={t} className="card-in rounded-3xl p-6 sm:p-9">{(each, crowd) => <div className="mt-3"><Share dark path={`/missions/${t.slug}`} text={`If ${crowd} people give just ${inr(each, true)} each, ${t.name}'s treatment is fully paid for. Will you be one of them?`} /></div>}</Reckoner>
+        <Reckoner t={t} className="card-in rounded-3xl p-4.5 sm:p-9">{(each, crowd) => <div className="mt-3"><Share dark path={`/missions/${t.slug}`} text={`If ${crowd} people give just ${inr(each, true)} each, ${t.name}'s treatment is fully paid for. Will you be one of them?`} /></div>}</Reckoner>
       </div>
     </section>
   )

@@ -12,7 +12,7 @@ export function QuickGive({ amounts, campaign = '', label = 'Donate' }: { amount
       <fieldset className="grid grid-cols-4 gap-2 max-[359px]:gap-1.5 max-[359px]:text-[.95rem]">
         <legend className="sr-only">Choose an amount</legend>
         {list.map((a) => (
-          <label key={a.value} className="grid min-h-12 cursor-pointer place-items-center rounded-lg bg-white pt-1 font-semibold ring-[1.5px] ring-line ring-inset has-checked:bg-leaf has-checked:text-white has-checked:ring-leaf has-focus-visible:outline-3">
+          <label key={a.value} data-on={v === a.value || undefined} className="grid min-h-12 cursor-pointer place-items-center rounded-lg bg-white pt-1 font-semibold ring-[1.5px] ring-line ring-inset has-checked:bg-leaf has-checked:text-white has-checked:ring-leaf max-sm:data-on:bg-leaf max-sm:data-on:text-white max-sm:data-on:ring-leaf has-focus-visible:outline-3">
             <input type="radio" name="amount" value={a.value} checked={v === a.value} onChange={() => setV(a.value)} className="sr-only" />{inr(a.value, true)}
           </label>
         ))}

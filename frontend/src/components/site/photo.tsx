@@ -35,21 +35,23 @@ const TONE = { leaf: 'bg-mist text-leaf', gold: 'bg-[color-mix(in_oklab,var(--ma
 export async function PageTop({ title, intro, photos = [], tone = 'leaf', children }: { title: string; intro?: string; photos?: Shot[]; tone?: keyof typeof TONE; children?: React.ReactNode }) {
   const c = await getContent(), list = (photos ?? []).filter((p) => p.image).slice(0, 4), wide = list.reduce((n, p) => n + (ratio(c, p.image) ?? 4 / 3), 0)
   const words = (row: boolean) => (
-    <div className={row ? 'enter grid text-ink gap-x-16 gap-y-5 lg:grid-cols-[1.05fr_1fr] lg:items-end' : 'enter self-center text-ink'}>
+    <div className={row ? 'enter grid text-ink gap-x-16 gap-y-3 sm:gap-y-5 lg:grid-cols-[1.05fr_1fr] lg:items-end' : 'enter self-center text-ink'}>
       <h1 className="h-xl max-w-[16ch] text-leaf">{title}</h1>
-      <div>{intro && <p className={`lead max-w-[54ch] text-ink ${row ? '' : 'mt-5'}`}>{intro}</p>}{children && <div className="mt-6 flex flex-wrap gap-3">{children}</div>}</div>
+      <div>{intro && <p className={`lead max-w-[54ch] text-ink ${row ? '' : 'mt-3 sm:mt-5'}`}>{intro}</p>}{children && <div className="mt-4 sm:mt-6 flex flex-wrap gap-3">{children}</div>}</div>
     </div>
   )
-  const art = <Ribbon className="pointer-events-none absolute inset-0 -z-10 size-full opacity-[.13]" />
+  // On phones an upright photo stands beside the words, whole, instead of filling a screen of its own.
+  const beside = list.length === 1 && (ratio(c, list[0].image) ?? 4 / 3) < 1.15
+  const art = <Ribbon className="pointer-events-none absolute inset-0 -z-10 size-full opacity-[.13] max-sm:hidden" />
   if (wide >= 2.6) return (
     <header>
-      <div className={`relative isolate overflow-hidden ${TONE[tone]}`}>{art}<div className="wrap pt-12 pb-44 sm:pb-52 lg:pt-9 lg:pb-62">{words(true)}</div></div>
-      <div className="wrap rise relative -mt-34 pb-12 sm:-mt-42 lg:-mt-52"><PhotoRow photos={list} eager /></div>
+      <div className={`relative isolate overflow-hidden ${TONE[tone]}`}>{art}<div className="wrap pt-7 pb-36 sm:pt-12 sm:pb-52 lg:pt-9 lg:pb-62">{words(true)}</div></div>
+      <div className="wrap rise relative -mt-31 pb-7 sm:-mt-42 sm:pb-12 lg:-mt-52"><PhotoRow photos={list} eager /></div>
     </header>
   )
   return (
     <header className={`relative isolate overflow-hidden ${TONE[tone]}`}>{art}
-      <div className={`wrap grid gap-10 py-12 ${list.length ? 'lg:grid-cols-[1fr_1.15fr] lg:gap-16' : ''}`}>{words(!list.length)}
+      <div className={`wrap grid gap-x-10 gap-y-5 py-7 sm:gap-10 sm:py-12 ${beside ? 'max-sm:grid-cols-[1fr_40%] max-sm:items-center max-sm:gap-x-4' : ''} ${list.length ? 'lg:grid-cols-[1fr_1.15fr] lg:gap-16' : ''}`}>{words(!list.length)}
         {list.length === 1 ? <Photo src={list[0].image} alt={list[0].imageAlt} eager maxH={32} fold={14} sizes="(min-width:1024px) 52vw, 100vw" className="rise lg:justify-self-end" /> : list.length > 1 && <PhotoRow photos={list} eager className="rise self-center" />}
       </div>
     </header>

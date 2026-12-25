@@ -10,16 +10,16 @@ export function ProgrammeIndex({ items }: { items: (Programme & { r: number | nu
   const [on, setOn] = useState(0)
   return (
     <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
-      <ul className="border-t border-line">
+      <ul className="border-line max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-3.5 max-sm:gap-y-5 sm:border-t">
         {items.map((p, i) => (
-          <li key={p.id} className="border-b border-line">
-            <Link href={`/programmes/${p.slug}`} onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)} className="group grid grid-cols-[5.5rem_1fr_auto] items-center gap-4 py-4 sm:grid-cols-[7rem_1fr_auto] lg:grid-cols-[1fr_auto] lg:py-[1.15rem]">
-              <span className="relative block aspect-[4/3] overflow-hidden rounded-lg lg:hidden"><Pic src={p.image} sizes="120px" /></span>
+          <li key={p.id} className="border-line sm:border-b">
+            <Link href={`/programmes/${p.slug}`} onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)} className="group grid items-center gap-2 sm:grid-cols-[7rem_1fr_auto] sm:gap-4 sm:py-4 lg:grid-cols-[1fr_auto] lg:py-[1.15rem]">
+              <span className="relative block aspect-[4/3] overflow-hidden rounded-lg lg:hidden"><Pic src={p.image} sizes="(min-width:640px) 120px, 45vw" /></span>
               <span>
-                <span className="h-md block leading-tight font-[640] transition-[color,translate] duration-300 group-hover:translate-x-2 group-hover:text-ribbon" style={{ fontStretch: '88%' }}>{p.title}</span>
-                <span className="mt-1 block text-base leading-snug text-soft">{p.summary}</span>
+                <span className="h-md block leading-tight font-[640] transition-[color,translate] duration-300 max-sm:text-[1.15rem] sm:group-hover:translate-x-2 group-hover:text-ribbon" style={{ fontStretch: '88%' }}>{p.title}</span>
+                <span className="mt-1 block text-base leading-snug text-soft max-sm:hidden">{p.summary}</span>
               </span>
-              <ArrowRight className="size-6 text-ribbon transition-transform group-hover:translate-x-1" aria-hidden />
+              <ArrowRight className="size-6 text-ribbon max-sm:hidden transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
           </li>
         ))}

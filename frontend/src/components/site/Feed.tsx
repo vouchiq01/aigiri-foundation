@@ -20,10 +20,10 @@ export function Feed({ items }: { items: FeedItem[] }) {
       <>
         <span className={`relative block overflow-hidden rounded-xl bg-leaf ${wide ? 'aspect-video' : 'aspect-[4/5]'}`}>
           {it.thumb && <NextImage src={it.thumb} alt="" fill sizes="(min-width:1024px) 25vw, 70vw" className={`object-cover transition-opacity duration-300 group-hover:opacity-85 ${!wide && it.provider === 'youtube' ? 'scale-[1.36]' : ''}`} />}
-          {it.isVideo && <span className="absolute inset-0 grid place-items-center"><span className="grid size-16 place-items-center rounded-full bg-marigold text-[#1c1503] transition-transform group-hover:scale-110"><Play className="ml-1 size-7 fill-current" aria-hidden /></span></span>}
+          {it.isVideo && <span className="absolute inset-0 grid place-items-center"><span className="grid size-16 place-items-center rounded-full bg-marigold text-[#1c1503] max-sm:size-12 transition-transform group-hover:scale-110"><Play className="ml-1 size-7 fill-current max-sm:size-5" aria-hidden /></span></span>}
           <span className="absolute top-3 left-3 grid size-9 place-items-center rounded-lg bg-white" style={{ color: it.provider === 'youtube' ? '#ff0000' : '#e4405f' }}><Icon /></span>
         </span>
-        <span className="mt-3 line-clamp-3 leading-snug font-medium">{it.title || 'See the post'}</span>
+        <span className="mt-2 line-clamp-3 sm:mt-3 leading-snug font-medium">{it.title || 'See the post'}</span>
         {(it.credit || it.at) && <span className="mt-1 block text-base text-soft">{it.credit ? `By ${it.credit}` : day(it.at!)}</span>}
       </>
     )
@@ -32,7 +32,7 @@ export function Feed({ items }: { items: FeedItem[] }) {
     <>
       <ul className={`snap-row max-lg:-mx-5 max-lg:px-5 lg:grid lg:gap-x-5 lg:gap-y-10 lg:overflow-visible ${wide ? (items.length <= 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3') : 'lg:grid-cols-4'}`}>
         {items.map((it) => (
-          <li key={it.id} className={wide ? 'max-lg:w-[84vw] max-lg:max-w-[26rem]' : 'max-lg:w-[68vw] max-lg:max-w-[19rem]'}>
+          <li key={it.id} className={wide ? 'max-sm:w-[68vw] sm:max-lg:w-[84vw] max-lg:max-w-[26rem]' : 'max-sm:w-[46vw] sm:max-lg:w-[68vw] max-lg:max-w-[19rem]'}>
             {it.videoId ? <button type="button" onClick={() => setPlay(it)} className="group block w-full text-left"><span className="sr-only">Play video: </span>{inner(it)}</button>
               : <a href={it.href} target="_blank" rel="noopener noreferrer" className="group block">{inner(it)}</a>}
           </li>

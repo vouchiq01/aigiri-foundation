@@ -23,16 +23,16 @@ export function SiteForm({ type, fields, button, done }: { type: string; fields:
     }
   }
   if (state === 'done') return (
-    <div ref={ok} tabIndex={-1} role="status" className="rounded-2xl bg-mist p-8 outline-none">
+    <div ref={ok} tabIndex={-1} role="status" className="rounded-2xl bg-mist p-5 sm:p-8 outline-none">
       <CheckCircle2 className="size-10 text-leaf" aria-hidden /><p className="h-md mt-3 font-[640]" style={{ fontStretch: '88%' }}>Thank you</p><p className="mt-2">{done}</p>
     </div>
   )
   return (
-    <form onSubmit={submit} noValidate className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+    <form onSubmit={submit} noValidate className="grid grid-cols-1 gap-5 max-sm:gap-3.5 sm:grid-cols-2">
       {fields.map((f) => f.as === 'checks' ? (
         <fieldset key={f.name} className="sm:col-span-2">
           <legend className="mb-2 font-semibold">{f.label}</legend>
-          <div className="flex flex-wrap gap-2">{f.options!.map((o) => <label key={o} className="cursor-pointer rounded-lg bg-white px-4 pt-2.5 pb-1.5 ring-[1.5px] ring-leaf/25 ring-inset has-checked:bg-leaf has-checked:text-white has-focus-visible:outline-3"><input type="checkbox" name={f.name} value={o} className="sr-only" />{o}</label>)}</div>
+          <div className="flex flex-wrap gap-2">{f.options!.map((o) => <label key={o} className="cursor-pointer rounded-lg bg-white px-4 pt-2.5 pb-1.5 max-sm:px-3.5 ring-[1.5px] ring-leaf/25 ring-inset has-checked:bg-leaf has-checked:text-white has-focus-visible:outline-3"><input type="checkbox" name={f.name} value={o} className="sr-only" />{o}</label>)}</div>
         </fieldset>
       ) : f.as === 'select' ? (
         <Field key={f.name} as="select" name={f.name} label={f.label} optional={f.optional} error={err?.fields[f.name]} hint={f.hint} defaultValue="" className={f.half ? '' : 'sm:col-span-2'}><option value="" disabled>Choose</option>{f.options!.map((o) => <option key={o}>{o}</option>)}</Field>

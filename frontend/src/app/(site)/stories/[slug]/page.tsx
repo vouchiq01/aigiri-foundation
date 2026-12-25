@@ -17,14 +17,14 @@ export async function generateMetadata(p: P): Promise<Metadata> { const s = awai
 export default async function Story(p: P) {
   const s = await find(p); if (!s) notFound()
   return (
-    <article className="tone tone-cream wrap max-w-[860px] py-14 md:py-20">
+    <article className="tone tone-cream wrap max-w-[860px] py-7 sm:py-14 md:py-20">
       <p className="font-semibold text-ribbon">{[day(s.date), s.time, s.place].filter(Boolean).join(', ')}</p>
-      <h1 className="h-xl mt-3 !text-[clamp(2.3rem,4.6vw,3.9rem)]">{s.title}</h1>
-      {s.summary && <p className="lead mt-5 text-soft">{s.summary}</p>}
-      <Photo src={s.image} alt={s.imageAlt} sizes="860px" eager maxH={44} className="mt-10" />
-      {s.body && <Rich className="lead mt-10 max-w-[64ch]">{s.body}</Rich>}
-      {s.ctaLabel && s.ctaLink && <To href={s.ctaLink} className="btn btn-give mt-8">{s.ctaLabel}</To>}
-      <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-7"><More href="/stories">All stories</More><Share path={`/stories/${s.slug}`} text={s.title} /></div>
+      <h1 className="h-xl mt-1.5 !text-[clamp(2.3rem,4.6vw,3.9rem)] max-sm:!text-[1.9rem] sm:mt-3">{s.title}</h1>
+      {s.summary && <p className="lead mt-2.5 text-soft sm:mt-5">{s.summary}</p>}
+      <Photo src={s.image} alt={s.imageAlt} sizes="860px" eager maxH={44} className="mt-5 sm:mt-10" />
+      {s.body && <Rich className="lead mt-5 sm:mt-10 max-w-[64ch]">{s.body}</Rich>}
+      {s.ctaLabel && s.ctaLink && <To href={s.ctaLink} className="btn btn-give mt-5 max-sm:w-full sm:mt-8">{s.ctaLabel}</To>}
+      <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4 sm:mt-12 sm:pt-7"><More href="/stories">All stories</More><Share path={`/stories/${s.slug}`} text={s.title} /></div>
     </article>
   )
 }

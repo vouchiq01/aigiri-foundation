@@ -92,7 +92,7 @@ export function GivePanel({ g, start = {}, className = '' }: { g: GiveData; star
       {err && <p role="alert" className="mt-4 font-medium text-[#b3261e]">{err.message}</p>}
     </>
   )
-  const shell = `donate-form scroll-mt-28 bg-white p-5 text-ink outline-none sm:p-8 ${className}`
+  const shell = `donate-form scroll-mt-28 bg-white p-4.5 text-ink outline-none sm:p-8 ${className}`
 
   if (step === 'done') {
     const words = `I just gave to ${g.siteName}${mission ? ` for ${mission}` : ''}${occasion ? ` (${occasion})` : ''}. You can too, it takes less than a minute.`
@@ -129,7 +129,7 @@ export function GivePanel({ g, start = {}, className = '' }: { g: GiveData; star
       </fieldset>
       {crowd > 1 && <p className="mt-3 rounded-lg bg-mist px-4 pt-2.5 pb-2 text-base leading-snug">If <b>{people(crowd)} people</b> give {rupees} each, {mission}&rsquo;s treatment is fully paid for. Be one of them.</p>}
       {g.missions.length > 0 && (
-        <fieldset className="mt-5"><legend className="mb-1.5 font-semibold">For</legend>
+        <fieldset className="mt-3.5 sm:mt-5"><legend className="mb-1.5 font-semibold">For</legend>
           <div className="flex flex-wrap gap-2">{[...g.missions.map((m) => ({ v: m.slug, l: m.name })), { v: '', l: 'Where it is needed most' }].map((o) => <label key={o.v} className={chip}><input type="radio" name="target" checked={target === o.v} onChange={() => setTarget(o.v)} className="sr-only" />{o.l}</label>)}</div>
         </fieldset>
       )}
@@ -142,12 +142,12 @@ export function GivePanel({ g, start = {}, className = '' }: { g: GiveData; star
   if (!g.upiId) return <div className={shell}><h2 className="h-md">Online giving opens soon</h2><p className="mt-2">Please message us on WhatsApp, and we will help you give today.</p></div>
   return (
     <div ref={box} tabIndex={-1} className={shell}>
-      <div className="grid gap-6 md:grid-cols-[1fr_17.5rem] md:gap-9">
+      <div className="grid gap-4 sm:gap-6 md:grid-cols-[1fr_17.5rem] md:gap-9">
         {choose}
         <div className="text-center">
           {/* On a phone the app opens directly; the code is there for a second person to scan. */}
-          <a href={ok ? link : undefined} aria-disabled={!ok} onClick={() => { inApp.current = true }} className="btn btn-give mb-5 w-full text-xl aria-disabled:opacity-50 md:hidden">Pay {rupees} with a UPI app</a>
-          <div className={`mx-auto max-w-[17.5rem] rounded-2xl p-1 ring-[1.5px] ring-line transition-opacity ${ok ? '' : 'pointer-events-none opacity-15'}`}><Qr text={link} logo={g.logo} label={`QR code to pay ${rupees} to ${g.upiName}`} className="block w-full" /></div>
+          <a href={ok ? link : undefined} aria-disabled={!ok} onClick={() => { inApp.current = true }} className="btn btn-give mb-4 w-full text-xl sm:mb-5 aria-disabled:opacity-50 md:hidden">Pay {rupees} with a UPI app</a>
+          <div className={`mx-auto max-w-[17.5rem] max-sm:max-w-[13rem] rounded-2xl p-1 ring-[1.5px] ring-line transition-opacity ${ok ? '' : 'pointer-events-none opacity-15'}`}><Qr text={link} logo={g.logo} label={`QR code to pay ${rupees} to ${g.upiName}`} className="block w-full" /></div>
           <p className="mt-3 leading-snug"><b key={rupees} className="bump h-md block font-[650]">{rupees || 'Enter an amount'}</b><span className="text-soft">to {g.upiName}</span></p>
           <div className="mt-1.5 flex justify-center gap-1 text-base">
             <button type="button" onClick={async () => { await navigator.clipboard.writeText(g.upiId).then(() => setCopied(true), () => window.prompt('Copy this UPI ID', g.upiId)) }} className="link inline-flex min-h-11 items-center gap-1.5 px-2">{copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}<span aria-live="polite">{copied ? 'Copied' : 'Copy UPI ID'}</span></button>

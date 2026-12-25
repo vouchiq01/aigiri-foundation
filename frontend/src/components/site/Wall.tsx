@@ -15,7 +15,7 @@ export function Wall({ w, rows = 10, heading = true, className = '' }: { w: Wall
     <div className={className}>
       {heading && <><h2 className="h-md">{w.title}</h2>{w.text && <p className="mt-1.5 text-base leading-snug text-soft">{w.text}</p>}</>}
       {!w.top.length ? (
-        <div className={heading ? 'mt-5' : ''}><p className="h-md max-w-[20ch] font-[600] text-ribbon">{w.empty}</p><Link href="/donate" className="btn btn-give mt-5">Be the first</Link></div>
+        <div className={heading ? 'mt-3 sm:mt-5' : ''}><p className="h-md max-w-[20ch] font-[600] text-ribbon max-sm:max-w-none max-sm:text-[1.25rem] max-sm:leading-snug">{w.empty}</p><Link href="/donate" className="btn btn-give mt-3 max-sm:w-full sm:mt-5">Be the first</Link></div>
       ) : (
         <>
           <div role="group" aria-label="Show" className={`grid grid-cols-2 gap-1 rounded-lg bg-mist p-1 ${heading ? 'mt-5' : ''}`}>{([['top', 'Top supporters'], ['latest', 'Latest gifts']] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)} className="min-h-10 rounded-md pt-0.5 text-base font-semibold text-soft aria-pressed:bg-white aria-pressed:text-ink aria-pressed:shadow-sm">{l}</button>)}</div>

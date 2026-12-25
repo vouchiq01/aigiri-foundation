@@ -38,7 +38,7 @@ export function Moments({ items }: { items: Item[] }) {
   const [at, setAt] = useState<number | null>(null)
   return (
     <>
-      <div className="snap-row photo-wrap-lg max-lg:-mx-5 max-lg:px-5">{items.slice(0, 8).map((it, i) => <Tile key={it.id} it={it} onClick={() => setAt(i)} sizes="(min-width:1024px) 40vw, 78vw" className="max-lg:h-[20rem]" />)}</div>
+      <div className="snap-row photo-wrap-lg max-lg:-mx-5 max-lg:px-5">{items.slice(0, 8).map((it, i) => <Tile key={it.id} it={it} onClick={() => setAt(i)} sizes="(min-width:1024px) 40vw, 78vw" className="max-sm:h-[14rem] sm:max-lg:h-[20rem]" />)}</div>
       <Lightbox items={items} at={at} setAt={setAt} />
     </>
   )
@@ -51,10 +51,10 @@ export function Albums({ items }: { items: Item[] }) {
   const present = Object.keys(ALBUMS).filter((k) => items.some((i) => i.category === k))
   return (
     <>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Albums">
-        {['', ...present].map((k) => <button key={k} type="button" aria-pressed={album === k} onClick={() => setAlbum(k)} className="min-h-11 rounded-lg bg-white px-4 pt-1 font-medium ring-[1.5px] ring-line ring-inset hover:bg-mist aria-pressed:bg-leaf aria-pressed:text-white aria-pressed:ring-leaf">{k ? ALBUMS[k] : 'All photos'}</button>)}
+      <div className="flex flex-wrap gap-2 max-sm:-mx-5 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-5 max-sm:py-0.5 max-sm:[scrollbar-width:none]" role="group" aria-label="Albums">
+        {['', ...present].map((k) => <button key={k} type="button" aria-pressed={album === k} onClick={() => setAlbum(k)} className="min-h-11 rounded-lg shrink-0 bg-white px-4 max-sm:px-3.5 pt-1 font-medium ring-[1.5px] ring-line ring-inset hover:bg-mist aria-pressed:bg-leaf aria-pressed:text-white aria-pressed:ring-leaf">{k ? ALBUMS[k] : 'All photos'}</button>)}
       </div>
-      <div key={album} className="swap mt-8 columns-2 gap-3 sm:gap-4 md:columns-3 lg:columns-4">
+      <div key={album} className="swap mt-4 columns-2 sm:mt-8 gap-3 sm:gap-4 md:columns-3 lg:columns-4">
         {shown.map((it, i) => <Tile key={it.id} it={it} onClick={() => setAt(i)} sizes="(min-width:1024px) 25vw, 50vw" className="tile mb-3 w-full break-inside-avoid sm:mb-4" />)}
       </div>
       <Lightbox items={shown} at={at} setAt={setAt} />

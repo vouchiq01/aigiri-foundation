@@ -83,8 +83,8 @@ function Shell({ me, schema, path, onOut, reload }: { me: Me; schema: Schema; pa
   const many = (k: string): [string, string] => [`/admin/list/${k}`, schema.collections.find((s) => s.key === k)!.label]
   const nav: [string, ([string, string, number?] | false)[]][] = [
     ['', [['/admin', 'Overview'], ['/admin/messages', 'Messages', counts.messages], owner && ['/admin/donations', 'Donations', counts.donations]]],
-    ['Children', [many('campaigns'), many('programmes')]],
-    ['Pages', [one('home'), one('about'), one('pages'), many('news'), many('events'), many('reviews'), many('press'), many('faqs'), many('team'), many('partners'), many('documents'), many('legal')]],
+    ['Missions and work', [many('campaigns'), many('programmes')]],
+    ['Pages', [one('home'), one('about'), one('celebrate'), one('pages'), many('news'), many('events'), many('reviews'), many('press'), many('faqs'), many('team'), many('partners'), many('documents'), many('legal')]],
     ['Photos and videos', [many('gallery'), many('videos'), ['/admin/connections', 'Instagram and YouTube'], ['/admin/media', 'All files']]],
     ['Settings', [owner && one('donate'), owner && one('site'), owner && one('menu'), one('theme'), owner && ['/admin/people', 'People with access'], ['/admin/account', 'My login and security']]],
   ]

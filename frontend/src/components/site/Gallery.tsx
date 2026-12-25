@@ -4,7 +4,7 @@ import NextImage from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Pic } from './ui'
 
-interface Item { id: string; image: string; imageAlt: string; caption: string; category?: string }
+interface Item { id: string; image: string; imageAlt: string; caption: string; category?: string; r: number | null }
 
 export function Lightbox({ items, at, setAt }: { items: Item[]; at: number | null; setAt: (n: number | null) => void }) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -27,21 +27,18 @@ export function Lightbox({ items, at, setAt }: { items: Item[]; at: number | nul
     </dialog>
   )
 }
-const Tile = ({ it, onClick, className, sizes }: { it: Item; onClick: () => void; className: string; sizes: string }) => (
-  <button type="button" onClick={onClick} className={`group relative block overflow-hidden rounded-xl bg-mist text-left text-white ${className}`}>
-    <Pic src={it.image} alt={it.imageAlt || it.caption} sizes={sizes} className="transition-transform duration-700 group-hover:scale-[1.04]" />
-    <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 to-transparent px-4 pt-12 pb-2.5 text-base leading-snug font-medium">{it.caption}</span>
+/** Every tile keeps the shape of its photo. */
+const Tile = ({ it, onClick, className = '', sizes }: { it: Item; onClick: () => void; className?: string; sizes: string }) => (
+  <button type="button" onClick={onClick} style={{ '--r': it.r ?? 4 / 3 } as React.CSSProperties} className={`group relative block overflow-hidden rounded-xl bg-mist text-left text-white ${className}`}>
+    <Pic src={it.image} alt={it.imageAlt || it.caption} sizes={sizes} className={it.r ? '' : '!object-contain'} />
+    <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 to-transparent px-4 pt-12 pb-2.5 text-base leading-snug font-medium transition-opacity lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100">{it.caption}</span>
   </button>
 )
-// A repeating pattern of tall, wide and square tiles that always closes to a clean edge every seven photos.
-const SPAN = ['lg:col-span-2 lg:row-span-2', 'lg:row-span-2', '', '', '', '', 'lg:col-span-2']
 export function Moments({ items }: { items: Item[] }) {
   const [at, setAt] = useState<number | null>(null)
   return (
     <>
-      <div className="snap-row max-lg:-mx-5 max-lg:px-5 lg:grid lg:auto-rows-[15.5rem] lg:grid-cols-4 lg:overflow-visible">
-        {items.slice(0, 7).map((it, i) => <Tile key={it.id} it={it} onClick={() => setAt(i)} sizes="(min-width:1024px) 40vw, 78vw" className={`max-lg:h-[24rem] max-lg:w-[78vw] max-lg:max-w-sm ${items.length >= 7 ? SPAN[i] : ''}`} />)}
-      </div>
+      <div className="snap-row photo-wrap-lg max-lg:-mx-5 max-lg:px-5">{items.slice(0, 8).map((it, i) => <Tile key={it.id} it={it} onClick={() => setAt(i)} sizes="(min-width:1024px) 40vw, 78vw" className="max-lg:h-[20rem]" />)}</div>
       <Lightbox items={items} at={at} setAt={setAt} />
     </>
   )
@@ -57,8 +54,8 @@ export function Albums({ items }: { items: Item[] }) {
       <div className="flex flex-wrap gap-2" role="group" aria-label="Albums">
         {['', ...present].map((k) => <button key={k} type="button" aria-pressed={album === k} onClick={() => setAlbum(k)} className="min-h-11 rounded-lg px-4 pt-1 font-medium ring-[1.5px] ring-line ring-inset hover:bg-mist aria-pressed:bg-leaf aria-pressed:text-white aria-pressed:ring-leaf">{k ? ALBUMS[k] : 'All photos'}</button>)}
       </div>
-      <div className="mt-8 grid auto-rows-[11rem] grid-cols-2 gap-3 sm:auto-rows-[17rem] sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-        {shown.map((it, i) => <Tile key={it.id} it={it} onClick={() => setAt(i)} sizes="(min-width:1024px) 25vw, 50vw" className="" />)}
+      <div className="mt-8 columns-2 gap-3 sm:gap-4 md:columns-3 lg:columns-4">
+        {shown.map((it, i) => <Tile key={it.id} it={it} onClick={() => setAt(i)} sizes="(min-width:1024px) 25vw, 50vw" className="tile mb-3 w-full break-inside-avoid sm:mb-4" />)}
       </div>
       <Lightbox items={shown} at={at} setAt={setAt} />
     </>

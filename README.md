@@ -35,7 +35,7 @@ npm run dev
 - **Live updates.** Saving clears the website's cache and tells open pages to refresh, normally within two seconds.
 - **Undo.** Every save keeps the version before it, under "Older versions".
 - **Instagram and YouTube.** Connected in the admin. New posts are picked up every 30 minutes.
-- **Donations.** With no payment keys, donors pay the foundation's UPI ID by QR code or UPI app, enter the 12-digit reference, and an owner confirms it against the bank statement. With Razorpay keys, payments are confirmed automatically.
+- **Donations.** With no payment keys, donors scan a QR code (with the logo inside) or open their UPI app, then press "I have paid". The QR carries a donation number that shows in the bank statement, so an owner can match the gift and confirm it. Name, UPI reference and receipt details are optional. Only confirmed gifts appear in the moving bar and on the Wall of kindness, and only with the donor's name if they gave one. With Razorpay keys, payments are confirmed automatically.
 - **Roles.** Editors change content and answer messages. Only owners see donations, payment details and people with access.
 - **Two-step sign-in.** Required for everyone on the live site. See Security below.
 - **Privacy.** PANs and access tokens are encrypted. Uploaded photos lose their location data. The public API never returns phone numbers, emails or PANs.

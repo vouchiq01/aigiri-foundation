@@ -17,25 +17,29 @@ export interface Collection {
 }
 
 const links: Field[] = [t('label', 'Text', { required: true }), link('href', 'Goes to', { required: true })]
+const photos = (key: string, label: string, help = 'Shown whole, never cut. One to three look best.'): Field => ({ key, label, type: 'list', itemLabel: 'photo', help, fields: [img('image', 'Photo', { required: true }), alt()] })
 
 export const HOME_SECTIONS = opts(
-  ['campaign', "The child's campaign"], ['programmes', 'What we do'], ['founder', "Founder's story"], ['process', 'How a child is chosen'],
+  ['campaign', 'The active mission'], ['supporters', 'Supporters'], ['programmes', 'Our Seva'], ['celebrate', 'Birthdays and special days'], ['founder', "Founder's story"], ['process', 'How a child is chosen'],
   ['moments', 'Photo moments'], ['social', 'Instagram and YouTube'], ['events', 'Upcoming events'], ['reviews', 'Reviews'],
   ['news', 'News'], ['press', 'In the press'], ['ways', 'Ways to help'], ['trust', 'Registration details'],
 )
 
 const pageHead = (key: string, name: string) => g(name, t(`${key}Title`, 'Heading'), area(`${key}Intro`, 'Introduction'))
+const pageTop = (key: string, name: string) => [...pageHead(key, name), ...g(name, photos(`${key}Photos`, 'Photos at the top'))]
 
 export const singletons: Singleton[] = [
   {
     key: 'home', label: 'Home page', help: 'Everything on the first page, from the big photo down.', preview: '/', section: 'pages',
     fields: [
-      ...g('First screen', t('heroTitle', 'Headline', { required: true }), area('heroText', 'Text under the headline'), img('heroImage', 'Main photo', { required: true, help: 'Best with the people on the right and a dark, plain left side.' }), alt('heroImageAlt'),
+      ...g('First screen', t('heroTitle', 'Headline', { required: true }), area('heroText', 'Text under the headline'), img('heroImage', 'Main photo', { required: true, help: 'Shown whole, never cut. Close to square looks best.' }), alt('heroImageAlt'),
         t('heroPrimaryLabel', 'First button text'), link('heroPrimaryLink', 'First button goes to'), t('heroSecondaryLabel', 'Second button text'), link('heroSecondaryLink', 'Second button goes to')),
       ...g('Order of sections', { key: 'sections', label: 'Sections on the page', type: 'list', itemLabel: 'section', help: 'Drag to change the order. Switch one off to hide it.', fields: [
         { key: 'key', label: 'Section', type: 'select', options: HOME_SECTIONS }, bool('visible', 'Show it', { default: true })] }),
-      ...g("The child's campaign", t('campaignTitle', 'Heading'), area('campaignText', 'Text')),
-      ...g('What we do', t('programmesTitle', 'Heading'), area('programmesText', 'Text')),
+      ...g('The active mission', t('campaignTitle', 'Heading'), area('campaignText', 'Text')),
+      ...g('Supporters', t('supportersTitle', 'Heading'), area('supportersText', 'Text')),
+      ...g('Our Seva', t('programmesTitle', 'Heading'), area('programmesText', 'Text')),
+      ...g('Birthdays and special days', t('celebrateTitle', 'Heading'), area('celebrateText', 'Text'), t('celebrateLabel', 'Button text'), img('celebrateImage', 'Photo'), alt('celebrateImageAlt')),
       ...g("Founder's story", t('founderQuote', 'Big quote'), area('founderText', 'Text'), t('founderName', 'Name'), t('founderRole', 'Role'), img('founderImage', 'Photo'), alt('founderImageAlt'), t('founderLinkLabel', 'Link text')),
       ...g('How a child is chosen', t('processTitle', 'Heading'), area('processText', 'Text'), { key: 'processSteps', label: 'Steps', type: 'list', itemLabel: 'step', fields: [t('title', 'Step', { required: true }), area('text', 'Explanation')] }),
       ...g('Photo moments', t('momentsTitle', 'Heading'), area('momentsText', 'Text')),
@@ -59,10 +63,21 @@ export const singletons: Singleton[] = [
   {
     key: 'pages', label: 'Other page headings', help: 'Headings and introductions on the remaining pages.', preview: '/programmes', section: 'pages',
     fields: [
-      ...pageHead('programmes', 'What we do'), ...pageHead('campaigns', "Children's campaigns"), ...pageHead('stories', 'News and events'),
-      ...pageHead('media', 'Photos and videos'), ...pageHead('involved', 'Get involved'), ...pageHead('contact', 'Contact'), ...pageHead('reviews', 'Reviews'),
-      ...pageHead('help', 'Ask for help'), ...g('Ask for help', { key: 'helpRules', label: 'Rules shown before the form', type: 'list', itemLabel: 'rule', fields: [t('title', 'Title', { required: true }), area('text', 'Text')] }),
-      ...pageHead('blood', 'Blood donors'), ...pageHead('volunteer', 'Volunteer form'),
+      ...pageTop('programmes', 'Our Seva'), ...pageTop('campaigns', 'Missions'),
+      ...g('Missions', t('activeTitle', 'Active missions: heading'), area('activeText', 'Active missions: text'), t('successTitle', 'Successful missions: heading'), area('successText', 'Successful missions: text'), area('successEmpty', 'Successful missions: shown while there are none'), t('pastTitle', 'Past missions: heading'), area('pastText', 'Past missions: text')),
+      ...pageTop('stories', 'News and events'), ...pageTop('media', 'Photos and videos'), ...pageTop('involved', 'Get involved'), ...pageTop('contact', 'Contact'), ...pageTop('reviews', 'Reviews'),
+      ...pageTop('help', 'Ask for help'), ...g('Ask for help', { key: 'helpRules', label: 'Rules shown before the form', type: 'list', itemLabel: 'rule', fields: [t('title', 'Title', { required: true }), area('text', 'Text')] }),
+      ...pageTop('blood', 'Blood donors'), ...pageHead('volunteer', 'Volunteer form'),
+    ],
+  },
+  {
+    key: 'celebrate', label: 'Birthdays and special days', help: 'The page that invites people to give on a birthday, an anniversary or in memory of someone.', preview: '/celebrate', section: 'pages',
+    fields: [
+      ...g('Top of page', t('title', 'Heading', { required: true }), area('intro', 'Introduction'), photos('photos', 'Photos at the top')),
+      ...g('Occasions', t('occasionsTitle', 'Heading'), { key: 'occasions', label: 'Occasions', type: 'list', itemLabel: 'occasion', help: 'Donors can also choose these while paying.', fields: [t('name', 'Name', { required: true, help: 'Short, like: Birthday' }), t('title', 'Heading', { required: true }), area('text', 'Text'), t('ask', 'Question for the donor', { help: 'Example: Whose birthday is it?' }), t('thanks', 'Wish shown after giving')] }),
+      ...g('Ways to celebrate', t('ideasTitle', 'Heading'), area('ideasText', 'Text'), { key: 'ideas', label: 'Ideas', type: 'list', itemLabel: 'idea', fields: [t('title', 'Title', { required: true }), area('text', 'Text'), img('image', 'Photo'), alt()] }),
+      ...g('Wishes', t('wishesTitle', 'Heading above recent celebrations')),
+      ...g('Plan a visit', t('visitTitle', 'Heading'), area('visitText', 'Text')),
     ],
   },
   {
@@ -73,7 +88,7 @@ export const singletons: Singleton[] = [
       ...g('UPI', t('upiId', 'UPI ID'), t('upiName', 'Name shown while paying')),
       ...g('Bank transfer (shown only when all are filled)', t('bankName', 'Bank'), t('accountName', 'Account name'), t('accountNumber', 'Account number'), t('ifsc', 'IFSC code')),
       ...g('Tax and refunds', area('taxNote', 'Tax benefit note'), area('refundNote', 'Refund note'), t('foreignNote', 'Note for donors outside India')),
-      ...g('Supporters', bool('showDonors', 'Show recent supporters on the website', { default: true, help: 'Only confirmed donations. People who chose to stay anonymous are never named.' })),
+      ...g('Supporters', bool('showDonors', 'Show supporters on the website', { default: true, help: 'The moving bar, top supporters and latest gifts. Only confirmed donations. People who chose to stay anonymous are never named.' }), t('topTitle', 'Top supporters: heading'), area('topText', 'Top supporters: text'), area('topEmpty', 'Shown while there are no gifts yet')),
     ],
   },
   {
@@ -82,7 +97,8 @@ export const singletons: Singleton[] = [
       ...g('Name and logo', t('name', 'Name', { required: true }), t('nameLocal', 'Name in Kannada'), t('tagline', 'Tagline'), img('logo', 'Round logo'), img('logoFull', 'Full logo'), area('about', 'Short description in the footer')),
       ...g('Contact', t('phone', 'Phone'), t('whatsapp', 'WhatsApp number', { help: 'With country code, digits only. Example: 918660028048' }), { key: 'email', label: 'Email', type: 'email' }, area('address', 'Address'), link('mapUrl', 'Google Maps link')),
       ...g('Social links', link('instagram', 'Instagram'), link('youtube', 'YouTube'), link('facebook', 'Facebook')),
-      ...g('Notice bar at the very top', bool('noticeOn', 'Show the notice bar'), t('noticeText', 'Notice'), t('noticeLinkLabel', 'Link text'), link('noticeLink', 'Goes to')),
+      ...g('Moving bar at the very top', bool('tickerOn', 'Show the moving bar', { default: true, help: 'Shows the latest confirmed gifts first, then the notice and the lines below.' }), bool('noticeOn', 'Show the notice'), t('noticeText', 'Notice'), t('noticeLinkLabel', 'Link text'), link('noticeLink', 'Goes to'),
+        { key: 'tickerLines', label: 'More lines', type: 'list', itemLabel: 'line', fields: [t('text', 'Text', { required: true }), link('href', 'Goes to')] }),
       ...g('Registration', { key: 'registrations', label: 'Registration numbers', type: 'list', itemLabel: 'registration', fields: [t('label', 'Name', { required: true }), t('value', 'Number'), t('note', 'Note')] }),
       ...g('Google and sharing', t('seoTitle', 'Title in Google'), area('seoText', 'Description in Google'), img('shareImage', 'Photo when the site is shared on WhatsApp')),
     ],
@@ -90,8 +106,8 @@ export const singletons: Singleton[] = [
   {
     key: 'menu', label: 'Menus', help: 'Links in the header and the footer.', preview: '/', section: 'settings', ownerOnly: true,
     fields: [
-      ...g('Header', { key: 'header', label: 'Links', type: 'list', itemLabel: 'link', fields: links }, t('donateLabel', 'Donate button text'), link('donateLink', 'Donate button goes to')),
-      ...g('Footer', { key: 'footer', label: 'Links', type: 'list', itemLabel: 'link', fields: links }, { key: 'legal', label: 'Small links at the bottom', type: 'list', itemLabel: 'link', fields: links }),
+      ...g('Header', { key: 'header', label: 'Links', type: 'list', itemLabel: 'link', fields: [...links, { key: 'sub', label: 'Links that open under it (optional)', type: 'list', itemLabel: 'link', fields: links }] }, t('donateLabel', 'Donate button text'), link('donateLink', 'Donate button goes to')),
+      ...g('Footer', { key: 'footer', label: 'Links', type: 'list', itemLabel: 'link', fields: [...links, t('group', 'Column heading', { help: 'Links with the same heading stand together.' })] }, { key: 'legal', label: 'Small links at the bottom', type: 'list', itemLabel: 'link', fields: links }),
     ],
   },
   {
@@ -107,9 +123,9 @@ export const singletons: Singleton[] = [
 
 export const collections: Collection[] = [
   {
-    key: 'campaigns', label: "Children's campaigns", singular: 'campaign', help: 'The active campaign is shown big on the home page. Aigiri runs one at a time.', preview: '/children', titleField: 'name', imageField: 'image',
+    key: 'campaigns', label: 'Missions', singular: 'mission', help: 'The active mission is shown big on the home page. Change its status to move it to Successful or Past.', preview: '/missions', titleField: 'name', imageField: 'image',
     fields: [
-      ...g('Child', t('name', "Child's name", { required: true }), t('headline', 'Headline', { required: true }), area('summary', 'Short summary', { required: true }), { key: 'status', label: 'Status', type: 'select', options: opts(['active', 'Active now'], ['paused', 'Paused'], ['completed', 'Goal reached'], ['past', 'Past campaign']) },
+      ...g('Child', t('name', "Child's name", { required: true }), t('headline', 'Headline', { required: true }), area('summary', 'Short summary', { required: true }), { key: 'status', label: 'Status', type: 'select', options: opts(['active', 'Active mission'], ['paused', 'Active, but not collecting now'], ['completed', 'Successful mission'], ['past', 'Past mission']) },
         t('age', 'Age'), t('condition', 'Condition'), t('treatment', 'Treatment needed'), t('place', 'Place')),
       ...g('Photo', img('image', 'Main photo'), alt()),
       ...g('Money', { key: 'goal', label: 'Goal in rupees', type: 'number' }, { key: 'raisedBase', label: 'Raised so far outside this website, in rupees', type: 'number', help: 'Cash, bank and UPI collected elsewhere. Confirmed donations made on this website are added automatically. Leave empty to hide the progress bar.' }, { key: 'raisedAsOf', label: 'Amount is correct as of', type: 'date' }),
@@ -119,7 +135,7 @@ export const collections: Collection[] = [
     ],
   },
   {
-    key: 'programmes', label: 'Programmes', singular: 'programme', help: 'The areas the foundation works in. Each has its own page.', preview: '/programmes', titleField: 'title', imageField: 'image',
+    key: 'programmes', label: 'Our Seva', singular: 'area of work', help: 'The areas the foundation works in. Each has its own page.', preview: '/programmes', titleField: 'title', imageField: 'image',
     fields: [
       ...g('Basics', t('title', 'Title', { required: true }), area('summary', 'Short summary', { required: true }), img('image', 'Main photo', { required: true }), alt()),
       ...g('Page', area('focus', 'Our focus'), rich('body', 'Text'), { key: 'initiatives', label: 'What this includes', type: 'lines', help: 'One per line.' }, t('quote', 'Quote')),
@@ -177,6 +193,7 @@ export const collections: Collection[] = [
 const who: Field[] = [t('name', 'Name', { required: true }), t('phone', 'Phone', { required: true }), { key: 'email', label: 'Email', type: 'email' }]
 export const forms: Record<string, { label: string; fields: Field[] }> = {
   contact: { label: 'Contact message', fields: [...who, t('subject', 'About'), area('message', 'Message', { required: true })] },
+  celebrate: { label: 'Celebration request', fields: [...who, t('occasion', 'Occasion', { required: true }), { key: 'date', label: 'Date', type: 'date', required: true }, { key: 'plans', label: 'Would like to', type: 'lines' }, area('message', 'Anything else')] },
   volunteer: { label: 'Volunteer', fields: [...who, t('city', 'Area or city'), { key: 'interests', label: 'Wants to help with', type: 'lines' }, area('message', 'About them')] },
   blood: { label: 'Blood donor', fields: [...who, { key: 'group', label: 'Blood group', type: 'select', required: true, options: ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map((v) => ({ value: v, label: v })) }, t('city', 'Area or city', { required: true }), { key: 'lastDonated', label: 'Last donated', type: 'date' }] },
   help: { label: 'Request for a child', fields: [...who, t('relation', 'Relation to the child', { required: true }), t('childName', "Child's name", { required: true }), { key: 'childAge', label: "Child's age in years", type: 'number', required: true }, t('condition', 'Illness', { required: true }), t('hospital', 'Hospital and doctor', { required: true }), { key: 'estimate', label: 'Treatment estimate in rupees', type: 'number' }, t('city', 'Town and district', { required: true }), area('message', 'Situation', { required: true })] },

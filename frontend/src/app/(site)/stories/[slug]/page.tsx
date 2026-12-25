@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Share } from '@/components/site/Share'
-import { More, Pic, Rich, To } from '@/components/site/ui'
+import { Photo } from '@/components/site/photo'
+import { More, Rich, To } from '@/components/site/ui'
 import { getContent } from '@/lib/content'
 import { day, shareImage } from '@/lib/format'
 
@@ -20,7 +21,7 @@ export default async function Story(p: P) {
       <p className="font-semibold text-ribbon">{[day(s.date), s.time, s.place].filter(Boolean).join(', ')}</p>
       <h1 className="h-xl mt-3 !text-[clamp(2.3rem,4.6vw,3.9rem)]">{s.title}</h1>
       {s.summary && <p className="lead mt-5 text-soft">{s.summary}</p>}
-      {s.image && <div className="relative mt-10 aspect-[3/2] overflow-hidden rounded-3xl bg-mist"><Pic src={s.image} alt={s.imageAlt} sizes="860px" eager /></div>}
+      <Photo src={s.image} alt={s.imageAlt} sizes="860px" eager maxH={44} className="mt-10" />
       {s.body && <Rich className="lead mt-10 max-w-[64ch]">{s.body}</Rich>}
       {s.ctaLabel && s.ctaLink && <To href={s.ctaLink} className="btn btn-give mt-8">{s.ctaLabel}</To>}
       <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-7"><More href="/stories">All stories</More><Share path={`/stories/${s.slug}`} text={s.title} /></div>

@@ -25,7 +25,7 @@ const config: NextConfig = {
   // Addresses from the previous website keep working, so Google results and shared links are not lost.
   redirects: async () => Object.entries({
     '/our-programmes': '/programmes', '/gallery': '/media', '/contact-us': '/contact', '/privacy-policies': '/privacy',
-    '/fund-raising-campaign': '/children', '/healthcare-and-medical-support': '/programmes/healthcare', '/free-health-and-blood-donation-camp': '/programmes/health-and-blood-camps',
+    '/fund-raising-campaign': '/missions', '/children': '/missions', '/children/:slug': '/missions/:slug', '/what-we-do': '/programmes', '/healthcare-and-medical-support': '/programmes/healthcare', '/free-health-and-blood-donation-camp': '/programmes/health-and-blood-camps',
     '/elderly-and-vulnerable-people': '/programmes/elder-care', '/education-and-child-development': '/programmes/education', '/environmental-protection': '/programmes/environment',
     '/yoga-and-bhagavad-gita-shibiras': '/programmes/yoga-and-gita', '/animal-welfare': '/programmes/animal-welfare',
   }).map(([source, destination]) => ({ source, destination, permanent: true })),

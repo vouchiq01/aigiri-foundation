@@ -4,6 +4,7 @@ import { validate } from './fields.js'
 
 /** Starting content, taken from aigirifoundation.org (December 2026). After the first run everything is edited in the admin. */
 const I = (n: string) => `/images/${n}.webp`
+const photo = (n: string, imageAlt: string) => ({ image: I(n), imageAlt })
 
 export const seedSingletons: Record<string, unknown> = {
   site: {
@@ -12,7 +13,11 @@ export const seedSingletons: Record<string, unknown> = {
     phone: '+91 86600 28048', whatsapp: '918660028048', email: 'aigirifoundation.org@gmail.com', address: 'Aigiri Foundation, Kengeri, Bengaluru, Karnataka 560060',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=Kengeri+Bengaluru+560060',
     instagram: 'https://www.instagram.com/aigiri_foundation/', youtube: '', facebook: '',
-    noticeOn: true, noticeText: 'Chirasvi, a baby with SMA Type 1, needs treatment now.', noticeLinkLabel: 'Help her', noticeLink: '/children/chirasvi',
+    noticeOn: true, noticeText: 'Chirasvi, a baby with SMA Type 1, needs treatment now.', noticeLinkLabel: 'Help her', noticeLink: '/missions/chirasvi',
+    tickerOn: true, tickerLines: [
+      { text: 'Your birthday can be a blessing for a child', href: '/celebrate' }, { text: 'Scan, pay, done: giving takes less than a minute', href: '/donate' },
+      { text: 'Government hospitals need blood. Join our donor list', href: '/blood-donors' }, { text: 'Know a child who needs treatment? Tell us', href: '/ask-for-help' },
+    ],
     registrations: [
       { label: 'PAN', value: 'AAMTA5680J', note: '' },
       { label: '12AB (provisional registration)', value: 'AAMTA5680JE20261', note: 'Dated 19 August 2026. Valid for tax years 2026–27 to 2028–29.' },
@@ -23,9 +28,16 @@ export const seedSingletons: Record<string, unknown> = {
     shareImage: I('hero-child'),
   },
   menu: {
-    header: [{ label: 'Children', href: '/children' }, { label: 'What we do', href: '/programmes' }, { label: 'About', href: '/about' }, { label: 'Photos and videos', href: '/media' }, { label: 'Stories', href: '/stories' }, { label: 'Get involved', href: '/get-involved' }],
+    header: [
+      { label: 'Missions', href: '/missions', sub: [{ label: 'Active missions', href: '/missions#active' }, { label: 'Successful missions', href: '/missions#successful' }, { label: 'Past missions', href: '/missions#past' }, { label: 'Ask for help for a child', href: '/ask-for-help' }] },
+      { label: 'Our Seva', href: '/programmes', sub: [] }, { label: 'Celebrate', href: '/celebrate', sub: [] }, { label: 'About', href: '/about', sub: [] }, { label: 'Gallery', href: '/media', sub: [] }, { label: 'Stories', href: '/stories', sub: [] }, { label: 'Get involved', href: '/get-involved', sub: [] },
+    ],
     donateLabel: 'Donate', donateLink: '/donate',
-    footer: [{ label: "Children's campaigns", href: '/children' }, { label: 'What we do', href: '/programmes' }, { label: 'About us', href: '/about' }, { label: 'Ask for help for a child', href: '/ask-for-help' }, { label: 'Become a blood donor', href: '/blood-donors' }, { label: 'Volunteer', href: '/get-involved' }, { label: 'Reviews', href: '/reviews' }, { label: 'Transparency', href: '/transparency' }, { label: 'Contact', href: '/contact' }],
+    footer: [
+      { group: 'Missions', label: 'Active missions', href: '/missions#active' }, { group: 'Missions', label: 'Successful missions', href: '/missions#successful' }, { group: 'Missions', label: 'Past missions', href: '/missions#past' }, { group: 'Missions', label: 'Ask for help for a child', href: '/ask-for-help' },
+      { group: 'Take part', label: 'Donate', href: '/donate' }, { group: 'Take part', label: 'Celebrate a special day', href: '/celebrate' }, { group: 'Take part', label: 'Become a blood donor', href: '/blood-donors' }, { group: 'Take part', label: 'Volunteer', href: '/get-involved' },
+      { group: 'Foundation', label: 'About us', href: '/about' }, { group: 'Foundation', label: 'Our Seva', href: '/programmes' }, { group: 'Foundation', label: 'Transparency', href: '/transparency' }, { group: 'Foundation', label: 'Reviews', href: '/reviews' }, { group: 'Foundation', label: 'Contact', href: '/contact' },
+    ],
     legal: [{ label: 'Privacy policy', href: '/privacy' }, { label: 'Refunds and cancellations', href: '/refunds' }],
   },
   theme: { leaf: '#12382b', marigold: '#f5a524', ribbon: '#51318f', mist: '#eef4ea' },
@@ -33,10 +45,13 @@ export const seedSingletons: Record<string, unknown> = {
     heroTitle: 'No child should lose the chance to live because of money.',
     heroText: 'Aigiri Foundation stands beside families in Karnataka whose children need treatment they cannot pay for. We take one child at a time, and give that child everything we have.',
     heroImage: I('hero-child'), heroImageAlt: 'A smiling woman with her arm around a little girl in a pink dress, beside a cow in a dim shed',
-    heroPrimaryLabel: 'Help Chirasvi', heroPrimaryLink: '/children/chirasvi', heroSecondaryLabel: 'See what we do', heroSecondaryLink: '/programmes',
-    sections: ['campaign', 'programmes', 'founder', 'process', 'moments', 'social', 'events', 'reviews', 'news', 'press', 'ways', 'trust'].map((key) => ({ key, visible: key !== 'news' })),
+    heroPrimaryLabel: 'Help Chirasvi', heroPrimaryLink: '/missions/chirasvi', heroSecondaryLabel: 'See our Seva', heroSecondaryLink: '/programmes',
+    sections: ['campaign', 'supporters', 'programmes', 'celebrate', 'founder', 'process', 'moments', 'social', 'events', 'reviews', 'news', 'press', 'ways', 'trust'].map((key) => ({ key, visible: key !== 'news' })),
     campaignTitle: 'One child at a time', campaignText: 'We run a single major campaign, so that no family has to compete for our attention. Right now, that child is Chirasvi.',
     programmesTitle: 'Healing goes further than a hospital', programmesText: 'Between campaigns we are in villages, classrooms, old-age homes, goshalas and fields.',
+    supportersTitle: 'The hands behind every mission', supportersText: 'Every rupee is given by someone who chose to care. These are their names.',
+    celebrateTitle: 'Make your day someone’s blessing', celebrateText: 'A birthday, an anniversary, the memory of someone you love. Mark it with a gift to a child, and carry their blessings with you all year.', celebrateLabel: 'Celebrate with us',
+    celebrateImage: I('elder-felicitation'), celebrateImageAlt: 'Two elders in white seated beside a young woman holding a sapling and a certificate',
     founderQuote: 'If I cannot take away their pain, what can I do to make their journey a little easier?',
     founderText: 'In 2023, Rithiksha was diagnosed with breast cancer. While going through her own treatment she began to notice everyone else in the room: people fighting illness with no money left, children and elders with no one beside them.\n\nWhen life gave her a second chance, she chose not to live it for herself alone. That question became Aigiri Foundation.',
     founderName: 'Rithiksha', founderRole: 'Founder, Aigiri Foundation', founderImage: I('united-hospital'), founderImageAlt: 'A smiling woman in a yellow and blue saree holding a bouquet of white flowers at United Hospital', founderLinkLabel: 'Read the full story',
@@ -54,7 +69,7 @@ export const seedSingletons: Record<string, unknown> = {
     ways: [
       { title: 'Give blood', text: 'Government hospitals often call us for urgent blood. Tell us your group and area, and we will call when someone near you needs it.', linkLabel: 'Join the blood donor list', link: '/blood-donors' },
       { title: 'Give a day', text: 'Help at a health camp, teach a class, clean a goshala or carry a collection box.', linkLabel: 'Volunteer with us', link: '/get-involved' },
-      { title: 'Share a child’s story', text: 'One message in your family group can reach the person who is able to help.', linkLabel: 'Share Chirasvi’s story', link: '/children/chirasvi' },
+      { title: 'Share a child’s story', text: 'One message in your family group can reach the person who is able to help.', linkLabel: 'Share Chirasvi’s story', link: '/missions/chirasvi' },
       { title: 'Know a child who needs help?', text: 'If a family you know cannot pay for critical treatment, send us the details.', linkLabel: 'Ask for help', link: '/ask-for-help' },
     ],
     trustTitle: 'Registered and accountable', trustText: 'Aigiri Foundation is a charitable organisation with provisional registration under the Income Tax Act. Eligible donations may qualify for deduction under Section 80G.',
@@ -79,14 +94,25 @@ export const seedSingletons: Record<string, unknown> = {
     goals: [{ number: '3', title: 'Good health and well-being' }, { number: '4', title: 'Quality education' }, { number: '13', title: 'Climate action' }, { number: '15', title: 'Life on land' }],
   },
   pages: {
-    programmesTitle: 'What we do', programmesIntro: 'Eight areas of work, one belief: healing begins with compassion.',
-    campaignsTitle: 'One child at a time', campaignsIntro: 'Each of these children needed treatment far beyond what their family could pay. We take up one major campaign at a time, after checking the medical papers and the family’s situation.',
+    programmesTitle: 'Our Seva', programmesIntro: 'Seva is service that asks for nothing back. We carry it into hospitals, classrooms, old-age homes, goshalas and forests, with one belief: healing begins with compassion.',
+    programmesPhotos: [photo('tree-watering', 'People watering a new sapling from a clay pot'), photo('calf-hug', 'A man and a woman crouching with their arms around a brown calf'), photo('yoga-practice', 'A yoga session under a tree beside a painted wall')],
+    campaignsTitle: 'Every mission has a name', campaignsPhotos: [photo('campaign-volunteers', 'Young volunteers in white T-shirts holding donation boxes on a street'), photo('street-collection', 'Volunteers with a donation box outside a clothes stall')],
+    activeTitle: 'Active missions', activeText: 'The child we are fighting for right now.',
+    successTitle: 'Successful missions', successText: 'Children whose treatment was fully funded, because people like you stepped in.', successEmpty: 'The first name in this space will be the best day of our lives. Help us get there.',
+    pastTitle: 'Past missions', pastText: 'Campaigns that have closed. We stood with these families, and so did everyone who gave.',
+    campaignsIntro: 'Each of these children needed treatment far beyond what their family could pay. We take up one major campaign at a time, after checking the medical papers and the family’s situation.',
     storiesTitle: 'Stories', storiesIntro: 'News from the field, events you can join, and what the papers wrote.',
+    storiesPhotos: [photo('tree-drive', 'A group holding a banner on a village road during a plantation drive'), photo('tree-planting', 'Five people planting a sapling in red soil')],
     mediaTitle: 'Photos and videos', mediaIntro: 'From villages, classrooms, goshalas and streets across Karnataka.',
+    mediaPhotos: [photo('shibira-group', 'Women and children gathered around a rangoli in a courtyard'), photo('animal-child', 'A woman smiling at a girl while both hold animal welfare posters'), photo('calf-care', 'Two women feeding a young calf by hand')],
     involvedTitle: 'Get involved', involvedIntro: 'Time, blood, skills or a shared message: every kind of help reaches someone.',
+    involvedPhotos: [photo('goshala-team', 'Volunteers lined up outside a building after cleaning a goshala'), photo('tree-team', 'Volunteers standing on grass under young trees')],
     contactTitle: 'Talk to us', contactIntro: 'WhatsApp is the fastest way to reach us.',
+    contactPhotos: [photo('volunteers-tshirt', 'Two women in black Aigiri T-shirts')],
     reviewsTitle: 'What people say', reviewsIntro: 'Have you volunteered with us, donated, or been helped? Tell others in your own words.',
+    reviewsPhotos: [photo('shibira-women', 'A large group of women in colourful sarees in a courtyard')],
     helpTitle: 'Ask for help for a child', helpIntro: 'If your child, or a child you know, needs critical treatment the family cannot afford, tell us here. Please read these points first.',
+    helpPhotos: [photo('campaign-women', 'Three women holding donation boxes under a decorated tent')],
     helpRules: [
       { title: 'Children under 18 only', text: 'We cannot take fundraising requests for adults, or for anything other than medical treatment.' },
       { title: 'Critical treatment only', text: 'Serious conditions and life-saving care.' },
@@ -94,7 +120,27 @@ export const seedSingletons: Record<string, unknown> = {
       { title: 'One campaign at a time', text: 'We cannot start a new major campaign while another is active, and sending a request does not guarantee support. Every case is considered on its own.' },
     ],
     bloodTitle: 'Become a blood donor', bloodIntro: 'We help government hospitals meet urgent blood requirements. Leave your blood group and area, and we will call you only when someone nearby needs it.',
+    bloodPhotos: [photo('blood-camp-volunteers', 'Medical students and volunteers holding saplings at a blood donation camp')],
     volunteerTitle: 'Volunteer with us', volunteerIntro: 'Tell us a little about yourself and we will get in touch before the next activity.',
+  },
+  celebrate: {
+    title: 'Make your day someone’s blessing', intro: 'Cakes are finished by evening. A gift to a child in need stays with you far longer. Give on your special day, in your name or in the name of someone you love, and take their blessings home.',
+    photos: [photo('students-tree', 'Dozens of students sitting together under a large tree'), photo('goshala-feeding', 'A volunteer feeding a calf under a tin roof'), photo('elder-blessing', 'An elder being honoured with a traditional turban at a ceremony')],
+    occasionsTitle: 'What are you celebrating?',
+    occasions: [
+      { name: 'Birthday', title: 'A birthday', text: 'Yours, your child’s or a friend’s. Begin the new year of life by giving.', ask: 'Whose birthday is it?', thanks: 'Happy birthday! May this year be as kind to you as you have been today.' },
+      { name: 'Wedding anniversary', title: 'A wedding anniversary', text: 'Mark the years together with a gift that keeps another family together.', ask: 'Whose anniversary is it?', thanks: 'Happy anniversary! May your home always be full.' },
+      { name: 'In loving memory', title: 'In loving memory', text: 'On a remembrance day, let their kindness reach one more person.', ask: 'Who are you remembering?', thanks: 'Their name now stands beside a kind act. Thank you.' },
+      { name: 'New beginning', title: 'A new beginning', text: 'A new baby, a new home, a first salary or an exam passed.', ask: 'What is the good news?', thanks: 'Congratulations! May it grow and flourish.' },
+    ],
+    ideasTitle: 'Ways to spend the day with us', ideasText: 'Giving online takes a minute. If you would like to be there yourself, choose a kind of seva and we will plan it with you.',
+    ideas: [
+      { title: 'With elders', text: 'Sit with them, share a meal and take their blessings.', ...photo('elder-felicitation', 'Two elders in white seated beside a young woman holding a sapling and a certificate') },
+      { title: 'At a goshala', text: 'Feed and care for the cows with your family.', ...photo('goshala-family', 'A family group standing in a cow shelter') },
+      { title: 'With school children', text: 'Bring kits or learning materials to a government school.', ...photo('students-tree', 'Dozens of students sitting together under a large tree') },
+      { title: 'Plant a tree', text: 'One sapling in your name, growing a little every birthday.', ...photo('tree-planting', 'Five people planting a sapling in red soil') },
+    ],
+    wishesTitle: 'Celebrated with us', visitTitle: 'Plan your day with us', visitText: 'Tell us the date and what you have in mind. We will call you to work out what is possible.',
   },
   donate: {
     title: 'Give a child a chance', intro: 'Your donation goes to treatment for children and to our work in health, education, animal welfare and nature.',
@@ -105,11 +151,11 @@ export const seedSingletons: Record<string, unknown> = {
     bankName: '', accountName: '', accountNumber: '', ifsc: '',
     taxNote: 'Aigiri Foundation has provisional approval under Section 80G of the Income Tax Act. Eligible donations may qualify for a deduction, subject to the conditions and limits of the Act. Please give accurate details, including your PAN, and keep your receipt.',
     refundNote: 'Donations cannot be refunded or cancelled once received.', foreignNote: 'Donating from outside India? Please message us first, so we can tell you what the law allows.', showDonors: true,
+    topTitle: 'Wall of kindness', topText: 'Confirmed gifts, with the names of those who agreed to be named.', topEmpty: 'The wall is waiting for its first name. It could be yours.',
   },
 }
 
 type Seed = { slug: string; published?: boolean; data: Record<string, unknown> }
-const photo = (n: string, imageAlt: string) => ({ image: I(n), imageAlt })
 const pic = (slug: string, category: string, caption: string, imageAlt: string, featured = false): Seed => ({ slug, data: { image: I(slug), caption, imageAlt, category, featured } })
 
 export const seedEntries: Record<string, Seed[]> = {
@@ -134,7 +180,7 @@ export const seedEntries: Record<string, Seed[]> = {
       focus: 'Helping children under 18 get critical treatment their families cannot afford.',
       body: 'We support children from financially disadvantaged families who need highly specialised and expensive treatment that is not readily available through government hospitals.\n\nTo make sure help reaches those who genuinely need it, every request goes through medical, financial and document checks. We take up only one major campaign at a time.',
       initiatives: ['Bone marrow transplants', 'ECMO', 'Lung transplants', 'Advanced therapies for rare diseases such as Spinal Muscular Atrophy (SMA)'], quote: 'Financial limitations should never stand in the way of a child’s chance to live.',
-      photos: [photo('street-collection', 'Volunteers with a donation box outside a clothes stall'), photo('campaign-vidhana-soudha', 'A volunteer holding a donation box in front of Vidhana Soudha'), photo('campaign-women', 'Three women holding donation boxes under a decorated tent')], ctaLabel: 'See the children', ctaLink: '/children' } },
+      photos: [photo('street-collection', 'Volunteers with a donation box outside a clothes stall'), photo('campaign-vidhana-soudha', 'A volunteer holding a donation box in front of Vidhana Soudha'), photo('campaign-women', 'Three women holding donation boxes under a decorated tent')], ctaLabel: 'See our missions', ctaLink: '/missions' } },
     { slug: 'healthcare', data: { title: 'Healthcare and medical support', summary: 'Health camps, medical awareness and support for urgent treatment.', ...photo('cpr-training', 'A nurse guiding a young man as he practises CPR on a training dummy'),
       focus: 'Making healthcare and health information more accessible to rural and underserved communities.',
       body: 'Our objective is not only to help when illness occurs, but to promote prevention, early awareness, healthy habits and timely access to care.\n\nAll medical programmes are run with qualified healthcare professionals.',
@@ -207,7 +253,7 @@ export const seedEntries: Record<string, Seed[]> = {
   ],
   news: [
     { slug: 'save-chirasvi-begins', data: { title: 'The campaign for Chirasvi begins', date: '2026-11-24', summary: 'We met Chirasvi’s family and shared the first part of her story. She has SMA Type 1, and her treatment costs around ₹11 crore.', ...photo('chirasvi-visit', 'Two women sitting on the floor of a home, talking closely'),
-      body: 'On 24 November 2026 we shared the first part of Chirasvi’s story.\n\nShe is a baby with Spinal Muscular Atrophy Type 1, and her treatment costs around ₹11 crore. After visiting the family, we made her our one active campaign.\n\nIn the weeks since, people across Karnataka have collected on streets, in shops and online.\n\n[Read about Chirasvi and help](/children/chirasvi)' } },
+      body: 'On 24 November 2026 we shared the first part of Chirasvi’s story.\n\nShe is a baby with Spinal Muscular Atrophy Type 1, and her treatment costs around ₹11 crore. After visiting the family, we made her our one active campaign.\n\nIn the weeks since, people across Karnataka have collected on streets, in shops and online.\n\n[Read about Chirasvi and help](/missions/chirasvi)' } },
   ],
   press: [{ slug: 'kannada-prabha-tree-planting', data: { title: 'Trees planted at Gowdahalli for World Environment Day', outlet: 'Kannada Prabha', date: '', summary: 'Aigiri and Samarasya Trust planted saplings with Kadgal Resort in the grounds of the Muneshwara Swamy temple at Gowdahalli, Kanakapura.', ...photo('press-kannadaprabha', 'Kannada newspaper article with a photo of people planting a sapling'), link: '' } }],
   team: [{ slug: 'rithiksha', data: { name: 'Rithiksha', role: 'Founder', bio: 'A breast cancer survivor who turned her second chance into a foundation.', photo: '' } }],

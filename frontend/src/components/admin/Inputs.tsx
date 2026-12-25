@@ -9,7 +9,7 @@ import { MediaPicker } from './Media'
 type Errors = Record<string, string>
 interface P { f: Field; value: any; onChange: (v: any) => void; errors: Errors; path: string }
 
-const PAGES: [string, string][] = [['/', 'Home'], ['/children', "Children's campaigns"], ['/programmes', 'What we do'], ['/about', 'About'], ['/media', 'Photos and videos'], ['/stories', 'Stories'], ['/get-involved', 'Get involved'], ['/donate', 'Donate'], ['/blood-donors', 'Blood donors'], ['/ask-for-help', 'Ask for help'], ['/reviews', 'Reviews'], ['/transparency', 'Transparency'], ['/contact', 'Contact'], ['/privacy', 'Privacy'], ['/refunds', 'Refunds']]
+const PAGES: [string, string][] = [['/', 'Home'], ['/missions', 'Missions'], ['/missions#active', 'Active missions'], ['/missions#successful', 'Successful missions'], ['/missions#past', 'Past missions'], ['/programmes', 'Our Seva'], ['/celebrate', 'Birthdays and special days'], ['/about', 'About'], ['/media', 'Photos and videos'], ['/stories', 'Stories'], ['/get-involved', 'Get involved'], ['/donate', 'Donate'], ['/blood-donors', 'Blood donors'], ['/ask-for-help', 'Ask for help'], ['/reviews', 'Reviews'], ['/transparency', 'Transparency'], ['/contact', 'Contact'], ['/privacy', 'Privacy'], ['/refunds', 'Refunds']]
 
 export function Input({ f, value, onChange, errors, path }: P) {
   const id = useId()

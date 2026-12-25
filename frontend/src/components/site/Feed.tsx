@@ -21,7 +21,7 @@ export function Feed({ items }: { items: FeedItem[] }) {
         <span className={`relative block overflow-hidden rounded-xl bg-leaf ${wide ? 'aspect-video' : 'aspect-[4/5]'}`}>
           {it.thumb && <NextImage src={it.thumb} alt="" fill sizes="(min-width:1024px) 25vw, 70vw" className={`object-cover transition-opacity duration-300 group-hover:opacity-85 ${!wide && it.provider === 'youtube' ? 'scale-[1.36]' : ''}`} />}
           {it.isVideo && <span className="absolute inset-0 grid place-items-center"><span className="grid size-16 place-items-center rounded-full bg-marigold text-[#1c1503] transition-transform group-hover:scale-110"><Play className="ml-1 size-7 fill-current" aria-hidden /></span></span>}
-          <span className="absolute top-3 left-3 grid size-9 place-items-center rounded-lg bg-white text-leaf"><Icon /></span>
+          <span className="absolute top-3 left-3 grid size-9 place-items-center rounded-lg bg-white" style={{ color: it.provider === 'youtube' ? '#ff0000' : '#e4405f' }}><Icon /></span>
         </span>
         <span className="mt-3 line-clamp-3 leading-snug font-medium">{it.title || 'See the post'}</span>
         {(it.credit || it.at) && <span className="mt-1 block text-base text-soft">{it.credit ? `By ${it.credit}` : day(it.at!)}</span>}

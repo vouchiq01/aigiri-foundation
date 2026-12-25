@@ -1,7 +1,6 @@
 import { randomInt } from 'node:crypto'
 import express, { Router } from 'express'
 import { rateLimit } from 'express-rate-limit'
-import QRCode from 'qrcode'
 import { z } from 'zod'
 import { encrypt, hmac, randomToken, safeEqual } from '../crypto.js'
 import { q } from '../db.js'
@@ -16,9 +15,14 @@ export const razorpayWebhook = Router()
 const limit = rateLimit({ keyGenerator: byIp, windowMs: 15 * 60_000, limit: 30, standardHeaders: true, legacyHeaders: false, message: { error: 'Too many attempts. Please wait a few minutes.' } })
 
 const donation = z.object({
-  amount: z.coerce.number({ error: 'Enter an amount' }).int('Enter whole rupees').min(10, 'The smallest donation is ₹10').max(500_000, 'For more than ₹5 lakh, please contact us directly'),
-  name: z.string().trim().min(2, 'Please enter your name').max(120),
-  phone: z.string().trim().max(20).refine((v) => v.replace(/\D/g, '').length >= 10, 'Please enter a 10-digit phone number'),
+  amount: z.coerce.number({ error: 'Enter an amount' }).int('Enter whole rupees').min(1, 'Enter an amount').max(500_000, 'For more than ₹5 lakh, please contact us directly'),
+  // The number the donor's page put in the payment note, so it can be found on the bank statement.
+  ref: z.union([z.literal(''), z.string().regex(/^AF\d{12}$/)]).default(''),
+  utr: z.string().transform((v) => v.replace(/\s/g, '')).pipe(z.string().regex(/^(\d{12})?$/, 'The UPI reference (UTR) has 12 digits')).default(''),
+  name: z.string().trim().max(120).default(''),
+  phone: z.string().trim().max(20).refine((v) => !v || v.replace(/\D/g, '').length >= 10, 'Please enter a 10-digit phone number').default(''),
+  occasion: z.string().trim().max(60).default(''),
+  honouree: z.string().trim().max(80).default(''),
   email: z.union([z.literal(''), z.email('That does not look like an email address')]).default(''),
   campaign: z.string().max(100).default(''),
   message: z.string().trim().max(280).default(''),
@@ -28,15 +32,13 @@ const donation = z.object({
   address: z.string().trim().max(500).default(''),
 }).superRefine((d, ctx) => {
   if (!d.wantsReceipt) return
+  if (d.name.length < 2) ctx.addIssue({ code: 'custom', path: ['name'], message: 'Your name is needed on the 80G receipt' })
+  if (!d.phone) ctx.addIssue({ code: 'custom', path: ['phone'], message: 'We need a phone number to send your receipt' })
   if (!/^[A-Z]{5}\d{4}[A-Z]$/.test(d.pan)) ctx.addIssue({ code: 'custom', path: ['pan'], message: 'A PAN looks like ABCDE1234F' })
   if (d.address.length < 8) ctx.addIssue({ code: 'custom', path: ['address'], message: 'Your address is needed on the 80G receipt' })
 })
 
 export const newRef = () => 'AF' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + String(randomInt(0, 1_000_000)).padStart(6, '0')
-
-export function upiLink(id: string, name: string, rupees: number, ref: string) {
-  return `upi://pay?pa=${encodeURIComponent(id).replace('%40', '@')}&pn=${encodeURIComponent(name)}&am=${rupees.toFixed(2)}&cu=INR&tn=${encodeURIComponent(ref)}`
-}
 
 /** Marks a donation paid exactly once, however many times the gateway tells us. */
 export async function confirmDonation(where: string, value: string, paymentId: string | null) {
@@ -45,6 +47,11 @@ export async function confirmDonation(where: string, value: string, paymentId: s
   return rows[0]
 }
 
+/**
+ * With Razorpay: opens an order, confirmed by the gateway once paid.
+ * Without it: the donor has already paid by the QR code on the website and tells us so. Nothing counts until an owner
+ * finds the money on the bank statement and confirms it.
+ */
 donationRoutes.post('/', limit, async (req, res) => {
   const r = donation.safeParse(req.body)
   if (!r.success) throw bad('Please check the highlighted fields', Object.fromEntries(r.error.issues.map((i) => [String(i.path[0]), i.message])))
@@ -55,10 +62,13 @@ donationRoutes.post('/', limit, async (req, res) => {
     if (!c) throw bad('That campaign is no longer open')
     campaignId = c.id
   }
-  const ref = newRef(), token = randomToken(), paise = d.amount * 100
-  const [settings] = await q("select data from singletons where key = 'donate'")
+  if (d.occasion) {
+    const [c] = await q("select data->'occasions' as list from singletons where key = 'celebrate'")
+    if (!(c?.list ?? []).some((o: any) => o.name === d.occasion)) throw bad('Please choose the occasion again', { occasion: 'Please choose from the list' })
+  }
+  const token = randomToken(), paise = d.amount * 100
   const useRazorpay = Boolean(env.razorpayKeyId && env.razorpayKeySecret)
-  if (!useRazorpay && !settings?.data?.upiId) throw new HttpError(503, 'Online donations are not set up yet. Please contact us on WhatsApp.')
+  let ref = !useRazorpay && d.ref ? d.ref : newRef()
 
   let orderId: string | null = null
   if (useRazorpay) {
@@ -70,26 +80,15 @@ donationRoutes.post('/', limit, async (req, res) => {
     if (!o?.ok) throw new HttpError(502, 'The payment service is not answering. Please try again in a minute.')
     orderId = ((await o.json()) as any).id
   }
-  await q(`insert into donations (ref, token, amount_paise, method, campaign_id, donor_name, donor_email, donor_phone, donor_address, pan_encrypted, message, anonymous, razorpay_order_id)
-    values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)`,
-    [ref, token, paise, useRazorpay ? 'razorpay' : 'upi', campaignId, d.name, d.email, d.phone, d.wantsReceipt ? d.address : '', d.wantsReceipt ? encrypt(d.pan) : null, d.message, d.anonymous, orderId])
+  const pan = d.wantsReceipt ? encrypt(d.pan) : null
+  const save = () => q(`insert into donations (ref, token, amount_paise, method, status, campaign_id, donor_name, donor_email, donor_phone, donor_address, pan_encrypted, message, anonymous, razorpay_order_id, utr, occasion, honouree)
+    values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17) on conflict (ref) do nothing returning ref`,
+    [ref, token, paise, useRazorpay ? 'razorpay' : 'upi', useRazorpay ? 'pending' : 'submitted', campaignId, d.name, d.email, d.phone, d.wantsReceipt ? d.address : '', pan, d.message, d.anonymous, orderId, useRazorpay ? null : d.utr || null, d.occasion, d.occasion ? d.honouree : ''])
+  if (!(await save())[0]) { ref = newRef(); if (!(await save())[0]) throw new HttpError(503, 'Please try once more') } // that number was already used
 
   if (useRazorpay) { res.status(201).json({ mode: 'razorpay', ref, token, orderId, keyId: env.razorpayKeyId, amount: paise }); return }
-  const link = upiLink(settings.data.upiId, settings.data.upiName, d.amount, ref)
-  res.status(201).json({ mode: 'upi', ref, token, link, qr: await QRCode.toDataURL(link, { width: 480, margin: 1 }), upiId: settings.data.upiId })
-})
-
-/** UPI: the donor tells us the bank reference; a person at the foundation confirms it against the statement. */
-donationRoutes.post('/:ref/paid', limit, async (req, res) => {
-  const utr = String(req.body?.utr ?? '').replace(/\s/g, '')
-  if (!/^\d{12}$/.test(utr)) throw bad('Please check the number', { utr: 'The UPI reference (UTR) has 12 digits' })
-  const [d] = await q("select id, token, status, ref, amount_paise from donations where ref = $1 and method = 'upi'", [req.params.ref])
-  if (!d || !safeEqual(d.token, String(req.body?.token ?? ''))) throw notFound('Donation not found')
-  if (d.status === 'pending' || d.status === 'submitted') {
-    await q("update donations set status = 'submitted', utr = $2 where id = $1", [d.id, utr])
-    if (d.status === 'pending') notify('UPI donation to confirm', { Reference: d.ref, Amount: `₹${Number(d.amount_paise) / 100}`, UTR: utr })
-  }
-  res.json({ ok: true })
+  notify('UPI donation to confirm', { Reference: ref, Amount: `₹${d.amount}`, UTR: d.utr || 'not given' })
+  res.status(201).json({ mode: 'upi', ref })
 })
 
 donationRoutes.post('/verify', limit, async (req, res) => {

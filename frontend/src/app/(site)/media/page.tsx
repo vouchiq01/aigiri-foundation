@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Feed } from '@/components/site/Feed'
 import { Albums } from '@/components/site/Gallery'
-import { PageHead } from '@/components/site/ui'
+import { PageTop, ratio } from '@/components/site/photo'
 import { getContent } from '@/lib/content'
 import { feedItems } from '@/lib/feed'
 
@@ -10,9 +10,9 @@ export default async function Media() {
   const c = await getContent(), feed = feedItems(c)
   return (
     <>
-      <PageHead title={c.pages.mediaTitle} intro={c.pages.mediaIntro} />
+      <PageTop title={c.pages.mediaTitle} intro={c.pages.mediaIntro} photos={c.pages.mediaPhotos} />
       {feed.length > 0 && <section className="wrap band border-b border-line"><h2 className="h-lg mb-10">Latest videos and posts</h2><Feed items={feed} /></section>}
-      <section className="wrap band"><h2 className="h-lg mb-8">Photos</h2><Albums items={c.gallery} /></section>
+      <section className="wrap band"><h2 className="h-lg mb-8">Photos</h2><Albums items={c.gallery.map((g) => ({ ...g, r: ratio(c, g.image) }))} /></section>
     </>
   )
 }

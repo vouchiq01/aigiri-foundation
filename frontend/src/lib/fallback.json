@@ -1,13 +1,13 @@
 {
- "builtAt": 1798131874801,
+ "builtAt": 1798182275934,
  "home": {
   "heroTitle": "No child should lose the chance to live because of money.",
   "heroText": "Aigiri Foundation stands beside families in Karnataka whose children need treatment they cannot pay for. We take one child at a time, and give that child everything we have.",
   "heroImage": "/images/hero-child.webp",
   "heroImageAlt": "A smiling woman with her arm around a little girl in a pink dress, beside a cow in a dim shed",
   "heroPrimaryLabel": "Help Chirasvi",
-  "heroPrimaryLink": "/children/chirasvi",
-  "heroSecondaryLabel": "See what we do",
+  "heroPrimaryLink": "/missions/chirasvi",
+  "heroSecondaryLabel": "See our Seva",
   "heroSecondaryLink": "/programmes",
   "sections": [
    {
@@ -15,7 +15,15 @@
     "visible": true
    },
    {
+    "key": "supporters",
+    "visible": true
+   },
+   {
     "key": "programmes",
+    "visible": true
+   },
+   {
+    "key": "celebrate",
     "visible": true
    },
    {
@@ -61,8 +69,15 @@
   ],
   "campaignTitle": "One child at a time",
   "campaignText": "We run a single major campaign, so that no family has to compete for our attention. Right now, that child is Chirasvi.",
+  "supportersTitle": "The hands behind every mission",
+  "supportersText": "Every rupee is given by someone who chose to care. These are their names.",
   "programmesTitle": "Healing goes further than a hospital",
   "programmesText": "Between campaigns we are in villages, classrooms, old-age homes, goshalas and fields.",
+  "celebrateTitle": "Make your day someone’s blessing",
+  "celebrateText": "A birthday, an anniversary, the memory of someone you love. Mark it with a gift to a child, and carry their blessings with you all year.",
+  "celebrateLabel": "Celebrate with us",
+  "celebrateImage": "/images/elder-felicitation.webp",
+  "celebrateImageAlt": "Two elders in white seated beside a young woman holding a sapling and a certificate",
   "founderQuote": "If I cannot take away their pain, what can I do to make their journey a little easier?",
   "founderText": "In 2023, Rithiksha was diagnosed with breast cancer. While going through her own treatment she began to notice everyone else in the room: people fighting illness with no money left, children and elders with no one beside them.\n\nWhen life gave her a second chance, she chose not to live it for herself alone. That question became Aigiri Foundation.",
   "founderName": "Rithiksha",
@@ -114,7 +129,7 @@
     "linkLabel": "Volunteer with us"
    },
    {
-    "link": "/children/chirasvi",
+    "link": "/missions/chirasvi",
     "text": "One message in your family group can reach the person who is able to help.",
     "title": "Share a child’s story",
     "linkLabel": "Share Chirasvi’s story"
@@ -182,22 +197,105 @@
   ]
  },
  "pages": {
-  "programmesTitle": "What we do",
-  "programmesIntro": "Eight areas of work, one belief: healing begins with compassion.",
-  "campaignsTitle": "One child at a time",
+  "programmesTitle": "Our Seva",
+  "programmesIntro": "Seva is service that asks for nothing back. We carry it into hospitals, classrooms, old-age homes, goshalas and forests, with one belief: healing begins with compassion.",
+  "programmesPhotos": [
+   {
+    "image": "/images/tree-watering.webp",
+    "imageAlt": "People watering a new sapling from a clay pot"
+   },
+   {
+    "image": "/images/calf-hug.webp",
+    "imageAlt": "A man and a woman crouching with their arms around a brown calf"
+   },
+   {
+    "image": "/images/yoga-practice.webp",
+    "imageAlt": "A yoga session under a tree beside a painted wall"
+   }
+  ],
+  "campaignsTitle": "Every mission has a name",
   "campaignsIntro": "Each of these children needed treatment far beyond what their family could pay. We take up one major campaign at a time, after checking the medical papers and the family’s situation.",
+  "campaignsPhotos": [
+   {
+    "image": "/images/campaign-volunteers.webp",
+    "imageAlt": "Young volunteers in white T-shirts holding donation boxes on a street"
+   },
+   {
+    "image": "/images/street-collection.webp",
+    "imageAlt": "Volunteers with a donation box outside a clothes stall"
+   }
+  ],
+  "activeTitle": "Active missions",
+  "activeText": "The child we are fighting for right now.",
+  "successTitle": "Successful missions",
+  "successText": "Children whose treatment was fully funded, because people like you stepped in.",
+  "successEmpty": "The first name in this space will be the best day of our lives. Help us get there.",
+  "pastTitle": "Past missions",
+  "pastText": "Campaigns that have closed. We stood with these families, and so did everyone who gave.",
   "storiesTitle": "Stories",
   "storiesIntro": "News from the field, events you can join, and what the papers wrote.",
+  "storiesPhotos": [
+   {
+    "image": "/images/tree-drive.webp",
+    "imageAlt": "A group holding a banner on a village road during a plantation drive"
+   },
+   {
+    "image": "/images/tree-planting.webp",
+    "imageAlt": "Five people planting a sapling in red soil"
+   }
+  ],
   "mediaTitle": "Photos and videos",
   "mediaIntro": "From villages, classrooms, goshalas and streets across Karnataka.",
+  "mediaPhotos": [
+   {
+    "image": "/images/shibira-group.webp",
+    "imageAlt": "Women and children gathered around a rangoli in a courtyard"
+   },
+   {
+    "image": "/images/animal-child.webp",
+    "imageAlt": "A woman smiling at a girl while both hold animal welfare posters"
+   },
+   {
+    "image": "/images/calf-care.webp",
+    "imageAlt": "Two women feeding a young calf by hand"
+   }
+  ],
   "involvedTitle": "Get involved",
   "involvedIntro": "Time, blood, skills or a shared message: every kind of help reaches someone.",
+  "involvedPhotos": [
+   {
+    "image": "/images/goshala-team.webp",
+    "imageAlt": "Volunteers lined up outside a building after cleaning a goshala"
+   },
+   {
+    "image": "/images/tree-team.webp",
+    "imageAlt": "Volunteers standing on grass under young trees"
+   }
+  ],
   "contactTitle": "Talk to us",
   "contactIntro": "WhatsApp is the fastest way to reach us.",
+  "contactPhotos": [
+   {
+    "image": "/images/volunteers-tshirt.webp",
+    "imageAlt": "Two women in black Aigiri T-shirts"
+   }
+  ],
   "reviewsTitle": "What people say",
   "reviewsIntro": "Have you volunteered with us, donated, or been helped? Tell others in your own words.",
+  "reviewsPhotos": [
+   {
+    "image": "/images/shibira-women.webp",
+    "imageAlt": "A large group of women in colourful sarees in a courtyard"
+   }
+  ],
   "helpTitle": "Ask for help for a child",
   "helpIntro": "If your child, or a child you know, needs critical treatment the family cannot afford, tell us here. Please read these points first.",
+  "helpPhotos": [
+   {
+    "image": "/images/campaign-women.webp",
+    "imageAlt": "Three women holding donation boxes under a decorated tent"
+   }
+  ],
   "helpRules": [
    {
     "text": "We cannot take fundraising requests for adults, or for anything other than medical treatment.",
@@ -218,8 +316,94 @@
   ],
   "bloodTitle": "Become a blood donor",
   "bloodIntro": "We help government hospitals meet urgent blood requirements. Leave your blood group and area, and we will call you only when someone nearby needs it.",
+  "bloodPhotos": [
+   {
+    "image": "/images/blood-camp-volunteers.webp",
+    "imageAlt": "Medical students and volunteers holding saplings at a blood donation camp"
+   }
+  ],
   "volunteerTitle": "Volunteer with us",
   "volunteerIntro": "Tell us a little about yourself and we will get in touch before the next activity."
+ },
+ "celebrate": {
+  "title": "Make your day someone’s blessing",
+  "intro": "Cakes are finished by evening. A gift to a child in need stays with you far longer. Give on your special day, in your name or in the name of someone you love, and take their blessings home.",
+  "photos": [
+   {
+    "image": "/images/students-tree.webp",
+    "imageAlt": "Dozens of students sitting together under a large tree"
+   },
+   {
+    "image": "/images/goshala-feeding.webp",
+    "imageAlt": "A volunteer feeding a calf under a tin roof"
+   },
+   {
+    "image": "/images/elder-blessing.webp",
+    "imageAlt": "An elder being honoured with a traditional turban at a ceremony"
+   }
+  ],
+  "occasionsTitle": "What are you celebrating?",
+  "occasions": [
+   {
+    "ask": "Whose birthday is it?",
+    "name": "Birthday",
+    "text": "Yours, your child’s or a friend’s. Begin the new year of life by giving.",
+    "title": "A birthday",
+    "thanks": "Happy birthday! May this year be as kind to you as you have been today."
+   },
+   {
+    "ask": "Whose anniversary is it?",
+    "name": "Wedding anniversary",
+    "text": "Mark the years together with a gift that keeps another family together.",
+    "title": "A wedding anniversary",
+    "thanks": "Happy anniversary! May your home always be full."
+   },
+   {
+    "ask": "Who are you remembering?",
+    "name": "In loving memory",
+    "text": "On a remembrance day, let their kindness reach one more person.",
+    "title": "In loving memory",
+    "thanks": "Their name now stands beside a kind act. Thank you."
+   },
+   {
+    "ask": "What is the good news?",
+    "name": "New beginning",
+    "text": "A new baby, a new home, a first salary or an exam passed.",
+    "title": "A new beginning",
+    "thanks": "Congratulations! May it grow and flourish."
+   }
+  ],
+  "ideasTitle": "Ways to spend the day with us",
+  "ideasText": "Giving online takes a minute. If you would like to be there yourself, choose a kind of seva and we will plan it with you.",
+  "ideas": [
+   {
+    "text": "Sit with them, share a meal and take their blessings.",
+    "image": "/images/elder-felicitation.webp",
+    "title": "With elders",
+    "imageAlt": "Two elders in white seated beside a young woman holding a sapling and a certificate"
+   },
+   {
+    "text": "Feed and care for the cows with your family.",
+    "image": "/images/goshala-family.webp",
+    "title": "At a goshala",
+    "imageAlt": "A family group standing in a cow shelter"
+   },
+   {
+    "text": "Bring kits or learning materials to a government school.",
+    "image": "/images/students-tree.webp",
+    "title": "With school children",
+    "imageAlt": "Dozens of students sitting together under a large tree"
+   },
+   {
+    "text": "One sapling in your name, growing a little every birthday.",
+    "image": "/images/tree-planting.webp",
+    "title": "Plant a tree",
+    "imageAlt": "Five people planting a sapling in red soil"
+   }
+  ],
+  "wishesTitle": "Celebrated with us",
+  "visitTitle": "Plan your day with us",
+  "visitText": "Tell us the date and what you have in mind. We will call you to work out what is possible."
  },
  "donate": {
   "title": "Give a child a chance",
@@ -253,7 +437,10 @@
   "taxNote": "Aigiri Foundation has provisional approval under Section 80G of the Income Tax Act. Eligible donations may qualify for a deduction, subject to the conditions and limits of the Act. Please give accurate details, including your PAN, and keep your receipt.",
   "refundNote": "Donations cannot be refunded or cancelled once received.",
   "foreignNote": "Donating from outside India? Please message us first, so we can tell you what the law allows.",
-  "showDonors": true
+  "showDonors": true,
+  "topTitle": "Wall of kindness",
+  "topText": "Confirmed gifts, with the names of those who agreed to be named.",
+  "topEmpty": "The wall is waiting for its first name. It could be yours."
  },
  "site": {
   "name": "Aigiri Foundation",
@@ -270,10 +457,29 @@
   "instagram": "https://www.instagram.com/aigiri_foundation/",
   "youtube": "",
   "facebook": "",
+  "tickerOn": true,
   "noticeOn": true,
   "noticeText": "Chirasvi, a baby with SMA Type 1, needs treatment now.",
   "noticeLinkLabel": "Help her",
-  "noticeLink": "/children/chirasvi",
+  "noticeLink": "/missions/chirasvi",
+  "tickerLines": [
+   {
+    "href": "/celebrate",
+    "text": "Your birthday can be a blessing for a child"
+   },
+   {
+    "href": "/donate",
+    "text": "Scan, pay, done: giving takes less than a minute"
+   },
+   {
+    "href": "/blood-donors",
+    "text": "Government hospitals need blood. Join our donor list"
+   },
+   {
+    "href": "/ask-for-help",
+    "text": "Know a child who needs treatment? Tell us"
+   }
+  ],
   "registrations": [
    {
     "note": "",
@@ -298,26 +504,54 @@
  "menu": {
   "header": [
    {
-    "href": "/children",
-    "label": "Children"
+    "sub": [
+     {
+      "href": "/missions#active",
+      "label": "Active missions"
+     },
+     {
+      "href": "/missions#successful",
+      "label": "Successful missions"
+     },
+     {
+      "href": "/missions#past",
+      "label": "Past missions"
+     },
+     {
+      "href": "/ask-for-help",
+      "label": "Ask for help for a child"
+     }
+    ],
+    "href": "/missions",
+    "label": "Missions"
    },
    {
+    "sub": [],
     "href": "/programmes",
-    "label": "What we do"
+    "label": "Our Seva"
    },
    {
+    "sub": [],
+    "href": "/celebrate",
+    "label": "Celebrate"
+   },
+   {
+    "sub": [],
     "href": "/about",
     "label": "About"
    },
    {
+    "sub": [],
     "href": "/media",
-    "label": "Photos and videos"
+    "label": "Gallery"
    },
    {
+    "sub": [],
     "href": "/stories",
     "label": "Stories"
    },
    {
+    "sub": [],
     "href": "/get-involved",
     "label": "Get involved"
    }
@@ -326,39 +560,68 @@
   "donateLink": "/donate",
   "footer": [
    {
-    "href": "/children",
-    "label": "Children's campaigns"
+    "href": "/missions#active",
+    "group": "Missions",
+    "label": "Active missions"
    },
    {
-    "href": "/programmes",
-    "label": "What we do"
+    "href": "/missions#successful",
+    "group": "Missions",
+    "label": "Successful missions"
    },
    {
-    "href": "/about",
-    "label": "About us"
+    "href": "/missions#past",
+    "group": "Missions",
+    "label": "Past missions"
    },
    {
     "href": "/ask-for-help",
+    "group": "Missions",
     "label": "Ask for help for a child"
    },
    {
+    "href": "/donate",
+    "group": "Take part",
+    "label": "Donate"
+   },
+   {
+    "href": "/celebrate",
+    "group": "Take part",
+    "label": "Celebrate a special day"
+   },
+   {
     "href": "/blood-donors",
+    "group": "Take part",
     "label": "Become a blood donor"
    },
    {
     "href": "/get-involved",
+    "group": "Take part",
     "label": "Volunteer"
    },
    {
-    "href": "/reviews",
-    "label": "Reviews"
+    "href": "/about",
+    "group": "Foundation",
+    "label": "About us"
+   },
+   {
+    "href": "/programmes",
+    "group": "Foundation",
+    "label": "Our Seva"
    },
    {
     "href": "/transparency",
+    "group": "Foundation",
     "label": "Transparency"
    },
    {
+    "href": "/reviews",
+    "group": "Foundation",
+    "label": "Reviews"
+   },
+   {
     "href": "/contact",
+    "group": "Foundation",
     "label": "Contact"
    }
   ],
@@ -403,7 +666,7 @@
     }
    ],
    "documents": [],
-   "id": "10daefd8-080c-40b9-99a7-8eba080bb18a",
+   "id": "c8ad004e-e74e-4b21-b067-feecdfc760c5",
    "slug": "chirasvi",
    "raised": null,
    "onlineDonors": 0
@@ -431,7 +694,7 @@
     }
    ],
    "documents": [],
-   "id": "cf64ee54-b5a9-41f7-beac-484dd527e1be",
+   "id": "f8df0549-7ff9-428a-8467-2d948c0ed98e",
    "slug": "mokshagna",
    "raised": 18000000,
    "onlineDonors": 0
@@ -466,9 +729,9 @@
      "imageAlt": "Three women holding donation boxes under a decorated tent"
     }
    ],
-   "ctaLabel": "See the children",
-   "ctaLink": "/children",
-   "id": "35016a49-775f-420a-ab33-9ba16e95c38f",
+   "ctaLabel": "See our missions",
+   "ctaLink": "/missions",
+   "id": "d99a0700-276d-42ae-bc64-5fb6d8ef3180",
    "slug": "fundraising-for-children"
   },
   {
@@ -505,7 +768,7 @@
    ],
    "ctaLabel": "Donate",
    "ctaLink": "/donate",
-   "id": "901d378c-5cd7-4673-b580-4698acfcdf2b",
+   "id": "5ca4fdc8-0df1-4891-95ca-271766500c2d",
    "slug": "healthcare"
   },
   {
@@ -539,7 +802,7 @@
    ],
    "ctaLabel": "Become a blood donor",
    "ctaLink": "/blood-donors",
-   "id": "6c4e1bf2-c5ac-4759-bff3-116d59ad78b8",
+   "id": "d0ff218e-25fd-40bd-9e72-ab7541c64713",
    "slug": "health-and-blood-camps"
   },
   {
@@ -569,7 +832,7 @@
    ],
    "ctaLabel": "Volunteer to teach",
    "ctaLink": "/get-involved",
-   "id": "a7d322dc-44f9-48a1-81a9-571d288413b8",
+   "id": "d131e6f9-17c4-4335-8c8d-0b925717f2e2",
    "slug": "education"
   },
   {
@@ -596,7 +859,7 @@
    ],
    "ctaLabel": "Visit with us",
    "ctaLink": "/get-involved",
-   "id": "c054c1d2-40e0-419c-a335-ee8c0b9267ec",
+   "id": "951797aa-51df-483b-be80-8cf26de33e0b",
    "slug": "elder-care"
   },
   {
@@ -624,7 +887,7 @@
    ],
    "ctaLabel": "Ask about the next shibira",
    "ctaLink": "/contact",
-   "id": "19b345e7-4aee-4b74-9a0e-c67454ad8004",
+   "id": "1ff14de7-ba5c-496a-ab5c-af515a8047b0",
    "slug": "yoga-and-gita"
   },
   {
@@ -660,7 +923,7 @@
    ],
    "ctaLabel": "Join a goshala day",
    "ctaLink": "/get-involved",
-   "id": "57cd4ae6-067e-44ef-aed0-a3dec0343bd8",
+   "id": "186417aa-420d-4a4f-870d-0740e5052ca2",
    "slug": "animal-welfare"
   },
   {
@@ -692,7 +955,7 @@
    ],
    "ctaLabel": "Plant with us",
    "ctaLink": "/get-involved",
-   "id": "86be8d8a-092b-476f-84c9-e2e9edc5c732",
+   "id": "c6ef6876-2fa7-43b5-914f-6fd0f06f3bb6",
    "slug": "environment"
   }
  ],
@@ -703,7 +966,7 @@
    "imageAlt": "Dozens of students sitting together under a large tree",
    "category": "children",
    "featured": true,
-   "id": "b800428f-82aa-427b-b55d-8d738ab72944",
+   "id": "9b2cbe3e-d565-45ab-8e18-9e8d6db0e6dc",
    "slug": "students-tree"
   },
   {
@@ -712,7 +975,7 @@
    "imageAlt": "Two women feeding a young calf by hand",
    "category": "animals",
    "featured": true,
-   "id": "2bbae8ec-ba0f-4eac-b156-e15f484c9289",
+   "id": "c93a6b30-9a83-43a8-bc53-f86e26437962",
    "slug": "calf-care"
   },
   {
@@ -721,7 +984,7 @@
    "imageAlt": "Young volunteers holding donation boxes on a street",
    "category": "health",
    "featured": true,
-   "id": "dcccd988-ccae-488b-b0ed-de944f57a75f",
+   "id": "62fd0c61-c3ec-4e58-8b77-732fdc3ecb5e",
    "slug": "campaign-volunteers"
   },
   {
@@ -730,7 +993,7 @@
    "imageAlt": "People watering a new sapling from a clay pot",
    "category": "earth",
    "featured": true,
-   "id": "2eb641b1-9228-436e-9a07-278dd7d749d8",
+   "id": "87b279f9-d8f8-4e74-9cff-13461b3823b2",
    "slug": "tree-watering"
   },
   {
@@ -739,7 +1002,7 @@
    "imageAlt": "Rows of students stretching on yoga mats",
    "category": "values",
    "featured": true,
-   "id": "762ec38b-0b75-4908-a452-c9643d1d05d1",
+   "id": "aa1874fc-1456-4767-9668-d32833743efc",
    "slug": "yoga-students"
   },
   {
@@ -748,7 +1011,7 @@
    "imageAlt": "A nurse teaching a woman CPR on a training dummy",
    "category": "health",
    "featured": true,
-   "id": "72ec856a-af0a-4306-86bb-8d0376a6c7ed",
+   "id": "2756dcc8-6064-4c09-9cac-8f54ee647083",
    "slug": "cpr-practice"
   },
   {
@@ -757,7 +1020,7 @@
    "imageAlt": "A woman smiling at a girl while both hold animal welfare posters",
    "category": "animals",
    "featured": true,
-   "id": "40cd5372-2d1f-4f64-9ebd-c2cfc6d5af59",
+   "id": "ac3f5638-c523-4f7e-a1b1-c3f43a83dbcf",
    "slug": "animal-child"
   },
   {
@@ -766,7 +1029,7 @@
    "imageAlt": "Women and children gathered around a rangoli in a courtyard",
    "category": "values",
    "featured": true,
-   "id": "f83c8178-2756-4d3f-a75f-da3c3b05f32c",
+   "id": "a3d2de43-dce1-4d97-a926-4fe658fe25f9",
    "slug": "shibira-group"
   },
   {
@@ -775,7 +1038,7 @@
    "imageAlt": "A woman and a small girl in a cow shed",
    "category": "animals",
    "featured": false,
-   "id": "046402aa-f2c4-43b1-80cb-bc3b68cc6ad2",
+   "id": "8a3fa8de-d253-4c62-8fc7-e5a067242994",
    "slug": "goshala-children"
   },
   {
@@ -784,7 +1047,7 @@
    "imageAlt": "Students in uniform listening to two speakers",
    "category": "children",
    "featured": false,
-   "id": "40c1d2a8-8ff5-4e47-b7ab-eea33346a2f6",
+   "id": "c674c41b-3ce4-4dc1-82a7-6065df142a9f",
    "slug": "school-class"
   },
   {
@@ -793,7 +1056,7 @@
    "imageAlt": "A cow resting its head on a woman’s shoulder",
    "category": "animals",
    "featured": false,
-   "id": "8e9ff7b5-0156-4ffb-a665-e1fa5ce084a3",
+   "id": "7752c505-4a93-405d-8316-ae05e401a3b4",
    "slug": "cow-embrace"
   },
   {
@@ -802,7 +1065,7 @@
    "imageAlt": "Two women sweeping the ground outside a goshala",
    "category": "animals",
    "featured": false,
-   "id": "4184f4b2-eea6-4b65-93c2-416735748bd8",
+   "id": "5e113b28-0e65-4154-8dde-962594c3a629",
    "slug": "goshala-seva"
   },
   {
@@ -811,7 +1074,7 @@
    "imageAlt": "A family group standing in a cow shelter",
    "category": "animals",
    "featured": false,
-   "id": "95004fd6-22ee-4186-9ea2-d39e69e265a8",
+   "id": "6d748551-c9f3-4b9d-90db-8128b1526ce2",
    "slug": "goshala-family"
   },
   {
@@ -820,7 +1083,7 @@
    "imageAlt": "A volunteer feeding a calf under a tin roof",
    "category": "animals",
    "featured": false,
-   "id": "ea8b7390-654e-4428-aa9c-807a10bde873",
+   "id": "2504e19d-b090-4e7a-9038-e721d459dc10",
    "slug": "goshala-feeding"
   },
   {
@@ -829,7 +1092,7 @@
    "imageAlt": "Medical students and volunteers holding saplings",
    "category": "health",
    "featured": false,
-   "id": "5b50caa4-31a0-4c6a-a018-deaa36cda627",
+   "id": "eabbb6dd-511a-46ad-8ecd-5490da8a9b0f",
    "slug": "blood-camp-volunteers"
   },
   {
@@ -838,7 +1101,7 @@
    "imageAlt": "Two women beside a cancer awareness bus",
    "category": "health",
    "featured": false,
-   "id": "37aabfda-4551-4319-b8a4-9389faa719ab",
+   "id": "32ade3e6-5e1d-4aea-9115-33b3ac7104bf",
    "slug": "cancer-bus"
   },
   {
@@ -847,7 +1110,7 @@
    "imageAlt": "A large group photo on a green stage",
    "category": "community",
    "featured": false,
-   "id": "338ab422-3ec0-4cc2-8b64-432ba1b13298",
+   "id": "db30c49b-fdfd-4d9d-ac3d-860ecba7d865",
    "slug": "village-camp"
   },
   {
@@ -856,7 +1119,7 @@
    "imageAlt": "Guests lighting a ceremonial lamp on stage",
    "category": "community",
    "featured": false,
-   "id": "ca182f53-832e-4e63-8a39-3e04fd104ffc",
+   "id": "b611f655-bd9f-4130-83c4-a8d43c3e768a",
    "slug": "lamp-lighting"
   },
   {
@@ -865,7 +1128,7 @@
    "imageAlt": "A line of people outside a building at night",
    "category": "community",
    "featured": false,
-   "id": "78195e4d-4eb9-4dfb-87b3-92eb3d6d442d",
+   "id": "817458c7-5aaf-4106-983a-9dffbd1c3ede",
    "slug": "village-meeting"
   },
   {
@@ -874,7 +1137,7 @@
    "imageAlt": "Volunteers with a donation box outside a clothes stall",
    "category": "health",
    "featured": false,
-   "id": "b801b663-33ff-4e57-8adf-fe850bcfacba",
+   "id": "5b0fc923-e03f-4aca-9056-24e807746030",
    "slug": "street-collection"
   },
   {
@@ -883,7 +1146,7 @@
    "imageAlt": "A large group of women in colourful sarees in a courtyard",
    "category": "community",
    "featured": false,
-   "id": "16877f95-fd62-480e-b769-a2038fd2a47f",
+   "id": "9f9090fa-f58c-4fe6-a8e4-786af8892451",
    "slug": "shibira-women"
   },
   {
@@ -892,7 +1155,7 @@
    "imageAlt": "Teachers and children in front of a stone arch",
    "category": "values",
    "featured": false,
-   "id": "cf8bb473-443c-4438-bd9c-d945c2bb0b8a",
+   "id": "fdcf18c1-447d-41ac-adc9-824080c57b2b",
    "slug": "shibira-team"
   },
   {
@@ -901,7 +1164,7 @@
    "imageAlt": "Two women under a Yoga Day banner",
    "category": "values",
    "featured": false,
-   "id": "40b2af98-ae08-4f32-820e-96e88711e028",
+   "id": "bbbea820-b6e3-46cc-9aec-9ed44063a5be",
    "slug": "yoga-day"
   },
   {
@@ -910,7 +1173,7 @@
    "imageAlt": "A group holding a banner on a village road",
    "category": "earth",
    "featured": false,
-   "id": "1723799f-ad89-494e-9535-072e6eac3e97",
+   "id": "761dc20e-eca8-4799-8c8b-e3843ea56a98",
    "slug": "tree-drive"
   },
   {
@@ -919,7 +1182,7 @@
    "imageAlt": "Volunteers on grass under young trees",
    "category": "earth",
    "featured": false,
-   "id": "5aede533-c954-4f6a-a902-fa34b98345cb",
+   "id": "e1a7439d-e8db-4d07-8540-af21e39eecf0",
    "slug": "tree-team"
   },
   {
@@ -928,7 +1191,7 @@
    "imageAlt": "An elder being honoured at a ceremony",
    "category": "community",
    "featured": false,
-   "id": "f4dc615f-1442-4830-9bf6-08e14a6bc8dc",
+   "id": "47a1710b-6e0a-4c5a-b45c-1e6cae506a9c",
    "slug": "elder-blessing"
   },
   {
@@ -937,7 +1200,7 @@
    "imageAlt": "Five women in sarees smiling together",
    "category": "community",
    "featured": false,
-   "id": "628d2811-266e-48c9-ab31-286db09b8065",
+   "id": "cad6f2b7-655a-4c1c-aaf6-97b61874e6ea",
    "slug": "women-gathering"
   },
   {
@@ -946,7 +1209,7 @@
    "imageAlt": "Two women in black Aigiri T-shirts",
    "category": "community",
    "featured": false,
-   "id": "c8ba5a03-f1d5-4696-8ce6-58a81415a360",
+   "id": "1c2300c1-13ae-4127-b530-19a498fc8b03",
    "slug": "volunteers-tshirt"
   }
  ],
@@ -956,7 +1219,7 @@
    "url": "https://www.youtube.com/watch?v=mUQEdfy5_Mk",
    "credit": "Princess_Makeover",
    "featured": true,
-   "id": "64166c28-9c82-40c9-8367-2df104a658cd",
+   "id": "9fa254db-bba3-471e-aa6e-c31c7e24b4d8",
    "slug": "street-collection-for-chirasvi"
   },
   {
@@ -964,7 +1227,7 @@
    "url": "https://www.youtube.com/watch?v=ph_5oQ-Krh8",
    "credit": "Shiva gowda mohan",
    "featured": true,
-   "id": "10255c6d-9dc4-4245-b7f4-9521b817d8d4",
+   "id": "9bd1b190-de6a-4cc9-8eb2-47284a8e37e8",
    "slug": "bringing-funds-for-chirasvi"
   }
  ],
@@ -975,10 +1238,10 @@
    "title": "The campaign for Chirasvi begins",
    "date": "2026-11-24",
    "summary": "We met Chirasvi’s family and shared the first part of her story. She has SMA Type 1, and her treatment costs around ₹11 crore.",
-   "body": "On 24 November 2026 we shared the first part of Chirasvi’s story.\n\nShe is a baby with Spinal Muscular Atrophy Type 1, and her treatment costs around ₹11 crore. After visiting the family, we made her our one active campaign.\n\nIn the weeks since, people across Karnataka have collected on streets, in shops and online.\n\n[Read about Chirasvi and help](/children/chirasvi)",
+   "body": "On 24 November 2026 we shared the first part of Chirasvi’s story.\n\nShe is a baby with Spinal Muscular Atrophy Type 1, and her treatment costs around ₹11 crore. After visiting the family, we made her our one active campaign.\n\nIn the weeks since, people across Karnataka have collected on streets, in shops and online.\n\n[Read about Chirasvi and help](/missions/chirasvi)",
    "image": "/images/chirasvi-visit.webp",
    "imageAlt": "Two women sitting on the floor of a home, talking closely",
-   "id": "70f12902-5978-4a3e-8668-e73d08a63f7a",
+   "id": "e5aa8486-884b-41ee-8c06-c3491516fc07",
    "slug": "save-chirasvi-begins"
   }
  ],
@@ -991,7 +1254,7 @@
    "image": "/images/press-kannadaprabha.webp",
    "imageAlt": "Kannada newspaper article with a photo of people planting a sapling",
    "link": "",
-   "id": "e8b29d14-c209-40b4-a996-3848b3ad8c73",
+   "id": "7d533d64-5e8f-411e-94f0-f1cd236afe5d",
    "slug": "kannada-prabha-tree-planting"
   }
  ],
@@ -1001,7 +1264,7 @@
    "role": "Founder",
    "bio": "A breast cancer survivor who turned her second chance into a foundation.",
    "photo": "",
-   "id": "43e1bb1f-487c-4777-98f8-025bdea8c6a1",
+   "id": "210ea3d9-0007-4cc7-b223-b144eaefb89a",
    "slug": "rithiksha"
   }
  ],
@@ -1010,25 +1273,25 @@
   {
    "question": "How do you choose which child to help?",
    "answer": "We consider children under 18 who need critical treatment. Medical records, the hospital’s estimate and the family’s financial situation are checked before we decide. We run one major campaign at a time.",
-   "id": "6c42ac98-bf5e-4270-9ffa-e4e64aafa97d",
+   "id": "ab2a9be9-79b8-4a21-b111-6909182e5f34",
    "slug": "how-chosen"
   },
   {
    "question": "Will I get a tax benefit?",
    "answer": "Aigiri Foundation has provisional 80G approval (AAMTA5680JF20261), valid for tax years 2026–27 to 2028–29. Eligible donations may qualify for a deduction, subject to the Income Tax Act. Please ask your tax advisor about your own case.",
-   "id": "5a843585-6f90-4dfb-939b-59cf3bde45be",
+   "id": "15ca586c-d6eb-4827-9b70-e5e472c2d119",
    "slug": "tax-benefit"
   },
   {
    "question": "Why do you ask for my PAN?",
    "answer": "Only if you want an 80G receipt. The law asks us to report the donor’s PAN for those donations. It is stored encrypted and never shown on the website.",
-   "id": "74f8d373-6eaf-4974-aaf1-2efba1a33c36",
+   "id": "39ea0250-931b-415c-b16a-53b1f912cf4a",
    "slug": "pan"
   },
   {
    "question": "Can I get a refund?",
    "answer": "No. Once a donation is received for a cause, it cannot be refunded or cancelled. Please check the amount before you pay.",
-   "id": "c5782c25-da95-4252-80c3-ce5513400420",
+   "id": "da060f14-3aa4-40bb-afe4-392d2e4318fe",
    "slug": "refund"
   }
  ],
@@ -1037,18 +1300,20 @@
   {
    "title": "Privacy policy",
    "body": "Aigiri Foundation collects personal information only when you choose to give it: when you donate, send us a form, volunteer or join the blood donor list.\n\n## What we collect\n\n- Your name, phone number, email and address\n- Donation details, and your PAN if you ask for an 80G receipt\n- What you write to us, including details of a child who needs help\n\nGeneral browsing of this website is anonymous. We do not see or store your card, UPI PIN or bank password.\n\n## How we use it\n\n- To keep an accurate record of donations and send receipts\n- To reply to you and contact you about what you asked for\n- To check requests for medical help\n- To call blood donors when there is a need\n\nYour information is kept confidential and is used only by authorised people at the foundation. We do not sell, rent or lend it to anyone.\n\n## Payments\n\nPayments are made through UPI, your bank or a recognised payment gateway over a secure connection.\n\n## Cookies and other websites\n\nThis website does not use advertising cookies. Videos are shown from YouTube, and links may lead to other websites such as Instagram. Their own privacy policies apply there.\n\n## Asking us to delete your information\n\nWrite to us and we will delete information you have given within two working days, except donation records we must keep by law.\n\n## Contact\n\nQuestions about this policy: aigirifoundation.org@gmail.com",
-   "id": "12f49394-eef7-49b9-935d-d0c1c20fc548",
+   "id": "b1babeb2-1eb5-45ea-903f-5fa7884263de",
    "slug": "privacy"
   },
   {
    "title": "Refunds and cancellations",
    "body": "- Donations made through this website cannot be refunded or cancelled.\n- No cash refunds will be issued.\n- Support given in kind is passed on to the communities and individuals most in need.\n- Donations are used for children’s treatment, healthcare, education, community development and related welfare work.\n\nIf you think a payment was made by mistake, please write to aigirifoundation.org@gmail.com with the payment reference.",
-   "id": "069f0acf-23d0-4f1f-9804-b9ab00974561",
+   "id": "5d4b25cf-de0e-4890-9577-d14e47ae9ba8",
    "slug": "refunds"
   }
  ],
  "social": [],
  "donors": [],
+ "topDonors": [],
+ "photoSizes": {},
  "payments": {
   "razorpay": false
  }

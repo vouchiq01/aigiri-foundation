@@ -1,12 +1,15 @@
 import { createApp } from './app.js'
 import { seedIfEmpty } from './content/seed.js'
+import { upgradeContent } from './content/upgrade.js'
 import { closeDb, initDb, tx } from './db.js'
 import { env } from './env.js'
+import { contentChanged } from './live.js'
 import { startSocialTimer } from './social/sync.js'
 import { initStorage } from './storage.js'
 
 await initDb()
 if (await tx((t) => seedIfEmpty(t))) console.log('starting content added')
+if (await tx(upgradeContent)) { console.log('content brought up to date'); contentChanged() }
 await initStorage()
 startSocialTimer()
 const server = createApp().listen(env.port, (err?: Error) => {

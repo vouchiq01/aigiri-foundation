@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { SiteForm } from '@/components/site/SiteForm'
-import { More, PageHead } from '@/components/site/ui'
+import { PageTop } from '@/components/site/photo'
+import { More } from '@/components/site/ui'
 import { getContent } from '@/lib/content'
 import { WHO } from '@/lib/forms'
 
@@ -9,7 +10,7 @@ export default async function GetInvolved() {
   const { pages, home } = await getContent()
   return (
     <>
-      <PageHead title={pages.involvedTitle} intro={pages.involvedIntro} />
+      <PageTop title={pages.involvedTitle} intro={pages.involvedIntro} photos={pages.involvedPhotos} tone="gold" />
       <div className="wrap band grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
         <ul className="border-t border-line">{home.ways.filter((w: any) => w.link !== '/get-involved').map((w: any, i: number) => <li key={i} className="border-b border-line py-7"><h2 className="h-md">{w.title}</h2><p className="mt-2 text-soft">{w.text}</p><More href={w.link} className="mt-3">{w.linkLabel}</More></li>)}</ul>
         <section id="volunteer"><h2 className="h-lg">{pages.volunteerTitle}</h2><p className="mt-3 mb-8 text-soft">{pages.volunteerIntro}</p>

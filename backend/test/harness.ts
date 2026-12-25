@@ -16,6 +16,7 @@ const { proxyProof } = await import('../src/gate.js')
 const { createApp } = await import('../src/app.js')
 const { initDb, closeDb, q, tx } = await import('../src/db.js')
 const { seedIfEmpty } = await import('../src/content/seed.js')
+const { upgradeContent } = await import('../src/content/upgrade.js')
 const { initStorage } = await import('../src/storage.js')
 
 export const pw = 'copper lantern seven rivers'
@@ -27,7 +28,7 @@ export async function call(method: string, url: string, body?: unknown, cookie =
 }
 export const content = async () => (await call('GET', '/api/public/content')).body
 
-await initDb(); await tx((t) => seedIfEmpty(t)); await initStorage()
+await initDb(); await tx((t) => seedIfEmpty(t)); await tx(upgradeContent); await initStorage()
 const server = createApp().listen(0)
 await new Promise((r) => server.once('listening', r))
 export const base = `http://localhost:${(server.address() as AddressInfo).port}`

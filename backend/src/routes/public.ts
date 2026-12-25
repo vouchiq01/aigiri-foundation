@@ -15,12 +15,17 @@ export const publicRoutes = Router()
 /** Everything the public site shows, in one cacheable response. Nothing private may be added here. */
 export async function buildContent() {
   const builtAt = Date.now() // before reading, so a change made meanwhile counts as newer
-  const [docs, rows, posts, totals, donors] = await Promise.all([
+  const [docs, rows, posts, totals, donors, top, sizes] = await Promise.all([
     q('select key, data from singletons'),
     q('select id, collection, slug, data from entries where published order by position, created_at desc'),
     q('select id, provider, external_id, kind, caption, permalink, thumb_url, published_at from social_posts where not hidden order by pinned desc, published_at desc limit 24'),
     q("select campaign_id, sum(amount_paise) as paise, count(*)::int as donors from donations where status = 'confirmed' and campaign_id is not null group by campaign_id"),
-    q("select donor_name, anonymous, amount_paise, message, confirmed_at from donations where status = 'confirmed' order by confirmed_at desc limit 12"),
+    q("select d.donor_name, d.anonymous, d.amount_paise, d.message, d.confirmed_at, d.occasion, d.honouree, e.data->>'name' as mission from donations d left join entries e on e.id = d.campaign_id and e.published where d.status = 'confirmed' order by d.confirmed_at desc limit 24"),
+    // Gifts by one person are added together by phone number. Unnamed gifts always stand alone, so they never point to anyone.
+    q(`select (array_agg(donor_name order by confirmed_at desc))[1] as name, bool_or(anonymous or donor_name = '') as hidden, sum(amount_paise) as paise, count(*)::int as gifts
+       from (select *, case when anonymous or donor_name = '' or length(regexp_replace(donor_phone, '\\D', '', 'g')) < 10 then id::text else right(regexp_replace(donor_phone, '\\D', '', 'g'), 10) end as who from donations where status = 'confirmed') d
+       group by who order by paise desc, max(confirmed_at) desc limit 10`),
+    q('select url, width, height from media where width > 0 and height > 0'),
   ])
   const saved = new Map(docs.map((d) => [d.key, d.data]))
   const single = Object.fromEntries(singletons.map((s) => [s.key, { ...emptyFor(s.fields), ...saved.get(s.key) }])) as Record<string, any>
@@ -39,7 +44,9 @@ export async function buildContent() {
   return {
     builtAt, ...single, ...lists,
     social: posts.map((p) => ({ id: p.id, provider: p.provider, externalId: p.external_id, kind: p.kind, caption: p.caption, permalink: p.permalink, thumb: p.thumb_url, publishedAt: p.published_at })),
-    donors: single.donate.showDonors ? donors.map((d) => ({ name: d.anonymous ? '' : d.donor_name, amount: Math.round(Number(d.amount_paise) / 100), message: d.anonymous ? '' : d.message, at: d.confirmed_at })) : [],
+    donors: single.donate.showDonors ? donors.map((d) => ({ name: d.anonymous ? '' : d.donor_name, amount: Math.round(Number(d.amount_paise) / 100), message: d.anonymous ? '' : d.message, at: d.confirmed_at, mission: d.mission ?? '', occasion: d.occasion, honouree: d.anonymous ? '' : d.honouree })) : [],
+    topDonors: single.donate.showDonors ? top.map((d) => ({ name: d.hidden ? '' : d.name, amount: Math.round(Number(d.paise) / 100), gifts: d.gifts })) : [],
+    photoSizes: Object.fromEntries(sizes.map((m) => [m.url, [m.width, m.height]])),
     payments: { razorpay: Boolean(env.razorpayKeyId && env.razorpayKeySecret) },
   }
 }

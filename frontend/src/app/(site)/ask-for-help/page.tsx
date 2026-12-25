@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { SiteForm } from '@/components/site/SiteForm'
-import { PageHead } from '@/components/site/ui'
+import { PageTop } from '@/components/site/photo'
 import { getContent } from '@/lib/content'
 import { WHO } from '@/lib/forms'
 
@@ -9,7 +9,7 @@ export default async function Help() {
   const { pages, site } = await getContent()
   return (
     <>
-      <PageHead title={pages.helpTitle} intro={pages.helpIntro} />
+      <PageTop title={pages.helpTitle} intro={pages.helpIntro} photos={pages.helpPhotos} />
       <div className="wrap band grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
         <dl className="border-t border-line lg:self-start">{pages.helpRules.map((r: any, i: number) => <div key={i} className="border-b border-line py-6"><dt className="h-md font-[640]" style={{ fontStretch: '88%' }}>{r.title}</dt><dd className="mt-2 text-soft">{r.text}</dd></div>)}</dl>
         <section><h2 className="h-lg mb-8">Tell us about the child</h2>

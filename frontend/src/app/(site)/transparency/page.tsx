@@ -1,7 +1,8 @@
 import { FileText } from 'lucide-react'
 import type { Metadata } from 'next'
 import { Registrations } from '@/components/site/HomeSections'
-import { More, PageHead } from '@/components/site/ui'
+import { PageTop } from '@/components/site/photo'
+import { More } from '@/components/site/ui'
 import { getContent } from '@/lib/content'
 
 export const metadata: Metadata = { title: 'Transparency', description: 'Registration numbers, certificates, reports and how Aigiri Foundation decides which child to help.' }
@@ -9,7 +10,7 @@ export default async function Transparency() {
   const c = await getContent()
   return (
     <>
-      <PageHead title={c.home.trustTitle} intro={c.home.trustText} />
+      <PageTop title={c.home.trustTitle} intro={c.home.trustText} />
       <div className="wrap band grid gap-14 lg:grid-cols-2 lg:gap-20">
         <section><h2 className="h-md mb-5">Registrations</h2><Registrations c={c} /></section>
         <div className="space-y-12">

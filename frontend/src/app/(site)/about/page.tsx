@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Trust } from '@/components/site/HomeSections'
-import { PageHead, Pic, Rich } from '@/components/site/ui'
+import { PageTop, Photo } from '@/components/site/photo'
+import { Pic, Rich } from '@/components/site/ui'
 import { getContent } from '@/lib/content'
 
 export async function generateMetadata(): Promise<Metadata> { const { about } = await getContent(); return { title: 'About us', description: about.intro } }
@@ -8,11 +9,10 @@ export default async function About() {
   const c = await getContent(), a = c.about
   return (
     <>
-      <PageHead title={a.title} intro={a.intro} />
-      {a.image && <div className="relative h-[clamp(18rem,48vw,38rem)] bg-mist"><Pic src={a.image} alt={a.imageAlt} eager className="object-[50%_42%]" /></div>}
+      <PageTop title={a.title} intro={a.intro} photos={[{ image: a.image, imageAlt: a.imageAlt }]} tone="ribbon" />
       <section className="wrap band grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
         <div><h2 className="h-lg">{a.storyTitle}</h2><Rich className="lead mt-7 max-w-[62ch]">{a.story}</Rich></div>
-        <div className="lg:sticky lg:top-28 lg:self-start">{a.storyImage && <div className="relative aspect-[5/4] overflow-hidden rounded-3xl bg-mist"><Pic src={a.storyImage} alt={a.storyImageAlt} sizes="(min-width:1024px) 42vw, 100vw" /></div>}{a.storyQuote && <blockquote className="mt-7 text-[1.55rem] leading-snug font-[580] text-ribbon" style={{ fontStretch: '90%' }}>&ldquo;{a.storyQuote}&rdquo;</blockquote>}</div>
+        <div className="lg:sticky lg:top-28 lg:self-start"><Photo src={a.storyImage} alt={a.storyImageAlt} sizes="(min-width:1024px) 42vw, 100vw" />{a.storyQuote && <blockquote className="mt-7 text-[1.55rem] leading-snug font-[580] text-ribbon" style={{ fontStretch: '90%' }}>&ldquo;{a.storyQuote}&rdquo;</blockquote>}</div>
       </section>
       <section className="on-dark band bg-leaf text-white"><div className="wrap grid gap-12 md:grid-cols-2 md:gap-20"><div><h2 className="h-md text-marigold">Our vision</h2><p className="lead mt-4">{a.vision}</p></div><div><h2 className="h-md text-marigold">Our mission</h2><p className="lead mt-4">{a.mission}</p></div></div></section>
       {a.focus.length > 0 && <section className="wrap band"><h2 className="h-lg">{a.focusTitle}</h2><dl className="mt-10 border-t border-line">{a.focus.map((f: any, i: number) => <div key={i} className="grid gap-2 border-b border-line py-7 md:grid-cols-[1fr_1.4fr] md:gap-12"><dt className="h-md font-[640]" style={{ fontStretch: '88%' }}>{f.title}</dt><dd className="text-soft">{f.text}</dd></div>)}</dl></section>}

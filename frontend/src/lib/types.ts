@@ -8,10 +8,11 @@ export interface Campaign extends Entry, Photo {
 }
 export interface Programme extends Entry, Photo { title: string; summary: string; focus: string; body: string; initiatives: string[]; quote: string; photos: Photo[]; ctaLabel: string; ctaLink: string }
 export interface SocialPost { id: string; provider: 'instagram' | 'youtube'; externalId: string; kind: string; caption: string; permalink: string; thumb: string; publishedAt: string }
-export interface Donor { name: string; amount: number; message: string; at: string }
+export interface Donor { name: string; amount: number; message: string; at: string; mission: string; occasion: string; honouree: string }
+export interface TopDonor { name: string; amount: number; gifts: number }
 export interface Content {
   builtAt: number
-  site: Rec; menu: Rec; theme: Rec; home: Rec; about: Rec; pages: Rec; donate: Rec
+  site: Rec; menu: Rec; theme: Rec; home: Rec; about: Rec; pages: Rec; donate: Rec; celebrate: Rec
   campaigns: Campaign[]; programmes: Programme[]
   gallery: (Entry & Photo & { caption: string; category: string; featured: boolean })[]
   videos: (Entry & { title: string; url: string; credit: string; featured: boolean })[]
@@ -24,5 +25,5 @@ export interface Content {
   faqs: (Entry & { question: string; answer: string })[]
   documents: (Entry & { title: string; year: string; file: string })[]
   legal: (Entry & { title: string; body: string })[]
-  social: SocialPost[]; donors: Donor[]; payments: { razorpay: boolean }
+  social: SocialPost[]; donors: Donor[]; topDonors: TopDonor[]; photoSizes: Record<string, [number, number]>; payments: { razorpay: boolean }
 }

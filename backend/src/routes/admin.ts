@@ -302,7 +302,7 @@ r.delete('/submissions/:id', requireOwner, async (req, res) => {
 /* ---------- donations (owner only) ---------- */
 r.use('/donations', requireOwner)
 r.get('/donations', async (_req, res) => {
-  const rows = await q("select d.id, d.ref, d.amount_paise, d.method, d.status, d.donor_name, d.donor_email, d.donor_phone, d.donor_address, d.message, d.anonymous, d.utr, d.razorpay_payment_id, d.confirmed_at, d.created_at, d.pan_encrypted is not null as has_pan, (select count(*)::int from donations x where x.utr = d.utr and x.id <> d.id) as same_utr, e.data->>'name' as campaign from donations d left join entries e on e.id = d.campaign_id order by d.created_at desc limit 2000")
+  const rows = await q("select d.id, d.ref, d.amount_paise, d.method, d.status, d.donor_name, d.donor_email, d.donor_phone, d.donor_address, d.message, d.anonymous, d.occasion, d.honouree, d.utr, d.razorpay_payment_id, d.confirmed_at, d.created_at, d.pan_encrypted is not null as has_pan, (select count(*)::int from donations x where x.utr = d.utr and x.id <> d.id) as same_utr, e.data->>'name' as campaign from donations d left join entries e on e.id = d.campaign_id order by d.created_at desc limit 2000")
   res.json(rows.map((d) => ({ ...d, amount: Number(d.amount_paise) / 100 })))
 })
 r.get('/donations/:id/pan', requireFresh, async (req, res) => {

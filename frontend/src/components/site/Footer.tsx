@@ -1,3 +1,4 @@
+import { Mail, MapPin, Phone } from 'lucide-react'
 import NextImage from 'next/image'
 import type { Content } from '@/lib/types'
 import { Facebook, Instagram, WhatsApp, YouTube } from './icons'
@@ -5,31 +6,37 @@ import { To } from './ui'
 
 export function Footer({ c }: { c: Content }) {
   const { site, menu } = c
-  const socials = [['Instagram', site.instagram, Instagram], ['YouTube', site.youtube, YouTube], ['Facebook', site.facebook, Facebook], ['WhatsApp', site.whatsapp && `https://wa.me/${site.whatsapp}`, WhatsApp]] as const
+  const socials = [['WhatsApp', site.whatsapp && `https://wa.me/${site.whatsapp}`, WhatsApp, '#25d366'], ['Instagram', site.instagram, Instagram, '#e4405f'], ['YouTube', site.youtube, YouTube, '#ff0000'], ['Facebook', site.facebook, Facebook, '#0866ff']] as const
+  const groups = new Map<string, any[]>()
+  for (const l of menu.footer) { const k = l.group || 'Explore'; groups.set(k, [...(groups.get(k) ?? []), l]) }
+  const contact = [[Phone, site.phone, site.phone && `tel:${site.phone.replace(/\s/g, '')}`], [Mail, site.email, `mailto:${site.email}`], [MapPin, site.address, site.mapUrl]] as const
   return (
-    <footer className="on-dark no-print overflow-hidden bg-night text-white">
-      <div className="wrap grid gap-12 pt-16 pb-10 md:grid-cols-[1.2fr_1.3fr_1fr]">
+    <footer className="no-print border-t-4 border-ribbon bg-mist">
+      <div className="wrap grid gap-x-12 gap-y-12 pt-14 pb-12 lg:grid-cols-[1.35fr_2fr]">
         <div>
-          {site.logo && <NextImage src={site.logo} alt="" width={96} height={96} className="size-24 rounded-full bg-white p-1.5" />}
-          <p className="mt-5 max-w-[36ch] text-white/80">{site.about}</p>
-          <div className="mt-5 flex gap-2">
-            {socials.map(([name, href, Icon]) => href && <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={name} className="grid size-11 place-items-center rounded-lg bg-white/10 hover:bg-white/20"><Icon /></a>)}
+          <div className="flex items-center gap-4">
+            {site.logo && <NextImage src={site.logo} alt="" width={76} height={76} className="size-19 rounded-full bg-white p-1" />}
+            <p className="pt-1 leading-tight"><b className="block text-[1.5rem] font-[680] tracking-tight" style={{ fontStretch: '92%' }}>{site.name}</b>{site.tagline && <span className="text-soft">{site.tagline}</span>}</p>
           </div>
+          {site.about && <p className="mt-5 max-w-[44ch] text-[1.0625rem] leading-relaxed">{site.about}</p>}
+          <ul className="mt-6 flex gap-2.5">
+            {socials.map(([name, href, Icon, color]) => href && <li key={name}><a href={href} target="_blank" rel="noopener noreferrer" aria-label={name} style={{ color }} className="grid size-12 place-items-center rounded-full bg-white ring-1 ring-line transition-shadow hover:shadow-md"><Icon className="size-6" /></a></li>)}
+          </ul>
         </div>
-        <nav aria-label="Footer" className="columns-2 gap-8 [&>a]:block [&>a]:break-inside-avoid [&>a]:py-1.5">
-          {menu.footer.map((l: any) => <To key={l.href + l.label} href={l.href} className="text-white/85 underline-offset-4 hover:text-white hover:underline">{l.label}</To>)}
-        </nav>
-        <address className="space-y-3 not-italic text-white/85">
-          {site.phone && <p><a className="h-md font-[620] text-white hover:underline" style={{ fontStretch: '88%' }} href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></p>}
-          {site.email && <p><a className="break-words hover:underline" href={`mailto:${site.email}`}>{site.email}</a></p>}
-          {site.address && <p>{site.address}</p>}
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">
+          {[...groups].map(([name, links]) => (
+            <nav key={name} aria-label={name}><h2 className="text-[1.15rem] font-[680] text-leaf">{name}</h2>
+              <ul className="mt-3">{links.map((l) => <li key={l.href + l.label}><To href={l.href} className="block py-1.5 text-[1.0625rem] leading-snug underline-offset-4 hover:text-ribbon hover:underline">{l.label}</To></li>)}</ul></nav>
+          ))}
+        </div>
+        <address className="grid gap-4 rounded-2xl bg-white p-5 not-italic ring-1 ring-line sm:grid-cols-3 sm:p-6 lg:col-span-2">
+          {contact.map(([Icon, text, href], i) => text && <p key={i} className="flex items-start gap-3 leading-snug"><Icon className="mt-0.5 size-5 shrink-0 text-ribbon" aria-hidden />{href ? <a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="min-w-0 font-medium break-words underline-offset-4 hover:underline">{text}</a> : <span>{text}</span>}</p>)}
         </address>
       </div>
-      {site.nameLocal && <p lang="kn" aria-hidden className="font-kannada wrap text-[clamp(3.5rem,14.5vw,13rem)] leading-[1.42] font-bold whitespace-nowrap text-white/[.07] select-none">{site.nameLocal}</p>}
-      <div className="border-t border-white/15">
-        <div className="wrap flex flex-wrap gap-x-6 gap-y-2 py-5 pb-24 text-base text-white/70 sm:pb-5">
-          <p className="mr-auto">© {new Date().getFullYear()} {site.name}</p>
-          {menu.legal.map((l: any) => <To key={l.href} href={l.href} className="hover:text-white hover:underline">{l.label}</To>)}
+      <div className="border-t border-leaf/12">
+        <div className="wrap flex flex-wrap gap-x-6 gap-y-2 py-5 pb-24 text-base text-soft sm:pr-24 sm:pb-5">
+          <p className="mr-auto">© {new Date().getFullYear()} {site.name}. {site.nameLocal && <span lang="kn" className="font-kannada">{site.nameLocal}</span>}</p>
+          {menu.legal.map((l: any) => <To key={l.href} href={l.href} className="hover:text-ink hover:underline">{l.label}</To>)}
         </div>
       </div>
     </footer>

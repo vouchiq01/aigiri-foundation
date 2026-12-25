@@ -1,0 +1,59 @@
+import { isDeepStrictEqual } from 'node:util'
+import type { Query } from '../db.js'
+import { singletons } from './schema.js'
+import { seedSingletons } from './seed.js'
+
+/**
+ * Brings a website that already has content up to the current version of the code.
+ * New fields receive their starting text. Old wording is replaced only where nobody has changed it.
+ */
+const seeds = seedSingletons as Record<string, Record<string, any>>
+const l = (label: string, href: string) => ({ label, href })
+
+const RENAMED: [key: string, field: string, was: unknown][] = [
+  ['menu', 'header', [l('Children', '/missions'), l('What we do', '/programmes'), l('About', '/about'), l('Photos and videos', '/media'), l('Stories', '/stories'), l('Get involved', '/get-involved')]],
+  ['menu', 'footer', [l("Children's campaigns", '/missions'), l('What we do', '/programmes'), l('About us', '/about'), l('Ask for help for a child', '/ask-for-help'), l('Become a blood donor', '/blood-donors'), l('Volunteer', '/get-involved'), l('Reviews', '/reviews'), l('Transparency', '/transparency'), l('Contact', '/contact')]],
+  ['home', 'heroSecondaryLabel', 'See what we do'],
+  ['home', 'sections', ['campaign', 'programmes', 'founder', 'process', 'moments', 'social', 'events', 'reviews', 'news', 'press', 'ways', 'trust'].map((key) => ({ key, visible: key !== 'news' }))],
+  ['pages', 'programmesTitle', 'What we do'],
+  ['pages', 'programmesIntro', 'Eight areas of work, one belief: healing begins with compassion.'],
+  ['pages', 'campaignsTitle', 'One child at a time'],
+]
+/** /children became /missions. The old addresses still redirect; this keeps the site's own links direct. */
+const relink = (data: unknown) => JSON.parse(JSON.stringify(data).replace(/(["(])\/children(?=["/)#?])/g, '$1/missions'))
+
+export async function upgradeContent(q: Query): Promise<boolean> {
+  const rename = !(await q("select 1 from _migrations where name = 'content:missions'")).length
+  const saved = new Map((await q('select key, data from singletons for update')).map((r) => [r.key as string, r.data as Record<string, any>]))
+  let changed = false
+  const keep = (target: string, data: unknown) => q('insert into revisions (target, data, saved_by) values ($1,$2,$3)', [target, JSON.stringify(data), 'Website update'])
+
+  for (const s of singletons) {
+    const old = saved.get(s.key), seed = seeds[s.key]
+    if (!old) { await q('insert into singletons (key, data) values ($1,$2)', [s.key, JSON.stringify(seed)]); changed = true; continue }
+    let data = structuredClone(old)
+    if (rename) {
+      data = relink(data)
+      for (const [key, field, was] of RENAMED) if (key === s.key && isDeepStrictEqual(data[field], was)) data[field] = seed[field]
+      // Someone arranged the home page by hand: add the new sections at the end of their order.
+      if (s.key === 'home') for (const x of seed.sections) if (!data.sections?.some((y: any) => y.key === x.key)) data.sections = [...(data.sections ?? []), x]
+    }
+    for (const f of s.fields) if (!(f.key in data) && f.key in seed) data[f.key] = seed[f.key]
+    if (isDeepStrictEqual(data, old)) continue
+    await keep(`singleton:${s.key}`, old)
+    await q('update singletons set data = $2, updated_at = now() where key = $1', [s.key, JSON.stringify(data)])
+    changed = true
+  }
+  if (rename) {
+    for (const e of await q('select id, data from entries')) {
+      const data = relink(e.data)
+      if (data.ctaLabel === 'See the children') data.ctaLabel = 'See our missions'
+      if (isDeepStrictEqual(data, e.data)) continue
+      await keep(`entry:${e.id}`, e.data)
+      await q('update entries set data = $2, updated_at = now() where id = $1', [e.id, JSON.stringify(data)])
+      changed = true
+    }
+    await q("insert into _migrations (name) values ('content:missions')")
+  }
+  return changed
+}

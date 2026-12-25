@@ -20,6 +20,8 @@
   body { @apply bg-white text-ink font-sans antialiased; font-size: 1.125rem; line-height: 1.6; overflow-x: clip; }
   h1, h2, h3 { font-stretch: 88%; font-weight: 650; letter-spacing: -0.012em; line-height: 1.06; text-wrap: balance; }
   p { text-wrap: pretty; }
+  /* A long name or word must never make the page wider than the phone. */
+  :where(.grid) > * { min-width: 0; }
   a, button, input, select, textarea, summary { outline-offset: 3px; }
   :focus-visible { outline: 3px solid var(--ribbon); }
   .on-dark :focus-visible { outline-color: var(--marigold); }
@@ -42,6 +44,8 @@
   .btn-leaf:hover { background: color-mix(in oklab, var(--leaf) 86%, white); }
   .btn-line { box-shadow: inset 0 0 0 1.5px currentColor; }
   .btn-line:hover { background: color-mix(in oklab, currentColor 10%, transparent); }
+  .btn-wa { background: #fff; color: var(--color-ink); box-shadow: inset 0 0 0 1.5px var(--color-line); }
+  .btn-wa:hover { box-shadow: inset 0 0 0 1.5px #25d366; }
   .link { color: var(--ribbon); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .22em; }
   .link:hover { text-decoration-thickness: 3px; }
   .field { width: 100%; min-height: 3.1rem; padding: .65rem .9rem .5rem; border: 1.5px solid color-mix(in oklab, var(--leaf) 34%, white); border-radius: .55rem; background: #fff; color: inherit; font-size: 1.0625rem; }
@@ -62,17 +66,43 @@
   .rich blockquote { padding-left: 1.1em; border-left: 3px solid var(--marigold); }
 }
 
-.hero-photo { mask-image: linear-gradient(to right, transparent 0, #000 46%); }
-.hero-photo img { animation: settle 2.4s cubic-bezier(.2, .7, .2, 1) both; }
-@keyframes settle { from { transform: scale(1.06); } }
-@media (max-width: 1023px) { .hero-photo { mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); } }
+/* Photos of any shape side by side at one height, each shown whole. --r is width divided by height. */
+.photo-row { display: flex; gap: .75rem; }
+.photo-row > * { flex: var(--r) 1 0; aspect-ratio: var(--r); min-width: 0; }
+@media (min-width: 640px) { .photo-row { gap: 1rem; } }
+@media (max-width: 639px) {
+  .photo-row.many { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -1.25rem; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; }
+  .photo-row.many > * { flex: none; height: 15rem; scroll-snap-align: start; }
+}
+.tile, .photo-wrap-lg > * { aspect-ratio: var(--r); }
+@media (min-width: 1024px) {
+  .photo-wrap-lg { flex-wrap: wrap; overflow: visible; }
+  .photo-wrap-lg > * { flex: var(--r) 1 calc(var(--r) * 14.5rem); }
+}
+
+.rise { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes rise { from { transform: translateY(1.5rem); } }
+.draw { stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw 2.2s cubic-bezier(.5, 0, .2, 1) both; }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+
+.ticker { mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent); }
+.ticker-track { animation: drift var(--t) linear infinite; }
+.ticker:hover .ticker-track, .ticker:focus-within .ticker-track, .ticker-track[data-still] { animation-play-state: paused; }
+@keyframes drift { to { transform: translateX(-50%); } }
+
+dialog.give-dialog[open] { animation: rise .35s cubic-bezier(.2, .7, .2, 1); }
+dialog.drawer[open] { animation: slide .35s cubic-bezier(.2, .7, .2, 1); }
+@keyframes slide { from { transform: translateX(100%); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .ticker { overflow-x: auto; }
+  .ticker-track { animation: none !important; }
+  .ticker-copy, .ticker-stop { display: none !important; }
 }
 /* Nothing floats over the donation form. */
-body:has(.donate-form) .float-help { display: none; }
+body:has(main .donate-form) .float-help { display: none; }
 @media print {
   .no-print { display: none !important; }
   body:has(dialog.letter[open]) * { visibility: hidden; }

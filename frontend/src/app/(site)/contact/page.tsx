@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { WhatsApp } from '@/components/site/icons'
 import { SiteForm } from '@/components/site/SiteForm'
-import { More, PageHead } from '@/components/site/ui'
+import { PageTop } from '@/components/site/photo'
+import { More } from '@/components/site/ui'
 import { getContent } from '@/lib/content'
 import { WHO } from '@/lib/forms'
 
@@ -11,10 +12,10 @@ export default async function Contact() {
   const row = 'border-b border-line py-5'
   return (
     <>
-      <PageHead title={pages.contactTitle} intro={pages.contactIntro} />
+      <PageTop title={pages.contactTitle} intro={pages.contactIntro} photos={pages.contactPhotos} />
       <div className="wrap band grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
         <div>
-          {site.whatsapp && <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-leaf mb-8 w-full"><WhatsApp className="-mt-1" />Message us on WhatsApp</a>}
+          {site.whatsapp && <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-wa mb-8 w-full"><WhatsApp className="-mt-1 size-6 text-[#25d366]" />Message us on WhatsApp</a>}
           <dl className="border-t border-line">
             {site.phone && <div className={row}><dt className="text-soft">Phone</dt><dd className="h-md font-[640]"><a href={`tel:${site.phone.replace(/\s/g, '')}`} className="hover:text-ribbon">{site.phone}</a></dd></div>}
             {site.email && <div className={row}><dt className="text-soft">Email</dt><dd className="font-semibold break-words"><a href={`mailto:${site.email}`} className="hover:text-ribbon">{site.email}</a></dd></div>}

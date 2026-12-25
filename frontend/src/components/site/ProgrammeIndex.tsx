@@ -6,7 +6,7 @@ import type { Programme } from '@/lib/types'
 import { Pic } from './ui'
 
 /** Eight programmes as one large index; the photo beside it follows the pointer or keyboard focus. */
-export function ProgrammeIndex({ items }: { items: Programme[] }) {
+export function ProgrammeIndex({ items }: { items: (Programme & { r: number | null })[] }) {
   const [on, setOn] = useState(0)
   return (
     <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
@@ -24,8 +24,8 @@ export function ProgrammeIndex({ items }: { items: Programme[] }) {
           </li>
         ))}
       </ul>
-      <div className="relative hidden overflow-hidden rounded-2xl bg-mist lg:block" aria-hidden>
-        {items.map((p, i) => <div key={p.id} className="absolute inset-0 transition-opacity duration-500" style={{ opacity: i === on ? 1 : 0 }}><Pic src={p.image} sizes="40vw" /></div>)}
+      <div className="hidden lg:block" aria-hidden>
+        <div className="sticky top-28 grid items-start">{items.map((p, i) => <div key={p.id} className="relative col-start-1 row-start-1 max-h-[42rem] justify-self-end overflow-hidden rounded-2xl bg-mist transition-opacity duration-500" style={{ opacity: i === on ? 1 : 0, aspectRatio: p.r ?? 4 / 3, width: `min(100%, ${(42 * (p.r ?? 4 / 3)).toFixed(1)}rem)` }}><Pic src={p.image} sizes="40vw" className={p.r ? '' : '!object-contain'} /></div>)}</div>
       </div>
     </div>
   )

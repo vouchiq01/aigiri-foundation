@@ -27,16 +27,6 @@ export const Rich = ({ children, className = '' }: { children: string; className
 export const Paras = ({ children, className = '' }: { children?: string; className?: string }) => (
   <>{(children ?? '').split(/\n{2,}/).filter(Boolean).map((p, i) => <p key={i} className={className}>{p}</p>)}</>
 )
-export function PageHead({ title, intro, children }: { title: string; intro?: string; children?: React.ReactNode }) {
-  return (
-    <header className="on-dark bg-leaf text-white">
-      <div className="wrap grid gap-6 py-14 md:py-20 lg:grid-cols-[1.1fr_1fr] lg:items-end">
-        <h1 className="h-xl">{title}</h1>
-        <div className="max-w-[56ch]">{intro && <p className="lead text-white/85">{intro}</p>}{children}</div>
-      </div>
-    </header>
-  )
-}
 export function Progress({ c, dark = false }: { c: Campaign; dark?: boolean }) {
   if (!c.goal) return null
   const soft = dark ? 'text-white/75' : 'text-soft'

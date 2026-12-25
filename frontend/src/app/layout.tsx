@@ -23,7 +23,7 @@ export const viewport: Viewport = { themeColor: '#12382b' }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { theme } = await getContent()
-  const vars = { '--leaf': theme.leaf, '--marigold': theme.marigold, '--ribbon': theme.ribbon, '--mist': theme.mist } as React.CSSProperties
+  const vars = { '--leaf': theme.leaf, '--marigold': theme.marigold, '--help': theme.help, '--ribbon': theme.ribbon, '--mist': theme.mist } as React.CSSProperties
   return (
     <html lang="en-IN" className={`${latin.variable} ${kannada.variable}`} style={vars}>
       <body>{children}</body>

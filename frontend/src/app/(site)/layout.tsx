@@ -8,10 +8,11 @@ import { MissionPopup } from '@/components/site/MissionPopup'
 import { ratio } from '@/components/site/photo'
 import { PageFade } from '@/components/site/Motion'
 import { GiveDialog } from '@/components/site/GiveDialog'
+import { Permission } from '@/components/site/Permission'
 import { Ticker } from '@/components/site/Ticker'
 import { getContent } from '@/lib/content'
 import { absolute, siteUrl } from '@/lib/format'
-import { giveData, wallData } from '@/lib/give'
+import { gifts, giveData, wallData } from '@/lib/give'
 import { spotlight } from '@/lib/missions'
 import { together } from '@/lib/together'
 
@@ -23,7 +24,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <>
       <a href="#main" className="btn btn-leaf fixed top-2 left-2 z-50 -translate-y-24 focus:translate-y-0">Skip to the content</a>
-      {site.tickerOn && <Ticker gifts={c.donors} lines={lines} wall={wallData(c)} />}
+      {site.tickerOn && <Ticker gifts={gifts(c)} lines={lines} wall={wallData(c)} />}
       <Header site={site} menu={menu} mission={site.missionButton ? mission : null} />
       <main id="main">{children}</main>
       <Footer c={c} />
@@ -36,6 +37,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       {mission && site.missionCard && <MissionCard m={mission} popup={!!site.missionPopup} />}
       {mission && site.missionPopup && <MissionPopup m={mission} t={together(c, c.campaigns.find((k) => k.slug === mission.slug))} ratio={ratio(c, mission.image)} />}
       <GiveDialog g={giveData(c)} />
+      <Permission on={!!site.permissionOn} text={site.permissionText} />
       <PageFade />
       <Live builtAt={c.builtAt ?? 0} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org).replace(/</g, '\\u003c') }} />

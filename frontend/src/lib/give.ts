@@ -1,6 +1,7 @@
 import { siteUrl } from './format'
 import { left } from './together'
-import type { Content } from './types'
+import type { Content, Donor } from './types'
+import { wishFor } from './wish'
 
 export interface GiveData {
   amounts: { value: number; note: string }[]; missions: { slug: string; name: string; missing: number }[]; occasions: { name: string; ask: string; thanks: string }[]
@@ -14,4 +15,6 @@ export const giveData = (c: Content): GiveData => ({
   occasions: c.celebrate.occasions.map((o: any) => ({ name: o.name, ask: o.ask, thanks: o.thanks })), upiId: c.donate.upiId, upiName: c.donate.upiName,
   siteName: c.site.name, siteUrl, logo: c.site.logo, taxNote: c.donate.taxNote, razorpay: c.payments.razorpay,
 })
-export const wallData = (c: Content) => ({ title: c.donate.topTitle, text: c.donate.topText, empty: c.donate.topEmpty, top: c.topDonors, latest: c.donors })
+/** The latest gifts, each special day with its wish. */
+export const gifts = (c: Content): Donor[] => c.donors.map((d) => ({ ...d, wish: wishFor(d, c.celebrate.occasions) }))
+export const wallData = (c: Content) => ({ title: c.donate.topTitle, text: c.donate.topText, empty: c.donate.topEmpty, top: c.topDonors, latest: gifts(c) })

@@ -9,6 +9,11 @@ export function day(d: string): string {
   if (!d) return ''
   return new Date(d.length === 10 ? d + 'T00:00:00+05:30' : d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' })
 }
+/** A phone number the way WhatsApp links want it, or nothing when it cannot be one. */
+export function waNumber(phone: string): string {
+  const d = (phone || '').replace(/\D/g, '').replace(/^0+/, '')
+  return d.length === 10 ? `91${d}` : d.length > 10 && d.length <= 15 ? d : ''
+}
 export const todayIST = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })
 export function youtubeId(url: string): string | null {
   return url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/)?.[1] ?? null

@@ -1,20 +1,20 @@
 'use client'
-import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, Menu } from 'lucide-react'
 import { Img } from './Img'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import type { Spotlight } from '@/lib/missions'
-import { MissionPill, MissionStrip } from './Mission'
+import { MissionPill } from './Mission'
+import { type MenuLink, PhoneMenu } from './PhoneMenu'
 
-type L = { label: string; href: string; sub?: L[] }
 export function Header({ site, menu, mission }: { site: Record<string, any>; menu: Record<string, any>; mission: Spotlight | null }) {
   const path = usePathname()
   const dialog = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState(false)
   useEffect(() => { dialog.current?.close() }, [path])
   const here = (href: string) => (path === href || (href !== '/' && path.startsWith(href + '/')) ? 'page' : undefined)
-  const links = menu.header as L[]
+  const links = menu.header as MenuLink[]
   // After choosing, let go of the link so its list closes.
   const leave = () => (document.activeElement as HTMLElement | null)?.blur()
   return (
@@ -54,20 +54,8 @@ export function Header({ site, menu, mission }: { site: Record<string, any>; men
           <button type="button" onClick={() => { dialog.current?.showModal(); setOpen(true) }} aria-expanded={open} aria-label="Open menu" className="grid size-11 place-items-center rounded-md hover:bg-mist xl:hidden"><Menu aria-hidden /></button>
         </div>
       </header>
-      {mission && <MissionStrip m={mission} />}
-      <dialog ref={dialog} onClose={() => setOpen(false)} aria-label="Menu" className="drawer on-dark m-0 h-dvh max-h-none w-full max-w-none bg-leaf text-white backdrop:bg-black/50 sm:ml-auto sm:max-w-md">
-        <div className="flex min-h-full flex-col px-6 py-5" onClick={(e) => { if ((e.target as Element).closest('a')) dialog.current?.close() }}>
-          <button type="button" onClick={() => dialog.current?.close()} aria-label="Close menu" className="ml-auto grid size-11 place-items-center rounded-md hover:bg-white/10"><X aria-hidden /></button>
-          <nav aria-label="Mobile" className="mt-2 flex flex-col">
-            {links.map((l) => (
-              <div key={l.href + l.label} className="border-b border-white/15 py-3">
-                <Link href={l.href} aria-current={here(l.href)} className="h-md block py-1 font-[620] aria-[current=page]:text-marigold" style={{ fontStretch: '88%' }}>{l.label}</Link>
-                {!!l.sub?.length && <ul className="mt-1 mb-1 border-l-2 border-marigold/60 pl-4">{l.sub.map((s) => <li key={s.href + s.label}><Link href={s.href} className="block py-2 text-white/85">{s.label}</Link></li>)}</ul>}
-              </div>
-            ))}
-          </nav>
-          <Link href={menu.donateLink || '/donate'} className="btn btn-give mt-7">{menu.donateLabel || 'Donate'}</Link>
-        </div>
+      <dialog ref={dialog} onClose={() => setOpen(false)} aria-label="Menu" className="drawer m-0 ml-auto h-dvh max-h-none w-full max-w-none bg-[color-mix(in_oklab,var(--marigold)_9%,white)] text-ink backdrop:bg-black/50 sm:max-w-md">
+        <PhoneMenu site={site} menu={menu} links={links} mission={mission} here={here} close={() => dialog.current?.close()} />
       </dialog>
     </>
   )

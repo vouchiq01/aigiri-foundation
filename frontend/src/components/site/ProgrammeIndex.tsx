@@ -25,7 +25,7 @@ export function ProgrammeIndex({ items }: { items: (Programme & { r: number | nu
         ))}
       </ul>
       <div className="hidden lg:block" aria-hidden>
-        <div className="sticky top-28 grid items-start">{items.map((p, i) => <div key={p.id} className="relative col-start-1 row-start-1 max-h-[42rem] justify-self-end overflow-hidden rounded-2xl bg-mist transition-[opacity,scale] duration-500" style={{ opacity: i === on ? 1 : 0, scale: i === on ? 1 : 0.96, aspectRatio: p.r ?? 4 / 3, width: `min(100%, ${(42 * (p.r ?? 4 / 3)).toFixed(1)}rem)` }}><Pic src={p.image} sizes="40vw" className={p.r ? '' : '!object-contain'} /></div>)}</div>
+        <div className="sticky top-[calc(5.5rem+var(--bar))] grid items-start">{items.map((p, i) => <div key={p.id} className="relative col-start-1 row-start-1 max-h-[42rem] justify-self-end overflow-hidden rounded-2xl bg-mist transition-[opacity,scale] duration-500" style={{ opacity: i === on ? 1 : 0, scale: i === on ? 1 : 0.96, aspectRatio: p.r ?? 4 / 3, width: `min(100%, ${(42 * (p.r ?? 4 / 3)).toFixed(1)}rem)` }}><Pic src={p.image} sizes="40vw" className={p.r ? '' : '!object-contain'} /></div>)}</div>
       </div>
     </div>
   )

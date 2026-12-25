@@ -34,7 +34,7 @@ export default async function Mission(p: P) {
       </header>
       <article className="max-lg:order-last lg:row-start-2">
         <Rich className="lead max-w-[62ch] lg:mt-2">{k.story || k.summary}</Rich>
-        {films.length > 0 && <section id="videos" className="mt-8 scroll-mt-32 sm:mt-12"><h2 className="h-md">Videos</h2><ul className="mt-3 grid items-start gap-4 sm:mt-5 sm:gap-6 sm:grid-cols-2">{films.map((f, i) => <li key={i} className={f.v.tall ? 'max-sm:mx-auto max-sm:w-[58%]' : 'sm:col-span-2'}><Clip {...f} /></li>)}</ul></section>}
+        {films.length > 0 && <section id="videos" className="mt-8 scroll-mt-32 sm:mt-12"><h2 className="h-md">Videos</h2><ul className="mt-3 grid items-start gap-4 sm:mt-5 sm:gap-6 sm:grid-cols-2">{films.map((f, i) => <li key={i} className={f.v.tall ? (f.v.provider === 'instagram' && !f.cover ? '' : 'max-sm:mx-auto max-sm:w-[58%]') : 'sm:col-span-2'}><Clip {...f} /></li>)}</ul></section>}
         {k.documents.length > 0 && <section className="mt-12"><h2 className="h-md">Medical papers</h2><ul className="mt-4 space-y-2">{k.documents.filter((d) => d.file).map((d, i) => <li key={i}><a href={d.file} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2"><FileText className="size-5" aria-hidden />{d.label}</a></li>)}</ul></section>}
         {k.updates.length > 0 && (
           <section className="mt-8 sm:mt-14"><h2 className="h-md">Updates</h2>
@@ -43,7 +43,7 @@ export default async function Mission(p: P) {
             ))}</ol></section>
         )}
       </article>
-      <aside className="lg:sticky lg:top-28 lg:row-span-2 lg:self-start">
+      <aside className="lg:sticky lg:top-[calc(7rem+var(--bar))] lg:row-span-2 lg:self-start">
         <div className="rounded-3xl bg-white p-4.5 sm:p-8">
           <Progress c={k} />
           {k.raised != null && (k.raisedAsOf || k.onlineDonors > 0) && <p className="mt-2 text-base text-soft">{k.onlineDonors > 0 && `${k.onlineDonors} ${k.onlineDonors === 1 ? 'person has' : 'people have'} given on this website. `}{k.raisedAsOf && `As of ${day(k.raisedAsOf)}.`}</p>}

@@ -19,7 +19,8 @@ export const seedSingletons: Record<string, unknown> = {
       { text: 'Government hospitals need blood. Join our donor list', href: '/blood-donors' }, { text: 'Know a child who needs treatment? Tell us', href: '/ask-for-help' },
     ],
     missionButton: true, missionLabel: 'Help {name}', missionCard: true, missionTitle: 'Right now we are helping',
-    missionPopup: true, popupAfter: 8, popupTitle: '{name} is waiting for a new day',
+    missionPopup: true, popupAfter: 5, popupTitle: '{name} is waiting for a new day',
+    permissionOn: true, permissionText: 'May we remember your choices on this device, such as a message you have closed, and show posts from Instagram, which sets its own cookies?',
     togetherOn: true, togetherTitle: 'What if everyone gave a little?', togetherText: 'No one has to do this alone. For some it is the price of a cup of tea, for others a day’s lunch. Put together, it can give {name} the chance to see a new day.',
     togetherAmounts: [{ value: 10 }, { value: 50 }, { value: 100 }, { value: 500 }], togetherPlace: 'Karnataka', togetherPopulation: 61_095_297,
     registrations: [
@@ -44,7 +45,7 @@ export const seedSingletons: Record<string, unknown> = {
     ],
     legal: [{ label: 'Privacy policy', href: '/privacy' }, { label: 'Refunds and cancellations', href: '/refunds' }],
   },
-  theme: { leaf: '#12382b', marigold: '#f5a524', ribbon: '#51318f', mist: '#eef4ea' },
+  theme: { leaf: '#12382b', marigold: '#f5a524', help: '#c8321f', ribbon: '#51318f', mist: '#eef4ea' },
   home: {
     heroTitle: 'No child should lose the chance to live because of money.',
     heroText: 'Aigiri Foundation stands beside families in Karnataka whose children need treatment they cannot pay for. We take one child at a time, and give that child everything we have.',
@@ -133,10 +134,10 @@ export const seedSingletons: Record<string, unknown> = {
     photos: [photo('students-tree', 'Dozens of students sitting together under a large tree'), photo('goshala-feeding', 'A volunteer feeding a calf under a tin roof'), photo('elder-blessing', 'An elder being honoured with a traditional turban at a ceremony')],
     occasionsTitle: 'What are you celebrating?',
     occasions: [
-      { name: 'Birthday', title: 'A birthday', text: 'Yours, your child’s or a friend’s. Begin the new year of life by giving.', ask: 'Whose birthday is it?', thanks: 'Happy birthday! May this year be as kind to you as you have been today.' },
-      { name: 'Wedding anniversary', title: 'A wedding anniversary', text: 'Mark the years together with a gift that keeps another family together.', ask: 'Whose anniversary is it?', thanks: 'Happy anniversary! May your home always be full.' },
-      { name: 'In loving memory', title: 'In loving memory', text: 'On a remembrance day, let their kindness reach one more person.', ask: 'Who are you remembering?', thanks: 'Their name now stands beside a kind act. Thank you.' },
-      { name: 'New beginning', title: 'A new beginning', text: 'A new baby, a new home, a first salary or an exam passed.', ask: 'What is the good news?', thanks: 'Congratulations! May it grow and flourish.' },
+      { name: 'Birthday', title: 'A birthday', text: 'Yours, your child’s or a friend’s. Begin the new year of life by giving.', ask: 'Whose birthday is it?', thanks: 'Happy birthday! May this year be as kind to you as you have been today.', wish: 'Happy birthday, {name}!' },
+      { name: 'Wedding anniversary', title: 'A wedding anniversary', text: 'Mark the years together with a gift that keeps another family together.', ask: 'Whose anniversary is it?', thanks: 'Happy anniversary! May your home always be full.', wish: 'Happy wedding anniversary, {name}!' },
+      { name: 'In loving memory', title: 'In loving memory', text: 'On a remembrance day, let their kindness reach one more person.', ask: 'Who are you remembering?', thanks: 'Their name now stands beside a kind act. Thank you.', wish: 'In loving memory of {name}.' },
+      { name: 'New beginning', title: 'A new beginning', text: 'A new baby, a new home, a first salary or an exam passed.', ask: 'What is the good news?', thanks: 'Congratulations! May it grow and flourish.', wish: 'Congratulations! {name}.' },
     ],
     ideasTitle: 'Ways to spend the day with us', ideasText: 'Giving online takes a minute. If you would like to be there yourself, choose a kind of seva and we will plan it with you.',
     ideas: [
@@ -294,7 +295,9 @@ Payments are made through UPI, your bank or a recognised payment gateway over a 
 
 ## Cookies and other websites
 
-This website does not use advertising cookies. Videos are shown from YouTube and Instagram, which may set their own cookies, and links may lead to other websites. Their own privacy policies apply there.
+This website does not use advertising cookies. With your permission, we remember on your own device which messages you have closed, so that they do not come back, and show posts from Instagram, which sets its own cookies. If you say no, only that answer is kept. You can change it at any time under "Cookie choices" at the bottom of every page.
+
+YouTube is contacted only when you press play, and may then set its own cookies. Links may lead to other websites. Their own privacy policies apply there.
 
 ## Asking us to delete your information
 

@@ -72,5 +72,30 @@ export async function upgradeContent(q: Query): Promise<boolean> {
     }
     await q("insert into _migrations (name) values ('content:mission-videos')")
   }
+  // Wishes in the moving bar, and the pop-up after five seconds. Runs once, and only where nobody chose something else.
+  if (!(await q("select 1 from _migrations where name = 'content:wishes'")).length) {
+    for (const { key, data: old } of await q("select key, data from singletons where key in ('celebrate', 'site')")) {
+      const data = structuredClone(old)
+      if (key === 'site' && data.popupAfter === 8) data.popupAfter = seeds.site!.popupAfter
+      if (key === 'celebrate') for (const o of data.occasions ?? []) { const s = seeds.celebrate!.occasions.find((x: any) => x.name === o.name); if (s && !('wish' in o)) o.wish = s.wish }
+      if (isDeepStrictEqual(data, old)) continue
+      await keep(`singleton:${key}`, old)
+      await q('update singletons set data = $2, updated_at = now() where key = $1', [key, JSON.stringify(data)])
+      changed = true
+    }
+    await q("insert into _migrations (name) values ('content:wishes')")
+  }
+  // The privacy policy explains the question about permission. Runs once, and leaves wording changed by hand alone.
+  if (!(await q("select 1 from _migrations where name = 'content:permission'")).length) {
+    const was = 'Videos are shown from YouTube and Instagram, which may set their own cookies, and links may lead to other websites. Their own privacy policies apply there.'
+    const now = String(seedEntries.legal!.find((s) => s.slug === 'privacy')!.data.body).split('advertising cookies. ')[1]!.split('\n\n## ')[0]!
+    for (const e of await q("select id, data from entries where collection = 'legal' and slug = 'privacy'")) {
+      if (!String(e.data.body).includes(was)) continue
+      await keep(`entry:${e.id}`, e.data)
+      await q('update entries set data = $2, updated_at = now() where id = $1', [e.id, JSON.stringify({ ...e.data, body: String(e.data.body).replace(was, now) })])
+      changed = true
+    }
+    await q("insert into _migrations (name) values ('content:permission')")
+  }
   return changed
 }

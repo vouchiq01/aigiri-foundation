@@ -19,7 +19,7 @@ export function spotlight(c: Content): Spotlight | null {
   return {
     slug: k.slug, name: k.name, condition: k.condition, href: `/missions/${k.slug}`, goal, raised, others: live.length - 1,
     label: (c.site.missionLabel || 'Help {name}').replaceAll('{name}', k.name), title: c.site.missionTitle || 'Active mission',
-    summary: k.summary, image: k.image, imageAlt: k.imageAlt, heading: (c.site.popupTitle || '{name} needs our help').replaceAll('{name}', k.name), after: Math.max(3, c.site.popupAfter ?? 8),
+    summary: k.summary, image: k.image, imageAlt: k.imageAlt, heading: (c.site.popupTitle || '{name} needs our help').replaceAll('{name}', k.name), after: Math.max(3, c.site.popupAfter ?? 5),
     each: t ? `${inr(t.start, true)} each from ${people(heads(t.missing, t.start))} people completes it.` : '',
     short: raised ? `${raised} of ${goal}` : goal && `${goal} needed`, pct: raised ? Math.min(100, (k.raised! / k.goal!) * 100) : null,
   }

@@ -9,7 +9,7 @@ export interface Campaign extends Entry, Photo {
 }
 export interface Programme extends Entry, Photo { title: string; summary: string; focus: string; body: string; initiatives: string[]; quote: string; photos: Photo[]; ctaLabel: string; ctaLink: string }
 export interface SocialPost { id: string; provider: 'instagram' | 'youtube'; externalId: string; kind: string; caption: string; permalink: string; thumb: string; publishedAt: string }
-export interface Donor { name: string; amount: number; message: string; at: string; mission: string; occasion: string; honouree: string }
+export interface Donor { name: string; amount: number; message: string; at: string; mission: string; occasion: string; honouree: string; wish?: string }
 export interface TopDonor { name: string; amount: number; gifts: number }
 export interface Content {
   builtAt: number

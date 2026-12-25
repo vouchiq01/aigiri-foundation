@@ -3,6 +3,7 @@
 @theme inline {
   --color-leaf: var(--leaf);
   --color-marigold: var(--marigold);
+  --color-help: var(--help);
   --color-ribbon: var(--ribbon);
   --color-mist: var(--mist);
   --color-night: color-mix(in oklab, var(--leaf) 42%, #0c0b08);
@@ -15,8 +16,8 @@
 
 @layer base {
   fieldset { min-width: 0; } /* browsers otherwise refuse to shrink it on phones */
-  :root { --leaf: #12382b; --marigold: #f5a524; --ribbon: #51318f; --mist: #eef4ea; }
-  html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  :root { --leaf: #12382b; --marigold: #f5a524; --help: #c8321f; --ribbon: #51318f; --mist: #eef4ea; --bar: 0rem; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(6rem + var(--bar)); -webkit-text-size-adjust: 100%; }
   /* Laptops: everything one step smaller, so a whole section fits on the screen. Large monitors keep the full size. */
   @media (min-width: 1024px) { html { font-size: 90%; } }
   /* Phones: one step smaller too, so that a thought fits on the screen. The admin keeps its size. */
@@ -144,6 +145,9 @@ main > .tone:first-child { --curve: 0px; }
 .draw { stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw 2.2s cubic-bezier(.5, 0, .2, 1) both; }
 @keyframes draw { from { stroke-dashoffset: 1; } }
 
+/* The moving bar stays in sight, and the header rests under it. On a phone held sideways there is no room for both. */
+@media (min-height: 480px) { html:has(.ticker-bar) { --bar: 2.5rem; } .ticker-bar ~ .site-head { top: var(--bar); } }
+@media (max-height: 479.98px) { .ticker-bar { position: static; } }
 .ticker { mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent); }
 .ticker-track { animation: drift var(--t) linear infinite; }
 .ticker:hover .ticker-track, .ticker:focus-within .ticker-track, .ticker-track[data-still] { animation-play-state: paused; }
@@ -168,12 +172,9 @@ dialog:is(.pop, .drawer)[open]::backdrop { opacity: 1; }
 .nudge { visibility: hidden; opacity: 0; transform: translateY(1.5rem); transition: opacity .35s, transform .5s cubic-bezier(.2, .7, .2, 1), visibility 0s .5s; }
 .nudge[data-show] { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
 
-/* On phones the round button has its own place in the bar at the bottom, so it never lies over the page. */
-.phone-bar { transition: padding-left .35s cubic-bezier(.2, .7, .2, 1); }
-.phone-bar:has(~ .nudge[data-show]:not([data-open])) { padding-left: 4.125rem; }
-
-/* The home page on phones begins with the mission itself, so the line under the header would only repeat it. */
-@media (max-width: 639.98px) { body:has(main > .first-mission) .mission-strip { display: none; } }
+/* One thing at a time: the button waits until the question about permission is answered. */
+@media (max-width: 639.98px) { body:has(> .permission) .nudge { visibility: hidden; } }
+.permission { animation: enter .45s cubic-bezier(.2, .7, .2, 1) both; }
 
 /* A hundred lights, as many lit as it takes. */
 .lamp { aspect-ratio: 1; border-radius: 99px; background: rgb(255 255 255 / .16); transition: background-color .5s, box-shadow .5s, scale .5s cubic-bezier(.3, 1.6, .5, 1); }
@@ -219,7 +220,7 @@ main details[open]::details-content { height: auto; opacity: 1; }
   @keyframes ping { from { opacity: .8; transform: none; } 80%, to { opacity: 0; transform: scale(3); } }
   .glow { animation: glow 1.6s ease-out infinite; }
   .glow.swap { animation: enter .45s cubic-bezier(.2, .7, .2, 1) both, glow 1.6s ease-out infinite; }
-  @keyframes glow { from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--ribbon) 55%, transparent); } 80%, to { box-shadow: 0 0 0 .7rem transparent; } }
+  @keyframes glow { from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--help) 55%, transparent); } 80%, to { box-shadow: 0 0 0 .7rem transparent; } }
 
   .petals { display: block; }
   .petals i { position: absolute; top: -1.5rem; width: .8rem; height: 1.15rem; border-radius: 70% 10% 70% 30%; background: var(--marigold); opacity: 0; animation: petal var(--fall) var(--wait) linear both; }
@@ -288,11 +289,13 @@ main details[open]::details-content { height: auto; opacity: 1; }
 }
 /* Nothing floats over the donation form. */
 body:has(main .donate-form) .float-help { display: none; }
+/* Kept ready in the page, seen only on paper. */
+.print-only { display: none; }
 @media print {
   .no-print { display: none !important; }
-  body:has(dialog.letter[open]) * { visibility: hidden; }
-  dialog.letter[open], dialog.letter[open] * { visibility: visible; }
-  dialog.letter[open] { position: absolute; inset: 0; width: 100%; max-height: none; }
+  /* The thank-you letter prints alone, on one page. */
+  body:has(> .print-only) > :not(.print-only) { display: none !important; }
+  .print-only { display: block !important; padding: 10mm; }
 }
 
 /* The first screen of the home page has its own button for the child. The bar below comes up once that has scrolled away. */

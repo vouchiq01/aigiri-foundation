@@ -58,7 +58,7 @@ const Programmes: S = ({ c }) => c.programmes.length ? (
 ) : null
 const Supporters: S = ({ c }) => (
   <section className="tone tone-mist"><div className="wrap band grid gap-5 sm:gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-    <div className="lg:sticky lg:top-32 lg:self-start"><h2 className="h-lg max-w-[14ch]">{c.home.supportersTitle}</h2>{c.home.supportersText && <p className="lead mt-2 max-w-[42ch] text-soft sm:mt-5">{c.home.supportersText}</p>}<QuickGiveRow c={c} /></div>
+    <div className="lg:sticky lg:top-[calc(8rem+var(--bar))] lg:self-start"><h2 className="h-lg max-w-[14ch]">{c.home.supportersTitle}</h2>{c.home.supportersText && <p className="lead mt-2 max-w-[42ch] text-soft sm:mt-5">{c.home.supportersText}</p>}<QuickGiveRow c={c} /></div>
     <div className="card-in rounded-3xl bg-white p-4.5 ring-1 ring-line sm:p-9"><Wall w={wallData(c)} rows={6} heading={false} />{wallData(c).top.length > 0 && <To href="/donate" className="btn btn-give mt-4 w-full sm:hidden">Add your name</To>}</div>
   </div></section>
 )

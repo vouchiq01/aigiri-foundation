@@ -6,10 +6,11 @@ import { To } from '@/components/site/ui'
 import { getContent } from '@/lib/content'
 import { inr } from '@/lib/format'
 import { WHO } from '@/lib/forms'
+import { gifts } from '@/lib/give'
 
 export async function generateMetadata(): Promise<Metadata> { const { celebrate } = await getContent(); return { title: 'Celebrate a special day', description: celebrate.intro } }
 export default async function Celebrate() {
-  const c = await getContent(), p = c.celebrate, wishes = c.donors.filter((d) => d.occasion).slice(0, 6)
+  const c = await getContent(), p = c.celebrate, wishes = gifts(c).filter((d) => d.occasion).slice(0, 6)
   const occasions: string[] = p.occasions.map((o: any) => o.name), ideas: string[] = p.ideas.map((i: any) => i.title)
   return (
     <>
@@ -23,7 +24,7 @@ export default async function Celebrate() {
       )}
       {wishes.length > 0 && (
         <section className="tone tone-honey"><div className="wrap band"><h2 className="h-lg">{p.wishesTitle}</h2>
-          <ul className="mt-4 grid gap-x-12 sm:mt-9 sm:grid-cols-2 lg:grid-cols-3">{wishes.map((d, i) => <li key={i} className="border-t border-ribbon/20 py-3 sm:py-5"><p className="h-md font-[640]" style={{ fontStretch: '88%' }}>{d.honouree || d.name || 'A well-wisher'}</p><p className="mt-1 text-ribbon">{d.occasion}, {inr(d.amount, true)}{d.honouree && d.name && d.honouree !== d.name ? ` from ${d.name}` : ''}</p></li>)}</ul></div></section>
+          <ul className="mt-4 grid gap-x-12 sm:mt-9 sm:grid-cols-2 lg:grid-cols-3">{wishes.map((d, i) => <li key={i} className="border-t border-ribbon/20 py-3 sm:py-5"><p className="h-md font-[640]" style={{ fontStretch: '88%' }}>{d.wish}</p><p className="mt-1 text-ribbon">{d.name || 'A well-wisher'} gave {inr(d.amount, true)}{d.mission && ` for ${d.mission}`}</p></li>)}</ul></div></section>
       )}
       {p.ideas.length > 0 && (
         <section className="tone tone-mist wrap band"><div className="grid gap-2 sm:gap-4 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-16"><h2 className="h-lg">{p.ideasTitle}</h2>{p.ideasText && <p className="lead text-soft">{p.ideasText}</p>}</div>

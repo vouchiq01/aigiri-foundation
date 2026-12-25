@@ -1,10 +1,11 @@
 'use client'
 import { Download, Plus, Printer } from 'lucide-react'
-import NextImage from 'next/image'
 import { useState } from 'react'
 import { Field } from '@/components/site/Field'
 import { ApiError, api } from '@/lib/client'
-import { day, inr } from '@/lib/format'
+import { inr } from '@/lib/format'
+import { letterFor } from '@/lib/letter'
+import { LetterDialog, ThankOnWhatsApp } from './Letter'
 import { Badge, Dialog, Empty, Loading, Title, btn, card, downloadCsv, useAdmin, useApi, when } from './kit'
 
 const STATUS: Record<string, [string, 'amber' | 'green' | 'grey' | 'red']> = { submitted: ['Please check', 'amber'], confirmed: ['Confirmed', 'green'], pending: ['Not paid yet', 'grey'], rejected: ['Not received', 'red'] }
@@ -13,12 +14,14 @@ export function Donations() {
   const { data, error, reload } = useApi<any[]>('/api/admin/donations')
   const { data: kids } = useApi<any[]>('/api/admin/entries/campaigns')
   const { data: site } = useApi<any>('/api/admin/singletons/site')
+  const { data: party } = useApi<any>('/api/admin/singletons/celebrate')
   const [status, setStatus] = useState('')
   const [add, setAdd] = useState(false)
   const [paper, setPaper] = useState<any>(null)
   const [pan, setPan] = useState<Record<string, string>>({})
   const [err, setErr] = useState<Record<string, string>>({})
   const mark = async (id: string, s: string) => { try { await api('PATCH', `/api/admin/donations/${id}`, { status: s }); toast(s === 'confirmed' ? 'Confirmed and counted on the website' : 'Saved'); reload(); refreshCounts() } catch (e) { toast((e as ApiError).message, true) } }
+  const letter = (d: any) => site ? letterFor(d, site.data, party?.data.occasions ?? []) : null
   const rows = data?.filter((d) => (status ? d.status === status : d.status !== 'pending'))
   return (
     <>
@@ -34,6 +37,7 @@ export function Donations() {
             {d.method !== 'razorpay' && d.status !== 'confirmed' && <button className={btn.main} onClick={() => { if (d.utr || confirm(`This person did not give a UPI reference. Look for ${inr(d.amount, true)} with the note ${d.ref} on your bank statement. Confirm only if the money is there.`)) mark(d.id, 'confirmed') }}>Confirm</button>}
             {d.status === 'submitted' && <button className={btn.plain} onClick={() => mark(d.id, 'rejected')}>Not received</button>}
             {d.status === 'confirmed' && <button className={btn.plain} onClick={() => setPaper(d)}><Printer className="size-5" aria-hidden />Thank-you letter</button>}
+            {d.status === 'confirmed' && letter(d) && <ThankOnWhatsApp phone={d.donor_phone} l={letter(d)!} />}
             {d.status === 'confirmed' && d.method !== 'razorpay' && <button className={btn.quiet} onClick={() => mark(d.id, d.utr ? 'submitted' : 'rejected')}>Undo confirm</button>}
             {d.has_pan && !pan[d.id] && <button className={btn.quiet} onClick={async () => { try { const r = await api('GET', `/api/admin/donations/${d.id}/pan`); setPan({ ...pan, [d.id]: r.pan }) } catch (e) { toast((e as ApiError).message, true) } }}>Show PAN</button>}
           </div>
@@ -47,14 +51,7 @@ export function Donations() {
         <label className="flex items-center gap-3"><input type="checkbox" name="anonymous" className="size-5 accent-leaf" />Keep the name off the website</label>
         <p className="text-base text-soft">This is added to the raised total. If you already counted it in the campaign&rsquo;s &ldquo;raised so far&rdquo; amount, do not record it again.</p><button className={btn.main}>Record it</button>
       </form></Dialog>}
-      {paper && site && <Dialog title="Thank-you letter" onClose={() => setPaper(null)} className="letter">
-        <div className="space-y-5 p-2"><div className="flex items-center gap-4">{site.data.logo && <NextImage src={site.data.logo} alt="" width={72} height={72} />}<p className="leading-tight"><b className="text-xl">{site.data.name}</b><span className="block text-base text-soft">{site.data.address}</span><span className="block text-base text-soft">{site.data.phone}, {site.data.email}</span></p></div>
-          <p>{day(paper.confirmed_at)}</p><p>Dear {paper.donor_name || 'friend'},</p>
-          <p>Thank you for your donation of <b>{inr(paper.amount, true)}</b>{paper.campaign ? <> towards {paper.campaign}&rsquo;s treatment</> : ''}. We have received it, and we are grateful to have you with us.</p>
-          <dl className="grid grid-cols-[9rem_1fr] gap-y-1 border-y border-line py-3">{[['Donation number', paper.ref], ['Received on', day(paper.confirmed_at)], ['Payment reference', paper.utr ?? paper.razorpay_payment_id]].filter(([, v]) => v).map(([k, v]) => <div key={k} className="contents"><dt className="text-soft">{k}</dt><dd>{v}</dd></div>)}</dl>
-          <p>With gratitude,<br /><b>{site.data.name}</b></p><p className="text-base text-soft">This letter confirms the payment. It is not a certificate for tax deduction (Form 10BE), which is issued separately.</p></div>
-        <button className={`${btn.main} mt-4 print:hidden`} onClick={() => print()}><Printer className="size-5" aria-hidden />Print or save as PDF</button>
-      </Dialog>}
+      {paper && letter(paper) && <LetterDialog l={letter(paper)!} phone={paper.donor_phone} onClose={() => setPaper(null)} />}
     </>
   )
 }

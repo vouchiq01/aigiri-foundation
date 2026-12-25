@@ -7,7 +7,7 @@ export interface Field { key: string; label: string; type: string; help?: string
 export interface Singleton { key: string; label: string; help: string; preview: string; section: string; ownerOnly?: boolean; fields: Field[] }
 export interface Collection { key: string; label: string; singular: string; help: string; preview: string; titleField: string; imageField?: string; fields: Field[] }
 export interface Schema { singletons: Singleton[]; collections: Collection[]; forms: Record<string, { label: string; fields: Field[] }> }
-export interface Me { id: string; name: string; email: string; role: 'owner' | 'editor' }
+export interface Me { id: string; name: string; email: string; role: 'owner' | 'editor'; twoStep: boolean; mustSecure: boolean }
 
 export const AdminContext = createContext<{ me: Me; schema: Schema; toast: (m: string, bad?: boolean) => void; refreshCounts: () => void }>(null as never)
 export const useAdmin = () => useContext(AdminContext)

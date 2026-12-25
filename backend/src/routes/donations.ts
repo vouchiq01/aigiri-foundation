@@ -6,13 +6,14 @@ import { z } from 'zod'
 import { encrypt, hmac, randomToken, safeEqual } from '../crypto.js'
 import { q } from '../db.js'
 import { env } from '../env.js'
+import { byIp } from '../gate.js'
 import { HttpError, bad, notFound } from '../http.js'
 import { contentChanged } from '../live.js'
 import { notify } from '../notify.js'
 
 export const donationRoutes = Router()
 export const razorpayWebhook = Router()
-const limit = rateLimit({ windowMs: 15 * 60_000, limit: 30, standardHeaders: true, legacyHeaders: false, message: { error: 'Too many attempts. Please wait a few minutes.' } })
+const limit = rateLimit({ keyGenerator: byIp, windowMs: 15 * 60_000, limit: 30, standardHeaders: true, legacyHeaders: false, message: { error: 'Too many attempts. Please wait a few minutes.' } })
 
 const donation = z.object({
   amount: z.coerce.number({ error: 'Enter an amount' }).int('Enter whole rupees').min(10, 'The smallest donation is ₹10').max(500_000, 'For more than ₹5 lakh, please contact us directly'),

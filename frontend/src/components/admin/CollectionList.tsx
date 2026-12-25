@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { ApiError, api } from '@/lib/client'
 import { day } from '@/lib/format'
-import { Badge, Empty, Loading, Title, btn, card, iconBtn, useAdmin, useApi, type Collection } from './kit'
+import { Badge, Empty, Loading, Title, btn, card, iconBtn, useAdmin, useApi, when, type Collection } from './kit'
 
 // News and events sort themselves by date on the website, so dragging them would do nothing.
 const BY_DATE = ['news', 'events']
@@ -14,6 +14,7 @@ export function CollectionList({ c }: { c: Collection }) {
   const { data, setData, error, reload } = useApi<any[]>(`/api/admin/entries/${c.key}`)
   const [drag, setDrag] = useState<number | null>(null)
   const [find, setFind] = useState('')
+  const { data: gone, reload: reloadGone } = useApi<{ id: string; title: string; by: string; at: string }[]>(`/api/admin/deleted/${c.key}`)
   const sortable = !BY_DATE.includes(c.key) && !find
   const move = async (a: number, b: number) => {
     if (!data || b < 0 || b >= data.length || a === b) return
@@ -44,6 +45,7 @@ export function CollectionList({ c }: { c: Collection }) {
           })}</ul>
         </>
       )}
+      {!!gone?.length && <details className="mt-6"><summary className="cursor-pointer font-semibold text-ribbon">Deleted ({gone.length})</summary><ul className={`${card} mt-3 divide-y divide-line`}>{gone.map((g) => <li key={g.id} className="flex flex-wrap items-center gap-3 px-5 py-3"><p className="min-w-0 flex-1"><b>{g.title}</b><span className="block text-base text-soft">Deleted by {g.by || 'someone'}, {when(g.at)}</span></p><button className={btn.plain} onClick={async () => { try { await api('POST', `/api/admin/deleted/${c.key}/${g.id}/restore`, {}); toast('Brought back. It stays hidden until you show it.'); reload(); reloadGone() } catch (e) { toast((e as ApiError).message, true) } }}>Bring back</button></li>)}</ul></details>}
     </>
   )
 }

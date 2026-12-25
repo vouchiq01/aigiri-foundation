@@ -41,6 +41,8 @@ export async function removeFile(key: string) {
 /** Re-encodes every picture: strips GPS/EXIF, fixes rotation, caps the size, and rejects anything that is not an image. */
 export async function toWebp(input: Buffer, max = 2000) {
   try {
+    const { format } = await sharp(input, { limitInputPixels: 80_000_000 }).metadata()
+    if (!['jpeg', 'png', 'webp', 'gif', 'heif'].includes(format ?? '')) throw new Error('not a photo') // no SVG: it can carry code
     return await sharp(input, { limitInputPixels: 80_000_000 }).rotate().resize(max, max, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toBuffer({ resolveWithObject: true })
   } catch { throw bad('That file could not be read as a photo. Please use JPG, PNG or WebP.') }
 }

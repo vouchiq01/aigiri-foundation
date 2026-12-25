@@ -4,7 +4,7 @@ import NextImage from 'next/image'
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Field } from '@/components/site/Field'
-import { ApiError, api } from '@/lib/client'
+import { ApiError, api, confirmIdentity } from '@/lib/client'
 import { AdminContext, btn, iconBtn, type Me, type Schema } from './kit'
 import { CollectionList } from './CollectionList'
 import { Connections } from './Connections'
@@ -14,9 +14,10 @@ import { MediaPage } from './Media'
 import { Messages } from './Messages'
 import { Overview } from './Overview'
 import { Account, People } from './People'
+import { ConfirmDialog, TwoStepSetup } from './Security'
 
 export function AdminApp({ path }: { path: string[] }) {
-  const [state, setState] = useState<'loading' | 'setup' | 'login' | 'in' | 'down'>('loading')
+  const [state, setState] = useState<'loading' | 'setup' | 'login' | 'secure' | 'in' | 'down'>('loading')
   const [needsKey, setNeedsKey] = useState(false)
   const [me, setMe] = useState<Me | null>(null)
   const [schema, setSchema] = useState<Schema | null>(null)
@@ -24,23 +25,27 @@ export function AdminApp({ path }: { path: string[] }) {
     try {
       const s = await api('GET', '/api/admin/status'); setNeedsKey(s.needsKey)
       if (s.needsSetup) return setState('setup')
-      const [m, sc] = await Promise.all([api<Me>('GET', '/api/admin/me'), api<Schema>('GET', '/api/admin/schema')])
-      setMe(m); setSchema(sc); setState('in')
+      const m = await api<Me>('GET', '/api/admin/me'); setMe(m)
+      if (m.mustSecure) return setState('secure')
+      setSchema(await api<Schema>('GET', '/api/admin/schema')); setState('in')
     } catch (e) { setState((e as ApiError).status === 401 ? 'login' : 'down') }
   }, [])
   useEffect(() => { boot() }, [boot])
+  const out = useCallback(() => setState('login'), [])
   if (state === 'loading') return <p className="grid min-h-dvh place-items-center text-soft" role="status">Opening the admin…</p>
   if (state === 'down') return <main className="grid min-h-dvh place-content-center gap-4 p-6 text-center"><h1 className="text-3xl">The admin is waking up</h1><p className="text-soft">This can take up to a minute after a quiet period.</p><button className={btn.main} onClick={() => { setState('loading'); boot() }}>Try again</button></main>
+  if (state === 'secure') return <main className="grid min-h-dvh place-items-center bg-mist p-5"><div className="w-full max-w-xl rounded-2xl bg-white p-8 ring-1 ring-line"><h1 className="mb-2 text-[2rem]">Protect your login</h1><TwoStepSetup onDone={boot} /></div></main>
   if (state !== 'in' || !me || !schema) return <SignIn setup={state === 'setup'} needsKey={needsKey} onDone={boot} />
-  return <Shell me={me} schema={schema} path={path} onOut={() => setState('login')} />
+  return <Shell me={me} schema={schema} path={path} onOut={out} reload={boot} />
 }
 
 function SignIn({ setup, needsKey, onDone }: { setup: boolean; needsKey: boolean; onDone: () => void }) {
   const [err, setErr] = useState<ApiError | null>(null)
   const [busy, setBusy] = useState(false)
+  const [code, setCode] = useState(false)
   async function go(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setBusy(true); setErr(null)
-    try { await api('POST', `/api/admin/${setup ? 'setup' : 'login'}`, Object.fromEntries(new FormData(e.currentTarget))); onDone() } catch (x) { setErr(x as ApiError) } finally { setBusy(false) }
+    try { const r = await api('POST', `/api/admin/${setup ? 'setup' : 'login'}`, Object.fromEntries(new FormData(e.currentTarget))); if (r.needsCode) setCode(true); else onDone() } catch (x) { setErr(x as ApiError) } finally { setBusy(false) }
   }
   return (
     <main className="grid min-h-dvh place-items-center bg-mist p-5">
@@ -49,7 +54,8 @@ function SignIn({ setup, needsKey, onDone }: { setup: boolean; needsKey: boolean
         <div><h1 className="text-[2rem]">{setup ? 'Create your admin login' : 'Sign in'}</h1>{setup && <p className="mt-2 text-soft">This is asked only once. You will be the owner and can add other people later.</p>}</div>
         {setup && <Field name="name" label="Your name" autoComplete="name" error={err?.fields.name} />}
         <Field name="email" label="Email" type="email" autoComplete="username" error={err?.fields.email} />
-        <Field name="password" label="Password" type="password" autoComplete={setup ? 'new-password' : 'current-password'} hint={setup ? 'At least 10 characters' : undefined} error={err?.fields.password} />
+        <Field name="password" label="Password" type="password" autoComplete={setup ? 'new-password' : 'current-password'} hint={setup ? 'At least 12 characters. Four unrelated words work well.' : undefined} error={err?.fields.password} />
+        {code && <Field name="code" label="Code from your phone" autoComplete="one-time-code" autoFocus hint="Open your authenticator app. No phone? Use a recovery code." error={err?.fields.code} />}
         {setup && needsKey && <Field name="setupKey" label="Setup key" autoComplete="off" hint="The ADMIN_SETUP_KEY value from Render" error={err?.fields.setupKey} />}
         {err && <p role="alert" className="font-medium text-[#b3261e]">{err.message}</p>}
         <button className={`${btn.main} w-full`} disabled={busy}>{busy ? 'One moment…' : setup ? 'Create login' : 'Sign in'}</button>
@@ -58,14 +64,16 @@ function SignIn({ setup, needsKey, onDone }: { setup: boolean; needsKey: boolean
   )
 }
 
-function Shell({ me, schema, path, onOut }: { me: Me; schema: Schema; path: string[]; onOut: () => void }) {
+function Shell({ me, schema, path, onOut, reload }: { me: Me; schema: Schema; path: string[]; onOut: () => void; reload: () => void }) {
   const [menu, setMenu] = useState(false)
   const [note, setNote] = useState<{ m: string; bad?: boolean; id: number } | null>(null)
   const [counts, setCounts] = useState({ messages: 0, donations: 0 })
   const owner = me.role === 'owner'
   const here = '/' + ['admin', ...path].join('/')
   const toast = useCallback((m: string, bad?: boolean) => setNote({ m, bad, id: Date.now() }), [])
-  const refreshCounts = useCallback(() => { api('GET', '/api/admin/overview').then((o) => setCounts({ messages: o.submissions.reduce((a: number, s: any) => a + s.n, 0), donations: o.donations.find((d: any) => d.status === 'submitted')?.n ?? 0 })).catch(() => {}) }, [])
+  const [asking, setAsking] = useState<((ok: boolean) => void) | null>(null)
+  useEffect(() => { confirmIdentity.ask = () => new Promise<boolean>((done) => setAsking(() => done)); return () => { confirmIdentity.ask = null } }, [])
+  const refreshCounts = useCallback(() => { api('GET', '/api/admin/overview').then((o) => setCounts({ messages: o.submissions.reduce((a: number, s: any) => a + s.n, 0), donations: o.donations.find((d: any) => d.status === 'submitted')?.n ?? 0 })).catch((e: ApiError) => { if (e.status === 401) onOut() }) }, [onOut])
   useEffect(() => { refreshCounts(); const t = setInterval(refreshCounts, 60_000); return () => clearInterval(t) }, [refreshCounts])
   useEffect(() => { setMenu(false); window.scrollTo(0, 0) }, [here])
   useEffect(() => { if (!note || note.bad) return; const t = setTimeout(() => setNote(null), 3500); return () => clearTimeout(t) }, [note])
@@ -78,7 +86,7 @@ function Shell({ me, schema, path, onOut }: { me: Me; schema: Schema; path: stri
     ['Children', [many('campaigns'), many('programmes')]],
     ['Pages', [one('home'), one('about'), one('pages'), many('news'), many('events'), many('reviews'), many('press'), many('faqs'), many('team'), many('partners'), many('documents'), many('legal')]],
     ['Photos and videos', [many('gallery'), many('videos'), ['/admin/connections', 'Instagram and YouTube'], ['/admin/media', 'All files']]],
-    ['Settings', [owner && one('donate'), one('site'), one('menu'), one('theme'), owner && ['/admin/people', 'People with access'], ['/admin/account', 'My password']]],
+    ['Settings', [owner && one('donate'), owner && one('site'), owner && one('menu'), one('theme'), owner && ['/admin/people', 'People with access'], ['/admin/account', 'My login and security']]],
   ]
   const [a, b, c] = path
   const single = a === 'page' && schema.singletons.find((s) => s.key === b)
@@ -103,11 +111,13 @@ function Shell({ me, schema, path, onOut }: { me: Me; schema: Schema; path: stri
             <button className={iconBtn} aria-label="Sign out" title="Sign out" onClick={async () => { await api('POST', '/api/admin/logout').catch(() => {}); onOut() }}><LogOut className="size-5" aria-hidden /></button></div>
         </aside>
         <main className="min-w-0 px-4 py-7 sm:px-8 lg:px-10 lg:py-9">
+          {!me.twoStep && a !== 'account' && <p className="mb-6 rounded-xl bg-[#fde9c3] px-5 pt-4 pb-3.5 text-[#4d3000]"><b>Your login is protected only by a password.</b> <Link className="font-semibold underline" href="/admin/account">Turn on two-step sign-in</Link>. It takes two minutes, and is required on the live site.</p>}
           {!a ? <Overview /> : single ? <SingletonEditor key={b} s={single} /> : coll ? (c ? <EntryEditor key={b + c} c={coll} id={c} /> : <CollectionList key={b} c={coll} />)
-            : a === 'media' ? <MediaPage /> : a === 'messages' ? <Messages /> : a === 'connections' ? <Connections /> : a === 'account' ? <Account />
+            : a === 'media' ? <MediaPage /> : a === 'messages' ? <Messages /> : a === 'connections' ? <Connections /> : a === 'account' ? <Account onChange={reload} />
             : a === 'donations' && owner ? <Donations /> : a === 'people' && owner ? <People /> : <div><h1 className="text-3xl">Nothing here</h1><Link className="link" href="/admin">Back to the overview</Link></div>}
         </main>
       </div>
+      {asking && <ConfirmDialog twoStep={me.twoStep} onClose={(ok) => { asking(ok); setAsking(null) }} />}
       <div aria-live="polite" className="fixed bottom-24 left-1/2 z-50 -translate-x-1/2">{note && <button key={note.id} onClick={() => setNote(null)} className={`rounded-lg px-5 pt-3 pb-2.5 font-semibold text-white shadow-xl ${note.bad ? 'bg-[#a3211a]' : 'bg-leaf'}`}>{note.m}</button>}</div>
     </AdminContext>
   )

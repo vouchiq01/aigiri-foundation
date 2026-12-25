@@ -1,15 +1,19 @@
-import { Router } from 'express'
+import { Router, type RequestHandler } from 'express'
 import { rateLimit } from 'express-rate-limit'
 import multer from 'multer'
 import { z } from 'zod'
-import { audit, checkLogin, endSession, hashPassword, requireAdmin, requireOwner, startSession } from '../auth.js'
+import QRCode from 'qrcode'
+import { audit, checkLogin, checkSecondStep, endSession, hashPassword, knownDevice, mustSecure, newRecoveryCodes, recoveryHash, requireAdmin, requireFresh, requireOwner, requireSecured, startSession, weakPassword } from '../auth.js'
 import { emptyFor, validate } from '../content/fields.js'
 import { collections, findCollection, findSingleton, forms, singletons } from '../content/schema.js'
 import { decrypt, encrypt, hmac, randomToken, safeEqual } from '../crypto.js'
 import { q, tx } from '../db.js'
 import { env } from '../env.js'
+import { byIp } from '../gate.js'
 import { HttpError, bad, notFound } from '../http.js'
 import { contentChanged } from '../live.js'
+import { notify } from '../notify.js'
+import { matchStep, newSecret, otpauth } from '../totp.js'
 import { instagramExchange, instagramLoginUrl, instagramProfile } from '../social/instagram.js'
 import { syncNow } from '../social/sync.js'
 import { resolveChannel } from '../social/youtube.js'
@@ -27,43 +31,95 @@ const parse = <T>(s: z.ZodType<T>, body: unknown): T => {
 const account = z.object({
   name: z.string({ error: 'Enter a name' }).trim().min(2, 'Enter a name').max(80),
   email: z.email('That does not look like an email address').transform((v) => v.toLowerCase()),
-  password: z.string({ error: 'Choose a password' }).min(10, 'Use at least 10 characters').max(200),
+  password: z.string({ error: 'Choose a password' }).min(12, 'Use at least 12 characters').max(200),
 })
+const strong = (password: string, ...personal: string[]) => { const why = weakPassword(password, ...personal); if (why) throw bad(why, { password: why }) }
 
 /* ---------- signing in ---------- */
-const loginLimit = rateLimit({ windowMs: 15 * 60_000, limit: 10, skipSuccessfulRequests: true, message: { error: 'Too many attempts. Please wait 15 minutes.' } })
+const slow = { windowMs: 15 * 60_000, limit: 10, skipSuccessfulRequests: true, message: { error: 'Too many attempts. Please wait 15 minutes.' } }
+const who = (req: any) => String(req.admin?.email ?? req.body?.email ?? '').trim().toLowerCase().slice(0, 200)
+// One limit per visitor, and one per account so guesses from many computers add up. The real person's own
+// browser skips the second, so nobody can lock them out by guessing on purpose.
+const loginLimit: RequestHandler[] = [
+  rateLimit({ ...slow, keyGenerator: byIp }),
+  rateLimit({ ...slow, keyGenerator: (req) => 'account:' + who(req), skip: (req) => !who(req) || knownDevice(req, who(req)) }),
+]
 const noAdmins = async () => (await q<{ n: number }>('select count(*)::int as n from admin_users'))[0].n === 0
 
 r.get('/status', async (_req, res) => { res.json({ needsSetup: await noAdmins(), needsKey: env.isProd }) })
 
-r.post('/setup', loginLimit, async (req, res) => {
+r.post('/setup', ...loginLimit, async (req, res) => {
   if (env.isProd && !(env.setupKey && safeEqual(env.setupKey, String(req.body?.setupKey ?? '')))) throw bad('That setup key is not right', { setupKey: 'Copy ADMIN_SETUP_KEY from Render' })
-  const a = parse(account, req.body)
+  const a = parse(account, req.body); strong(a.password, a.name, a.email)
   const hash = await hashPassword(a.password)
   const [u] = await q("insert into admin_users (email, name, password_hash, role) select $1,$2,$3,'owner' where not exists (select 1 from admin_users) returning *", [a.email, a.name, hash])
   if (!u) throw new HttpError(409, 'The admin is already set up. Please sign in.')
-  await startSession(res, u)
+  await startSession(req, res, u)
   res.status(201).json({ ok: true })
 })
-r.post('/login', loginLimit, async (req, res) => {
+r.post('/login', ...loginLimit, async (req, res) => {
   const u = await checkLogin(String(req.body?.email ?? ''), String(req.body?.password ?? ''))
   if (!u) throw new HttpError(401, 'That email and password do not match')
-  await startSession(res, u)
+  if (u.totp_secret) {
+    const code = String(req.body?.code ?? '')
+    if (!code) { res.json({ needsCode: true }); return }
+    if (!await checkSecondStep(u, code)) {
+      await q('insert into audit_log (actor, action) values ($1,$2)', [u.name, 'entered a wrong sign-in code'])
+      notify('Someone knows an admin password', { Person: u.name, 'What happened': 'The right password was entered with a wrong code.', 'IP address': req.clientIp, 'Not you?': 'Change your password now. They did not get in.' })
+      throw new HttpError(401, 'That code is not right, or was already used. Wait for the next one.', { code: 'Not right' })
+    }
+  }
+  await startSession(req, res, u)
   res.json({ ok: true })
 })
-r.post('/logout', (_req, res) => { endSession(res); res.json({ ok: true }) })
+r.post('/logout', async (req, res) => { await endSession(req, res); res.json({ ok: true }) })
 
 r.use(requireAdmin)
-r.get('/me', (req, res) => { res.json(req.admin) })
-r.post('/password', async (req, res) => {
+r.get('/me', (req, res) => { const a = req.admin!; res.json({ id: a.id, name: a.name, email: a.email, role: a.role, twoStep: a.twoStep, mustSecure: mustSecure(a) }) })
+r.post('/password', ...loginLimit, async (req, res) => {
   const { current, password } = parse(z.object({ current: z.string(), password: account.shape.password }), req.body)
   const u = await checkLogin(req.admin!.email, current)
   if (!u) throw bad('Your current password is not right', { current: 'Not right' })
-  const [fresh] = await q('update admin_users set password_hash = $2, token_version = token_version + 1 where id = $1 returning *', [u.id, await hashPassword(password)])
-  await startSession(res, fresh)
-  await audit(req, 'changed their password')
+  strong(password, u.name, u.email)
+  await q('update admin_users set password_hash = $2 where id = $1', [u.id, await hashPassword(password)])
+  await q('delete from admin_sessions where user_id = $1 and id <> $2', [u.id, req.admin!.session])
+  await audit(req, 'changed their password'); notify('An admin password was changed', { Person: u.name })
   res.json({ ok: true })
 })
+/** "Confirm it is you": opens sensitive actions for ten minutes. */
+r.post('/confirm', ...loginLimit, async (req, res) => {
+  const u = await checkLogin(req.admin!.email, String(req.body?.password ?? ''))
+  if (!u) throw bad('That password is not right', { password: 'Not right' })
+  if (u.totp_secret && !await checkSecondStep(u, String(req.body?.code ?? ''))) throw bad('That code is not right, or was already used. Wait for the next one.', { code: 'Not right' })
+  await q('update admin_sessions set confirmed_at = now() where id = $1', [req.admin!.session])
+  res.json({ ok: true })
+})
+r.post('/two-step/start', requireFresh, async (req, res) => {
+  const secret = newSecret()
+  await q('update admin_users set totp_pending = $2 where id = $1', [req.admin!.id, encrypt(secret)])
+  res.json({ secret, qr: await QRCode.toDataURL(otpauth(secret, req.admin!.email), { width: 400, margin: 1 }) })
+})
+r.post('/two-step/enable', ...loginLimit, requireFresh, async (req, res) => {
+  const [u] = await q('select totp_pending from admin_users where id = $1', [req.admin!.id])
+  if (!u?.totp_pending) throw bad('Please start again')
+  const step = matchStep(decrypt(u.totp_pending), String(req.body?.code ?? '').replace(/\s/g, ''))
+  if (step === null) throw bad('That code does not match. Type the newest code from the app.', { code: 'Does not match' })
+  const codes = newRecoveryCodes()
+  await q('update admin_users set totp_secret = totp_pending, totp_pending = null, totp_step = $2, recovery_codes = $3 where id = $1', [req.admin!.id, step, JSON.stringify(codes.map(recoveryHash))])
+  await q('delete from admin_sessions where user_id = $1 and id <> $2', [req.admin!.id, req.admin!.session])
+  await audit(req, 'turned on two-step sign-in'); notify('Two-step sign-in was set up', { Person: req.admin!.name })
+  res.json({ codes })
+})
+r.get('/sessions', async (req, res) => {
+  const rows = await q("select id, ip, device, created_at, seen_at from admin_sessions where user_id = $1 and expires_at > now() and seen_at > now() - interval '3 hours' order by seen_at desc", [req.admin!.id])
+  res.json(rows.map((s) => ({ ...s, current: s.id === req.admin!.session })))
+})
+r.delete('/sessions', async (req, res) => {
+  await q('delete from admin_sessions where user_id = $1 and id <> $2', [req.admin!.id, req.admin!.session])
+  await audit(req, 'signed out their other devices')
+  res.json({ ok: true })
+})
+r.use(requireSecured) // everything below needs two-step sign-in on the live site
 
 /* ---------- overview ---------- */
 r.get('/schema', (_req, res) => { res.json({ singletons, collections, forms: Object.fromEntries(Object.entries(forms).map(([k, f]) => [k, { label: f.label, fields: f.fields }])) }) })
@@ -73,7 +129,7 @@ r.get('/overview', async (req, res) => {
     q("select type, count(*)::int as n from submissions where status = 'new' group by type"),
     q("select status, count(*)::int as n, coalesce(sum(amount_paise),0) as paise from donations group by status"),
     q('select collection, count(*)::int as n, count(*) filter (where published)::int as live from entries group by collection'),
-    q('select actor, action, target, created_at from audit_log order by id desc limit 12'),
+    q('select actor, action, target, created_at from audit_log where $1 or actor = $2 order by id desc limit 12', [owner, req.admin!.name]),
     q('select provider, handle, last_sync_at, last_error from social_accounts'),
   ])
   res.json({ submissions: subs, donations: owner ? dons : [], counts, log, social })
@@ -81,7 +137,7 @@ r.get('/overview', async (req, res) => {
 
 /* ---------- content ---------- */
 const keepRevision = (query: typeof q, target: string, data: unknown, by: string) => query('insert into revisions (target, data, saved_by) values ($1,$2,$3)', [target, JSON.stringify(data), by])
-const guardOwner = (req: any, key: string) => { if (findSingleton(key)?.ownerOnly && req.admin.role !== 'owner') throw new HttpError(403, 'Only an owner can change payment details') }
+const guardOwner = (req: any, key: string) => { if (findSingleton(key)?.ownerOnly && req.admin.role !== 'owner') throw new HttpError(403, 'Only an owner can change this') }
 
 r.get('/singletons/:key', async (req, res) => {
   const s = findSingleton(req.params.key); if (!s) throw notFound()
@@ -91,12 +147,14 @@ r.get('/singletons/:key', async (req, res) => {
 r.put('/singletons/:key', async (req, res) => {
   const s = findSingleton(req.params.key); if (!s) throw notFound()
   guardOwner(req, s.key)
+  if (s.key === 'donate') requireFresh(req, res, () => {}) // where the money goes
   const v = validate(s.fields, req.body?.data); if (!v.ok) throw bad('Please check the highlighted fields', v.errors)
   await tx(async (t) => {
     const [old] = await t('select data from singletons where key = $1 for update', [s.key])
     if (old) await keepRevision(t, `singleton:${s.key}`, old.data, req.admin!.name)
     await t('insert into singletons (key, data) values ($1,$2) on conflict (key) do update set data = excluded.data, updated_at = now()', [s.key, JSON.stringify(v.data)])
   })
+  if (s.key === 'donate') notify('Payment details were saved', { By: req.admin!.name, 'UPI ID is now': v.data.upiId, 'Account number is now': v.data.accountNumber, 'Not expected?': 'Check the donate page now.' })
   await audit(req, 'updated', s.label); contentChanged()
   res.json({ data: v.data })
 })
@@ -157,9 +215,27 @@ r.patch('/entries/:collection/:id/published', async (req, res) => {
 })
 r.delete('/entries/:collection/:id', async (req, res) => {
   const c = findCollection(req.params.collection); if (!c) throw notFound()
-  const [e] = await q('delete from entries where id = $1 and collection = $2 returning id, data', [uuid(req.params.id), c.key])
+  const id = uuid(req.params.id)
+  const [e] = await q('with gone as (delete from entries where id = $1 and collection = $2 returning id, collection, slug, data) insert into deleted_entries (id, collection, slug, data, deleted_by) select id, collection, slug, data, $3 from gone returning data', [id, c.key, req.admin!.name])
   if (!e) throw notFound()
   await audit(req, `deleted a ${c.singular}`, String(e.data[c.titleField] ?? '')); contentChanged()
+  res.json({ ok: true })
+})
+r.get('/deleted/:collection', async (req, res) => {
+  const c = findCollection(req.params.collection); if (!c) throw notFound()
+  res.json((await q('select id, data, deleted_by, deleted_at from deleted_entries where collection = $1 order by deleted_at desc limit 100', [c.key])).map((d) => ({ id: d.id, title: String(d.data[c.titleField] || c.singular), by: d.deleted_by, at: d.deleted_at })))
+})
+r.post('/deleted/:collection/:id/restore', async (req, res) => {
+  const c = findCollection(req.params.collection); if (!c) throw notFound()
+  const id = uuid(req.params.id)
+  const [d] = await q('select slug, data from deleted_entries where id = $1 and collection = $2', [id, c.key])
+  if (!d) throw notFound('This item is already back')
+  const slug = await freeSlug(c.key, d.slug)
+  await tx(async (t) => {
+    if (!(await t('delete from deleted_entries where id = $1 returning id', [id])).length) throw notFound('This item is already back')
+    await t('insert into entries (id, collection, slug, data, published) values ($1,$2,$3,$4,false)', [id, c.key, slug, JSON.stringify(d.data)]) // hidden until someone has looked at it
+  })
+  await audit(req, `brought back a ${c.singular}`, String(d.data[c.titleField] ?? ''))
   res.json({ ok: true })
 })
 const target = z.string().regex(/^(singleton:[a-z]+|entry:[0-9a-f-]{36})$/)
@@ -170,9 +246,9 @@ r.get('/revisions', async (req, res) => {
 })
 
 /* ---------- photos and files ---------- */
-const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 15 * 1024 * 1024, files: 20 } })
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 15 * 1024 * 1024, files: 1 } }) // one at a time: files are held in memory
 r.get('/media', async (_req, res) => { res.json(await q('select id, url, alt, width, height, bytes, mime, storage_key is not null as removable from media order by created_at desc, id limit 1000')) })
-r.post('/media', upload.array('files', 20), async (req, res) => {
+r.post('/media', upload.array('files', 1), async (req, res) => {
   const files = (req.files as Express.Multer.File[]) ?? []
   if (!files.length) throw bad('Choose at least one file')
   const out = []
@@ -226,10 +302,10 @@ r.delete('/submissions/:id', requireOwner, async (req, res) => {
 /* ---------- donations (owner only) ---------- */
 r.use('/donations', requireOwner)
 r.get('/donations', async (_req, res) => {
-  const rows = await q("select d.id, d.ref, d.amount_paise, d.method, d.status, d.donor_name, d.donor_email, d.donor_phone, d.donor_address, d.message, d.anonymous, d.utr, d.razorpay_payment_id, d.confirmed_at, d.created_at, d.pan_encrypted is not null as has_pan, e.data->>'name' as campaign from donations d left join entries e on e.id = d.campaign_id order by d.created_at desc limit 2000")
+  const rows = await q("select d.id, d.ref, d.amount_paise, d.method, d.status, d.donor_name, d.donor_email, d.donor_phone, d.donor_address, d.message, d.anonymous, d.utr, d.razorpay_payment_id, d.confirmed_at, d.created_at, d.pan_encrypted is not null as has_pan, (select count(*)::int from donations x where x.utr = d.utr and x.id <> d.id) as same_utr, e.data->>'name' as campaign from donations d left join entries e on e.id = d.campaign_id order by d.created_at desc limit 2000")
   res.json(rows.map((d) => ({ ...d, amount: Number(d.amount_paise) / 100 })))
 })
-r.get('/donations/:id/pan', async (req, res) => {
+r.get('/donations/:id/pan', requireFresh, async (req, res) => {
   const [d] = await q('select ref, pan_encrypted from donations where id = $1', [uuid(req.params.id)])
   if (!d?.pan_encrypted) throw notFound('No PAN was given')
   await audit(req, 'viewed the PAN of donation', d.ref)
@@ -309,19 +385,29 @@ r.delete('/social/:provider', requireOwner, async (req, res) => {
 
 /* ---------- people ---------- */
 r.use('/users', requireOwner)
-r.get('/users', async (_req, res) => { res.json(await q('select id, name, email, role, last_login_at, created_at from admin_users order by created_at')) })
-r.post('/users', async (req, res) => {
-  const a = parse(account.extend({ role: z.enum(['owner', 'editor']) }), req.body)
+r.get('/users', async (_req, res) => { res.json(await q('select id, name, email, role, last_login_at, created_at, totp_secret is not null as two_step from admin_users order by created_at')) })
+r.post('/users', requireFresh, async (req, res) => {
+  const a = parse(account.extend({ role: z.enum(['owner', 'editor']) }), req.body); strong(a.password, a.name, a.email)
   const [u] = await q('insert into admin_users (email, name, password_hash, role) values ($1,$2,$3,$4) on conflict (email) do nothing returning id', [a.email, a.name, await hashPassword(a.password), a.role])
   if (!u) throw bad('Someone with this email already has access', { email: 'Already added' })
-  await audit(req, `added ${a.role}`, a.name)
+  await audit(req, `added ${a.role}`, a.name); notify('Someone was given access to the admin', { Person: a.name, Email: a.email, Role: a.role, By: req.admin!.name })
   res.status(201).json(u)
 })
-r.delete('/users/:id', async (req, res) => {
+/** Lost phone and no recovery codes: another owner clears it, and the person sets it up again. */
+r.post('/users/:id/reset-two-step', requireFresh, async (req, res) => {
+  const id = uuid(req.params.id)
+  if (id === req.admin!.id) throw bad('Another owner has to do this for you')
+  const [u] = await q("update admin_users set totp_secret = null, totp_pending = null, recovery_codes = '[]' where id = $1 returning name", [id])
+  if (!u) throw notFound()
+  await q('delete from admin_sessions where user_id = $1', [id])
+  await audit(req, 'reset two-step sign-in for', u.name); notify('Two-step sign-in was reset', { Person: u.name, By: req.admin!.name })
+  res.json({ ok: true })
+})
+r.delete('/users/:id', requireFresh, async (req, res) => {
   const id = uuid(req.params.id)
   if (id === req.admin!.id) throw bad('You cannot remove yourself')
   const [u] = await q('delete from admin_users where id = $1 returning name', [id])
   if (!u) throw notFound()
-  await audit(req, 'removed access for', u.name)
+  await audit(req, 'removed access for', u.name); notify('Someone lost access to the admin', { Person: u.name, By: req.admin!.name })
   res.json({ ok: true })
 })

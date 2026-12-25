@@ -77,7 +77,7 @@ export const singletons: Singleton[] = [
     ],
   },
   {
-    key: 'site', label: 'Contact, logo and registration', help: 'Used in the header, footer and contact page.', preview: '/contact', section: 'settings',
+    key: 'site', label: 'Contact, logo and registration', help: 'Used in the header, footer and contact page.', preview: '/contact', section: 'settings', ownerOnly: true,
     fields: [
       ...g('Name and logo', t('name', 'Name', { required: true }), t('nameLocal', 'Name in Kannada'), t('tagline', 'Tagline'), img('logo', 'Round logo'), img('logoFull', 'Full logo'), area('about', 'Short description in the footer')),
       ...g('Contact', t('phone', 'Phone'), t('whatsapp', 'WhatsApp number', { help: 'With country code, digits only. Example: 918660028048' }), { key: 'email', label: 'Email', type: 'email' }, area('address', 'Address'), link('mapUrl', 'Google Maps link')),
@@ -88,7 +88,7 @@ export const singletons: Singleton[] = [
     ],
   },
   {
-    key: 'menu', label: 'Menus', help: 'Links in the header and the footer.', preview: '/', section: 'settings',
+    key: 'menu', label: 'Menus', help: 'Links in the header and the footer.', preview: '/', section: 'settings', ownerOnly: true,
     fields: [
       ...g('Header', { key: 'header', label: 'Links', type: 'list', itemLabel: 'link', fields: links }, t('donateLabel', 'Donate button text'), link('donateLink', 'Donate button goes to')),
       ...g('Footer', { key: 'footer', label: 'Links', type: 'list', itemLabel: 'link', fields: links }, { key: 'legal', label: 'Small links at the bottom', type: 'list', itemLabel: 'link', fields: links }),

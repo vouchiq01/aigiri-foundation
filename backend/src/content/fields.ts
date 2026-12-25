@@ -22,8 +22,8 @@ export interface Field {
 }
 
 // Links and images are rendered as href/src, so only safe schemes are accepted (never javascript:).
-const LINK = /^(https?:\/\/|mailto:|tel:|\/(?!\/)|#)/i
-const ASSET = /^(https?:\/\/|\/(?!\/))/i
+const LINK = /^(https?:\/\/|mailto:|tel:|\/(?![/\\])|#)/i
+const ASSET = /^(https?:\/\/|\/(?![/\\]))/i
 const MAX: Partial<Record<FieldType, number>> = { text: 300, textarea: 3000, richtext: 40_000, link: 1000, image: 1000, file: 1000, email: 200 }
 
 function schemaFor(f: Field): z.ZodType {

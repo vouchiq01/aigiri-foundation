@@ -32,7 +32,7 @@ export async function instagramProfile(token: string) {
 }
 export async function instagramPosts(token: string): Promise<FetchedPost[]> {
   const r = await api(`${G}/me/media?` + new URLSearchParams({ fields: 'id,caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp', limit: '24', access_token: token }))
-  return (r.data ?? []).map((m: any) => ({
+  return (r.data ?? []).filter((m: any) => /^https:\/\/(www\.)?instagram\.com\//.test(m.permalink)).map((m: any) => ({
     externalId: String(m.id), kind: m.media_type === 'VIDEO' ? 'video' : 'image', caption: m.caption ?? '',
     permalink: m.permalink, thumbSource: m.thumbnail_url || (m.media_type === 'VIDEO' ? '' : m.media_url) || '', publishedAt: m.timestamp }))
 }

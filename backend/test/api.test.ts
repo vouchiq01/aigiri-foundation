@@ -106,8 +106,8 @@ test('YouTube: feed is understood, posts are stored once and can be hidden', asy
 
 test('changing a password signs out other devices', async () => {
   const other = (await call('POST', '/api/admin/login', { email: 'editor@example.org', password: pw })).cookie
-  const r = await call('POST', '/api/admin/password', { current: pw, password: 'another-good-password' }, editor)
+  const r = await call('POST', '/api/admin/password', { current: pw, password: 'quiet marble orchard 42' }, editor)
   assert.equal(r.status, 200)
   assert.equal((await call('GET', '/api/admin/me', undefined, other)).status, 401)
-  assert.equal((await call('GET', '/api/admin/me', undefined, r.cookie)).status, 200)
+  assert.equal((await call('GET', '/api/admin/me', undefined, editor)).status, 200, 'this device stays signed in')
 })

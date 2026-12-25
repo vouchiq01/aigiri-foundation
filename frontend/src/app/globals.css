@@ -14,6 +14,7 @@
 }
 
 @layer base {
+  fieldset { min-width: 0; } /* browsers otherwise refuse to shrink it on phones */
   :root { --leaf: #12382b; --marigold: #f5a524; --ribbon: #51318f; --mist: #eef4ea; }
   html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
   body { @apply bg-white text-ink font-sans antialiased; font-size: 1.125rem; line-height: 1.6; overflow-x: clip; }

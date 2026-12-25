@@ -2,10 +2,22 @@ import type { NextConfig } from 'next'
 
 const api = (process.env.API_URL || 'http://localhost:4100').replace(/\/$/, '')
 
+const live = (process.env.NEXT_PUBLIC_API_URL || api).replace(/\/$/, '')
+const dev = process.env.NODE_ENV === 'development'
+const photos = process.env.SUPABASE_URL ? new URL(process.env.SUPABASE_URL).hostname : '*.supabase.co'
+
+// What public pages may load. Even if bad code got into a page, it could not send data to anyone else.
+const csp = [
+  "default-src 'self'", `script-src 'self' 'unsafe-inline' https://checkout.razorpay.com${dev ? " 'unsafe-eval'" : ''}`, "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob: https://${photos} https://i.ytimg.com https://*.razorpay.com`, `connect-src 'self' ${live} https://*.razorpay.com${dev ? ' ws:' : ''}`,
+  "frame-src https://www.youtube-nocookie.com https://*.razorpay.com", "frame-ancestors 'self'", "form-action 'self' https://*.razorpay.com", "base-uri 'self'", "object-src 'none'",
+].join('; ')
+
 const config: NextConfig = {
+  poweredByHeader: false,
   devIndicators: false,
   images: {
-    remotePatterns: [{ protocol: 'https', hostname: '*.supabase.co', pathname: '/storage/v1/object/public/**' }, { protocol: 'https', hostname: 'i.ytimg.com' }],
+    remotePatterns: [{ protocol: 'https', hostname: photos, pathname: '/storage/v1/object/public/**' }, { protocol: 'https', hostname: 'i.ytimg.com' }],
     qualities: [75],
   },
   // The browser only ever talks to this site; API calls are passed on to the backend. Keeps the admin cookie first-party.
@@ -19,7 +31,7 @@ const config: NextConfig = {
   }).map(([source, destination]) => ({ source, destination, permanent: true })),
   headers: async () => [{ source: '/:path*', headers: [
     { key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-    { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'" },
-    { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' }] }],
+    { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' }, { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' }, { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' }] },
+    { source: '/((?!admin).*)', headers: [{ key: 'Content-Security-Policy', value: csp }] }],
 }
 export default config

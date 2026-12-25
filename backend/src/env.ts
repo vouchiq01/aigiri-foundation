@@ -19,18 +19,21 @@ function appSecret(): string {
 }
 
 if (isProd && !e.DATABASE_URL) throw new Error('DATABASE_URL (Supabase) must be set in production')
+if (isProd && !(e.REVALIDATE_SECRET && e.REVALIDATE_SECRET.length >= 32)) throw new Error('REVALIDATE_SECRET must be set to at least 32 characters in production')
+if (isProd && !e.DATABASE_CA) throw new Error('DATABASE_CA must be set in production: Supabase > Project Settings > Database > SSL > Download certificate. Without it the database connection could be impersonated')
 if (isProd && !(e.SUPABASE_URL && e.SUPABASE_SERVICE_ROLE_KEY)) {
   throw new Error('SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be set in production, or uploaded photos are lost on every deploy')
 }
 
 export const env = {
   isProd,
+  strict: isProd || e.STRICT === '1', // live-site rules: requests only through the website, two-step sign-in required
   port: Number(e.PORT || 4100),
   dataDir,
   secret: appSecret(),
   databaseUrl: e.DATABASE_URL || '',
   memoryDb: e.MEMORY_DB === '1', // tests only
-  databaseCa: (e.DATABASE_CA || '').replace(/\\n/g, '\n'), // optional: Supabase's CA certificate, for verified TLS
+  databaseCa: (e.DATABASE_CA || '').replace(/\\n/g, '\n'), // Supabase's CA certificate, for verified TLS
   supabaseUrl: e.SUPABASE_URL || '',
   supabaseKey: e.SUPABASE_SERVICE_ROLE_KEY || '',
   siteUrl: (e.SITE_URL || 'http://localhost:3100').replace(/\/$/, ''),

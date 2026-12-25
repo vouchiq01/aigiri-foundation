@@ -4,6 +4,7 @@ import { emptyFor, validate } from '../content/fields.js'
 import { collections, forms, singletons } from '../content/schema.js'
 import { q } from '../db.js'
 import { env } from '../env.js'
+import { byIp } from '../gate.js'
 import { bad, notFound } from '../http.js'
 import { liveStream } from '../live.js'
 import { notify } from '../notify.js'
@@ -49,7 +50,7 @@ publicRoutes.get('/content', async (_req, res) => {
 })
 publicRoutes.get('/live', liveStream)
 
-const formLimit = rateLimit({ windowMs: 15 * 60_000, limit: 12, standardHeaders: true, legacyHeaders: false, message: { error: 'You have sent several forms already. Please try again in a few minutes, or message us on WhatsApp.' } })
+const formLimit = rateLimit({ keyGenerator: byIp, windowMs: 15 * 60_000, limit: 12, standardHeaders: true, legacyHeaders: false, message: { error: 'You have sent several forms already. Please try again in a few minutes, or message us on WhatsApp.' } })
 
 publicRoutes.post('/forms/:type', formLimit, async (req, res) => {
   const form = Object.hasOwn(forms, req.params.type as string) ? forms[req.params.type as string] : undefined

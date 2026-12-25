@@ -20,9 +20,9 @@ export function Overview() {
     ...(!o.social.some((s: any) => s.provider === 'instagram') ? [['Connect Instagram, so new posts appear by themselves', '/admin/connections']] : []) as [string, string][],
     ...(!o.social.some((s: any) => s.provider === 'youtube') ? [['Connect the YouTube channel', '/admin/connections']] : []) as [string, string][],
     ...o.social.filter((s: any) => s.last_error).map((s: any) => [`${s.provider === 'youtube' ? 'YouTube' : 'Instagram'} stopped updating. Please check the connection`, '/admin/connections']),
-    ...(site && !site.data.youtube ? [['Add the YouTube channel link for the footer', '/admin/page/site']] : []) as [string, string][],
+    ...(me.role === 'owner' && site && !site.data.youtube ? [['Add the YouTube channel link for the footer', '/admin/page/site']] : []) as [string, string][],
   ]
-  const quick: [string, string][] = [[active ? `Post an update about ${active.data.name}` : 'Start a campaign for a child', active ? `/admin/list/campaigns/${active.id}#Updates` : '/admin/list/campaigns/new'], ['Write a news story', '/admin/list/news/new'], ['Announce an event', '/admin/list/events/new'], ['Add a photo to the gallery', '/admin/list/gallery/new'], ['Change the notice at the top of the website', '/admin/page/site#Notice bar at the very top'], ['Change the home page', '/admin/page/home']]
+  const quick: [string, string][] = [[active ? `Post an update about ${active.data.name}` : 'Start a campaign for a child', active ? `/admin/list/campaigns/${active.id}#Updates` : '/admin/list/campaigns/new'], ['Write a news story', '/admin/list/news/new'], ['Announce an event', '/admin/list/events/new'], ['Add a photo to the gallery', '/admin/list/gallery/new'], ...(me.role === 'owner' ? [['Change the notice at the top of the website', '/admin/page/site#Notice bar at the very top'] as [string, string]] : []), ['Change the home page', '/admin/page/home']]
   const list = 'divide-y divide-line'
   const row = 'flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-mist'
   return (

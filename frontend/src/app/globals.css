@@ -157,6 +157,9 @@ dialog:is(.pop, .drawer)[open]::backdrop { opacity: 1; }
 .phone-bar { transition: padding-left .35s cubic-bezier(.2, .7, .2, 1); }
 .phone-bar:has(~ .nudge[data-show]:not([data-open])) { padding-left: 4.125rem; }
 
+/* The home page on phones begins with the mission itself, so the line under the header would only repeat it. */
+@media (max-width: 639.98px) { body:has(main > .first-mission) .mission-strip { display: none; } }
+
 /* A hundred lights, as many lit as it takes. */
 .lamp { aspect-ratio: 1; border-radius: 99px; background: rgb(255 255 255 / .16); transition: background-color .5s, box-shadow .5s, scale .5s cubic-bezier(.3, 1.6, .5, 1); }
 .lamp[data-lit] { background: var(--marigold); scale: 1.15; box-shadow: 0 0 .9rem .15rem color-mix(in oklab, var(--marigold) 65%, transparent); }

@@ -15,7 +15,7 @@ export default async function Home() {
   return (
     <>
       {/* On phones: the child first, then the words. */}
-      <section className="bg-mist sm:hidden">
+      <section className={`bg-mist sm:hidden ${k ? 'first-mission' : ''}`}>
         <div data-mission={k ? '' : undefined}>
           <Photo {...first} only="phone" sizes="100vw" className="!max-w-none !rounded-none" />
           <div className="wrap enter pt-4 pb-11">

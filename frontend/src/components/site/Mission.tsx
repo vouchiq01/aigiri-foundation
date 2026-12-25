@@ -14,12 +14,10 @@ const useGoal = (m: Spotlight) => (usePathname() === m.href ? `/donate?for=${m.s
 export function MissionPill({ m }: { m: Spotlight }) {
   return <Link href={useGoal(m)} className="glow btn !min-h-11 shrink-0 bg-ribbon !px-4 text-white max-md:hidden"><i className="live" aria-hidden /><span className="max-w-52 truncate">{m.label}</span></Link>
 }
-/** On phones the header has no room for it: a slim line just below. The home page begins with the mission itself. */
+/** On phones the header has no room for it: a slim line just below. */
 export function MissionStrip({ m }: { m: Spotlight }) {
-  const goal = useGoal(m)
-  if (usePathname() === '/') return null
   return (
-    <section aria-label={m.title} className="no-print md:hidden"><Link href={goal} className="on-dark flex min-h-12 items-center gap-2.5 bg-ribbon px-5 pt-0.5 text-base leading-tight text-white">
+    <section aria-label={m.title} className="mission-strip no-print md:hidden"><Link href={useGoal(m)} className="on-dark flex min-h-12 items-center gap-2.5 bg-ribbon px-5 pt-0.5 text-base leading-tight text-white">
       <i className="live" aria-hidden /><b className="shrink-0 font-[650]">{m.label}</b><span className="ml-auto min-w-0 truncate text-white/85">{m.short}</span><ArrowRight className="size-4 shrink-0" aria-hidden />
     </Link></section>
   )

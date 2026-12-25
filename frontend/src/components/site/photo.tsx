@@ -13,10 +13,10 @@ const box = (r: number | null) => ({ '--r': r ?? 4 / 3 }) as React.CSSProperties
 const fit = (r: number | null) => (r ? '' : '!object-contain')
 
 /** One photo in its own shape. `maxH` (rem) keeps tall ones from filling the screen. `fold` (rem) is what else must fit on the screen with it. */
-export async function Photo({ src, alt = '', sizes, eager, maxH = 60, fold, className = '', children }: { src?: string; alt?: string; sizes?: string; eager?: boolean; maxH?: number; fold?: number; className?: string; children?: React.ReactNode }) {
+export async function Photo({ src, alt = '', sizes, eager, only, maxH = 60, fold, className = '', children }: { src?: string; alt?: string; sizes?: string; eager?: boolean; only?: 'phone' | 'wide'; maxH?: number; fold?: number; className?: string; children?: React.ReactNode }) {
   if (!src) return null
   const r = ratio(await getContent(), src), tall = fold ? `min(${maxH}rem, max(17rem, 100svh - ${fold}rem))` : `${maxH}rem`
-  return <div className={`photo relative w-full overflow-hidden rounded-2xl bg-mist ${className}`} style={{ aspectRatio: r ?? 4 / 3, maxWidth: `calc(${tall} * ${(r ?? 4 / 3).toFixed(4)})` }}><Pic src={src} alt={alt} sizes={sizes} eager={eager} className={fit(r)} />{children}</div>
+  return <div className={`photo relative w-full overflow-hidden rounded-2xl bg-mist ${className}`} style={{ aspectRatio: r ?? 4 / 3, maxWidth: `calc(${tall} * ${(r ?? 4 / 3).toFixed(4)})` }}><Pic src={src} alt={alt} sizes={sizes} eager={eager} only={only} className={fit(r)} />{children}</div>
 }
 /** Several photos at one height, all of them whole. */
 export async function PhotoRow({ photos, eager, sizes = '(min-width:1024px) 40vw, 80vw', className = '' }: { photos: Shot[]; eager?: boolean; sizes?: string; className?: string }) {

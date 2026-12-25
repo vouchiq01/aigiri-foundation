@@ -49,6 +49,7 @@ export const seedSingletons: Record<string, unknown> = {
     heroTitle: 'No child should lose the chance to live because of money.',
     heroText: 'Aigiri Foundation stands beside families in Karnataka whose children need treatment they cannot pay for. We take one child at a time, and give that child everything we have.',
     heroImage: I('hero-child'), heroImageAlt: 'A smiling woman with her arm around a little girl in a pink dress, beside a cow in a dim shed',
+    heroPhoneImage: '', heroPhoneImageAlt: '',
     heroPrimaryLabel: 'Help Chirasvi', heroPrimaryLink: '/missions/chirasvi', heroSecondaryLabel: 'See our Seva', heroSecondaryLink: '/programmes',
     sections: ['campaign', 'supporters', 'programmes', 'celebrate', 'founder', 'process', 'moments', 'social', 'events', 'reviews', 'news', 'press', 'ways', 'trust'].map((key) => ({ key, visible: key !== 'news' })),
     campaignTitle: 'One child at a time', campaignText: 'We run a single major campaign, so that no family has to compete for our attention. Right now, that child is Chirasvi.',

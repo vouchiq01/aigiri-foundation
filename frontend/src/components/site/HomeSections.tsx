@@ -5,7 +5,7 @@ import { feedItems } from '@/lib/feed'
 import { Feed } from './Feed'
 import { Moments } from './Gallery'
 import { clips } from '@/lib/missions'
-import { Watch } from './Clip'
+import { Clip, Watch } from './Clip'
 import { Photo, ratio } from './photo'
 import { ProgrammeIndex } from './ProgrammeIndex'
 import { QuickGive } from './QuickGive'
@@ -23,6 +23,8 @@ const Campaign: S = ({ c }) => {
   const k = c.campaigns.find((x) => x.status === 'active')
   if (!k) return null
   const facts = [['Age', k.age], ['Condition', k.condition], ['Treatment', k.treatment]].filter(([, v]) => v)
+  // On phones the page begins with this very photo: here the video takes its place.
+  const film = c.home.heroPhoneImage ? undefined : clips(k)[0]
   const share = <><p className="h-md mb-4 max-w-[24ch] font-[620]" style={{ fontStretch: '88%', lineHeight: 1.15 }}>Cannot give today? One share can reach the person who can.</p><Share dark path={`/missions/${k.slug}`} text={`${k.headline}. ${k.goal ? `The treatment costs ${inr(k.goal)}. ` : ''}Please help, or pass this on.`} /></>
   return (
     <section data-mission className="tone tone-leaf band" aria-labelledby="campaign">
@@ -30,7 +32,8 @@ const Campaign: S = ({ c }) => {
         <div className="on-dark text-white"><Head title={c.home.campaignTitle} text={c.home.campaignText} /></div>
         <div className="card-in grid overflow-hidden rounded-3xl bg-white lg:grid-cols-[auto_minmax(0,1fr)]">
           <div className="flex flex-col lg:w-(--w)" style={{ '--w': `min(50vw, 44rem, 35rem * ${(ratio(c, k.image) ?? 4 / 3).toFixed(3)})` } as React.CSSProperties}>
-            <Photo src={k.image} alt={k.imageAlt} sizes="(min-width:1024px) 55vw, 100vw" className="!rounded-none">{clips(k).slice(0, 1).map((f) => <Watch key={f.v.id} {...f} label="Watch the video" />)}</Photo>
+            <Photo src={k.image} alt={k.imageAlt} sizes="(min-width:1024px) 55vw, 100vw" className={`!rounded-none ${c.home.heroPhoneImage || !k.image ? '' : 'max-sm:hidden'}`}>{clips(k).slice(0, 1).map((f) => <Watch key={f.v.id} {...f} label="Watch the video" />)}</Photo>
+            {film && <div className="p-3 pb-0 sm:hidden"><Clip {...film} /></div>}
             <div className="on-dark flex-1 content-center bg-ribbon p-6 text-white max-lg:hidden sm:px-10 sm:py-8">{share}</div>
           </div>
           <div className="flex flex-col p-6 sm:p-10">

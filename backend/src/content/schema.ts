@@ -33,6 +33,7 @@ export const singletons: Singleton[] = [
     key: 'home', label: 'Home page', help: 'Everything on the first page, from the big photo down.', preview: '/', section: 'pages',
     fields: [
       ...g('First screen', t('heroTitle', 'Headline', { required: true }), area('heroText', 'Text under the headline'), img('heroImage', 'Main photo', { required: true, help: 'Shown whole, never cut. Close to square looks best.' }), alt('heroImageAlt'),
+        img('heroPhoneImage', 'Main photo on phones', { help: 'Fills the width of the phone, whole. Leave empty to show the photo of the active mission.' }), alt('heroPhoneImageAlt', { label: 'Description of the phone photo' }),
         t('heroPrimaryLabel', 'First button text'), link('heroPrimaryLink', 'First button goes to'), t('heroSecondaryLabel', 'Second button text'), link('heroSecondaryLink', 'Second button goes to')),
       ...g('Order of sections', { key: 'sections', label: 'Sections on the page', type: 'list', itemLabel: 'section', help: 'Drag to change the order. Switch one off to hide it.', fields: [
         { key: 'key', label: 'Section', type: 'select', options: HOME_SECTIONS }, bool('visible', 'Show it', { default: true })] }),

@@ -1,10 +1,12 @@
 {
- "builtAt": 1798182275934,
+ "builtAt": 1798221614766,
  "home": {
   "heroTitle": "No child should lose the chance to live because of money.",
   "heroText": "Aigiri Foundation stands beside families in Karnataka whose children need treatment they cannot pay for. We take one child at a time, and give that child everything we have.",
   "heroImage": "/images/hero-child.webp",
   "heroImageAlt": "A smiling woman with her arm around a little girl in a pink dress, beside a cow in a dim shed",
+  "heroPhoneImage": "",
+  "heroPhoneImageAlt": "",
   "heroPrimaryLabel": "Help Chirasvi",
   "heroPrimaryLink": "/missions/chirasvi",
   "heroSecondaryLabel": "See our Seva",
@@ -458,32 +460,6 @@
   "youtube": "",
   "facebook": "",
   "tickerOn": true,
-  "missionButton": true,
-  "missionLabel": "Help {name}",
-  "missionCard": true,
-  "missionTitle": "Right now we are helping",
-  "missionPopup": true,
-  "popupAfter": 8,
-  "popupTitle": "{name} is waiting for a new day",
-  "togetherOn": true,
-  "togetherTitle": "What if everyone gave a little?",
-  "togetherText": "No one has to do this alone. For some it is the price of a cup of tea, for others a day’s lunch. Put together, it can give {name} the chance to see a new day.",
-  "togetherAmounts": [
-   {
-    "value": 10
-   },
-   {
-    "value": 50
-   },
-   {
-    "value": 100
-   },
-   {
-    "value": 500
-   }
-  ],
-  "togetherPlace": "Karnataka",
-  "togetherPopulation": 61095297,
   "noticeOn": true,
   "noticeText": "Chirasvi, a baby with SMA Type 1, needs treatment now.",
   "noticeLinkLabel": "Help her",
@@ -506,6 +482,32 @@
     "text": "Know a child who needs treatment? Tell us"
    }
   ],
+  "missionButton": true,
+  "missionLabel": "Help {name}",
+  "missionPopup": true,
+  "popupAfter": 8,
+  "popupTitle": "{name} is waiting for a new day",
+  "missionCard": true,
+  "missionTitle": "Right now we are helping",
+  "togetherOn": true,
+  "togetherTitle": "What if everyone gave a little?",
+  "togetherText": "No one has to do this alone. For some it is the price of a cup of tea, for others a day’s lunch. Put together, it can give {name} the chance to see a new day.",
+  "togetherAmounts": [
+   {
+    "value": 10
+   },
+   {
+    "value": 50
+   },
+   {
+    "value": 100
+   },
+   {
+    "value": 500
+   }
+  ],
+  "togetherPlace": "Karnataka",
+  "togetherPopulation": 61095297,
   "registrations": [
    {
     "note": "",
@@ -680,6 +682,18 @@
    "place": "Karnataka",
    "image": "/images/chirasvi.webp",
    "imageAlt": "Baby Chirasvi, in a white cap, smiling in the arms of a woman in a blue sweater",
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=mUQEdfy5_Mk",
+     "cover": "",
+     "title": "A street collection for little Chirasvi"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhX0EcSuSVV/",
+     "cover": "",
+     "title": "Chirasvi’s story, told by the foundation"
+    }
+   ],
    "goal": 110000000,
    "raisedAsOf": "",
    "story": "Spinal Muscular Atrophy (SMA) is a rare genetic disease. In Type 1, the most serious form, a baby’s muscles grow weaker from the first months of life. Treatment works best when it is given early.\n\nThe treatment Chirasvi needs costs around **₹11 crore**. No ordinary family can find that amount alone.\n\nWe met Chirasvi’s family in November 2026 and began the #SaveChirasvi campaign. Since then people across Karnataka have come forward: neighbours, students, shopkeepers and Kannada creators who collected on the streets and brought the money to us.\n\nIf you can give, please give. If you cannot, share her story with one person who might.",
@@ -692,22 +706,10 @@
     }
    ],
    "documents": [],
-   "id": "c8ad004e-e74e-4b21-b067-feecdfc760c5",
+   "id": "abb292c6-7a42-4e62-9615-096ad7fb4f93",
    "slug": "chirasvi",
    "raised": null,
-   "onlineDonors": 0,
-   "videos": [
-    {
-     "url": "https://www.youtube.com/watch?v=mUQEdfy5_Mk",
-     "title": "A street collection for little Chirasvi",
-     "cover": ""
-    },
-    {
-     "url": "https://www.instagram.com/reel/DhX0EcSuSVV/",
-     "title": "Chirasvi’s story, told by the foundation",
-     "cover": ""
-    }
-   ]
+   "onlineDonors": 0
   },
   {
    "name": "Mokshagna",
@@ -720,6 +722,7 @@
    "place": "Karnataka",
    "image": "/images/bidar-team.webp",
    "imageAlt": "A row of volunteers standing outside an office in Bidar with a donation box",
+   "videos": [],
    "goal": 90000000,
    "raisedAsOf": "2026-05-09",
    "story": "Baby Mokshagna was diagnosed with Spinal Muscular Atrophy Type 1. The treatment that could help him, Zolgensma, costs around **₹9 crore**.\n\nOur volunteers spent days in Bidar and Bengaluru with collection boxes, stopping at markets, offices and temples. By 9 May 2026, on the eleventh day in Bidar, the total raised for his treatment had reached **₹1 crore 80 lakh**.\n\nThank you to everyone who stopped, listened and gave.",
@@ -732,7 +735,7 @@
     }
    ],
    "documents": [],
-   "id": "f8df0549-7ff9-428a-8467-2d948c0ed98e",
+   "id": "91502f4d-8017-4013-a62e-e69ed2a41987",
    "slug": "mokshagna",
    "raised": 18000000,
    "onlineDonors": 0
@@ -769,7 +772,7 @@
    ],
    "ctaLabel": "See our missions",
    "ctaLink": "/missions",
-   "id": "d99a0700-276d-42ae-bc64-5fb6d8ef3180",
+   "id": "0d3f04b9-c7e3-4183-a37c-048dc558bc45",
    "slug": "fundraising-for-children"
   },
   {
@@ -806,7 +809,7 @@
    ],
    "ctaLabel": "Donate",
    "ctaLink": "/donate",
-   "id": "5ca4fdc8-0df1-4891-95ca-271766500c2d",
+   "id": "ba26fbc4-303b-4994-bae2-1bd615b29857",
    "slug": "healthcare"
   },
   {
@@ -840,7 +843,7 @@
    ],
    "ctaLabel": "Become a blood donor",
    "ctaLink": "/blood-donors",
-   "id": "d0ff218e-25fd-40bd-9e72-ab7541c64713",
+   "id": "cd72ca31-43fe-4612-88e0-d278c6f0156f",
    "slug": "health-and-blood-camps"
   },
   {
@@ -870,7 +873,7 @@
    ],
    "ctaLabel": "Volunteer to teach",
    "ctaLink": "/get-involved",
-   "id": "d131e6f9-17c4-4335-8c8d-0b925717f2e2",
+   "id": "ccd000e6-34d6-463c-997d-37a934f0d8f9",
    "slug": "education"
   },
   {
@@ -897,7 +900,7 @@
    ],
    "ctaLabel": "Visit with us",
    "ctaLink": "/get-involved",
-   "id": "951797aa-51df-483b-be80-8cf26de33e0b",
+   "id": "991a9c5f-5ae6-4c6b-8d90-9eb1ea8c4aa8",
    "slug": "elder-care"
   },
   {
@@ -925,7 +928,7 @@
    ],
    "ctaLabel": "Ask about the next shibira",
    "ctaLink": "/contact",
-   "id": "1ff14de7-ba5c-496a-ab5c-af515a8047b0",
+   "id": "6ae234d3-6748-4bdb-8614-0714f5ec03f9",
    "slug": "yoga-and-gita"
   },
   {
@@ -961,7 +964,7 @@
    ],
    "ctaLabel": "Join a goshala day",
    "ctaLink": "/get-involved",
-   "id": "186417aa-420d-4a4f-870d-0740e5052ca2",
+   "id": "94705566-49e8-4265-b3c7-2974da68b1da",
    "slug": "animal-welfare"
   },
   {
@@ -993,7 +996,7 @@
    ],
    "ctaLabel": "Plant with us",
    "ctaLink": "/get-involved",
-   "id": "c6ef6876-2fa7-43b5-914f-6fd0f06f3bb6",
+   "id": "6bc94ae5-b1b7-4de1-8036-2d508e6a7031",
    "slug": "environment"
   }
  ],
@@ -1004,7 +1007,7 @@
    "imageAlt": "Dozens of students sitting together under a large tree",
    "category": "children",
    "featured": true,
-   "id": "9b2cbe3e-d565-45ab-8e18-9e8d6db0e6dc",
+   "id": "805838e2-b959-4405-8ad8-3dbcef332abc",
    "slug": "students-tree"
   },
   {
@@ -1013,7 +1016,7 @@
    "imageAlt": "Two women feeding a young calf by hand",
    "category": "animals",
    "featured": true,
-   "id": "c93a6b30-9a83-43a8-bc53-f86e26437962",
+   "id": "a202396e-1541-4390-8bd6-296fbd55618e",
    "slug": "calf-care"
   },
   {
@@ -1022,7 +1025,7 @@
    "imageAlt": "Young volunteers holding donation boxes on a street",
    "category": "health",
    "featured": true,
-   "id": "62fd0c61-c3ec-4e58-8b77-732fdc3ecb5e",
+   "id": "9ee1e77a-63ca-4f6a-99b6-0780887d676d",
    "slug": "campaign-volunteers"
   },
   {
@@ -1031,7 +1034,7 @@
    "imageAlt": "People watering a new sapling from a clay pot",
    "category": "earth",
    "featured": true,
-   "id": "87b279f9-d8f8-4e74-9cff-13461b3823b2",
+   "id": "f47dca8c-534e-4235-81f7-f38ccc298611",
    "slug": "tree-watering"
   },
   {
@@ -1040,7 +1043,7 @@
    "imageAlt": "Rows of students stretching on yoga mats",
    "category": "values",
    "featured": true,
-   "id": "aa1874fc-1456-4767-9668-d32833743efc",
+   "id": "7ff514c2-dc65-495c-904e-db09555e3ca0",
    "slug": "yoga-students"
   },
   {
@@ -1049,7 +1052,7 @@
    "imageAlt": "A nurse teaching a woman CPR on a training dummy",
    "category": "health",
    "featured": true,
-   "id": "2756dcc8-6064-4c09-9cac-8f54ee647083",
+   "id": "07cdfa06-6017-455f-abcb-191e3f96ae2b",
    "slug": "cpr-practice"
   },
   {
@@ -1058,7 +1061,7 @@
    "imageAlt": "A woman smiling at a girl while both hold animal welfare posters",
    "category": "animals",
    "featured": true,
-   "id": "ac3f5638-c523-4f7e-a1b1-c3f43a83dbcf",
+   "id": "a0ca1b96-132e-418f-ab3d-7ff6aba9ab6e",
    "slug": "animal-child"
   },
   {
@@ -1067,7 +1070,7 @@
    "imageAlt": "Women and children gathered around a rangoli in a courtyard",
    "category": "values",
    "featured": true,
-   "id": "a3d2de43-dce1-4d97-a926-4fe658fe25f9",
+   "id": "c9e6b8cf-4e04-4aa3-b2cd-4710e47e2803",
    "slug": "shibira-group"
   },
   {
@@ -1076,7 +1079,7 @@
    "imageAlt": "A woman and a small girl in a cow shed",
    "category": "animals",
    "featured": false,
-   "id": "8a3fa8de-d253-4c62-8fc7-e5a067242994",
+   "id": "3101d00e-4327-4b6c-9bda-c83c852ef8f7",
    "slug": "goshala-children"
   },
   {
@@ -1085,7 +1088,7 @@
    "imageAlt": "Students in uniform listening to two speakers",
    "category": "children",
    "featured": false,
-   "id": "c674c41b-3ce4-4dc1-82a7-6065df142a9f",
+   "id": "69e56e34-b409-4634-ae4c-97d96273a672",
    "slug": "school-class"
   },
   {
@@ -1094,7 +1097,7 @@
    "imageAlt": "A cow resting its head on a woman’s shoulder",
    "category": "animals",
    "featured": false,
-   "id": "7752c505-4a93-405d-8316-ae05e401a3b4",
+   "id": "7f0f56e5-c985-4264-917f-5b9d447ee2bf",
    "slug": "cow-embrace"
   },
   {
@@ -1103,7 +1106,7 @@
    "imageAlt": "Two women sweeping the ground outside a goshala",
    "category": "animals",
    "featured": false,
-   "id": "5e113b28-0e65-4154-8dde-962594c3a629",
+   "id": "be38d4f1-4df2-4f06-920b-f5cd0699e669",
    "slug": "goshala-seva"
   },
   {
@@ -1112,7 +1115,7 @@
    "imageAlt": "A family group standing in a cow shelter",
    "category": "animals",
    "featured": false,
-   "id": "6d748551-c9f3-4b9d-90db-8128b1526ce2",
+   "id": "75b4dc9d-3ee6-4d2e-8293-af249a3201ac",
    "slug": "goshala-family"
   },
   {
@@ -1121,7 +1124,7 @@
    "imageAlt": "A volunteer feeding a calf under a tin roof",
    "category": "animals",
    "featured": false,
-   "id": "2504e19d-b090-4e7a-9038-e721d459dc10",
+   "id": "762b8880-a44c-4f84-ba40-3fd4cf054aa5",
    "slug": "goshala-feeding"
   },
   {
@@ -1130,7 +1133,7 @@
    "imageAlt": "Medical students and volunteers holding saplings",
    "category": "health",
    "featured": false,
-   "id": "eabbb6dd-511a-46ad-8ecd-5490da8a9b0f",
+   "id": "439d22fd-f1ff-4926-be7c-8c1186953197",
    "slug": "blood-camp-volunteers"
   },
   {
@@ -1139,7 +1142,7 @@
    "imageAlt": "Two women beside a cancer awareness bus",
    "category": "health",
    "featured": false,
-   "id": "32ade3e6-5e1d-4aea-9115-33b3ac7104bf",
+   "id": "1c726a2e-f5ba-4ad1-bc94-d49d99368223",
    "slug": "cancer-bus"
   },
   {
@@ -1148,7 +1151,7 @@
    "imageAlt": "A large group photo on a green stage",
    "category": "community",
    "featured": false,
-   "id": "db30c49b-fdfd-4d9d-ac3d-860ecba7d865",
+   "id": "7fefd7e3-e8a7-4512-9757-23f56cbf724f",
    "slug": "village-camp"
   },
   {
@@ -1157,7 +1160,7 @@
    "imageAlt": "Guests lighting a ceremonial lamp on stage",
    "category": "community",
    "featured": false,
-   "id": "b611f655-bd9f-4130-83c4-a8d43c3e768a",
+   "id": "d21018b9-b89c-4e8a-bc51-f439e3ecc1f7",
    "slug": "lamp-lighting"
   },
   {
@@ -1166,7 +1169,7 @@
    "imageAlt": "A line of people outside a building at night",
    "category": "community",
    "featured": false,
-   "id": "817458c7-5aaf-4106-983a-9dffbd1c3ede",
+   "id": "e8c8649a-2143-4d7a-8dda-990ce81fd1f4",
    "slug": "village-meeting"
   },
   {
@@ -1175,7 +1178,7 @@
    "imageAlt": "Volunteers with a donation box outside a clothes stall",
    "category": "health",
    "featured": false,
-   "id": "5b0fc923-e03f-4aca-9056-24e807746030",
+   "id": "b1d65219-203a-45b7-a3bc-5d6fed01f260",
    "slug": "street-collection"
   },
   {
@@ -1184,7 +1187,7 @@
    "imageAlt": "A large group of women in colourful sarees in a courtyard",
    "category": "community",
    "featured": false,
-   "id": "9f9090fa-f58c-4fe6-a8e4-786af8892451",
+   "id": "f6efd751-337f-4722-8337-c4c879ae54e3",
    "slug": "shibira-women"
   },
   {
@@ -1193,7 +1196,7 @@
    "imageAlt": "Teachers and children in front of a stone arch",
    "category": "values",
    "featured": false,
-   "id": "fdcf18c1-447d-41ac-adc9-824080c57b2b",
+   "id": "c3ad845d-3b4d-4e7c-9e92-0e675ff8df5a",
    "slug": "shibira-team"
   },
   {
@@ -1202,7 +1205,7 @@
    "imageAlt": "Two women under a Yoga Day banner",
    "category": "values",
    "featured": false,
-   "id": "bbbea820-b6e3-46cc-9aec-9ed44063a5be",
+   "id": "c022345b-ddcc-491b-9f6f-39520b2ab8e4",
    "slug": "yoga-day"
   },
   {
@@ -1211,7 +1214,7 @@
    "imageAlt": "A group holding a banner on a village road",
    "category": "earth",
    "featured": false,
-   "id": "761dc20e-eca8-4799-8c8b-e3843ea56a98",
+   "id": "8a2cbf1b-cff7-412f-83ca-748da2d906b2",
    "slug": "tree-drive"
   },
   {
@@ -1220,7 +1223,7 @@
    "imageAlt": "Volunteers on grass under young trees",
    "category": "earth",
    "featured": false,
-   "id": "e1a7439d-e8db-4d07-8540-af21e39eecf0",
+   "id": "eeaa5cab-ac53-40d2-8a69-3a064bf6c4bc",
    "slug": "tree-team"
   },
   {
@@ -1229,7 +1232,7 @@
    "imageAlt": "An elder being honoured at a ceremony",
    "category": "community",
    "featured": false,
-   "id": "47a1710b-6e0a-4c5a-b45c-1e6cae506a9c",
+   "id": "d9a8f9ce-1ed3-4a37-ad91-abb634bdd65b",
    "slug": "elder-blessing"
   },
   {
@@ -1238,7 +1241,7 @@
    "imageAlt": "Five women in sarees smiling together",
    "category": "community",
    "featured": false,
-   "id": "cad6f2b7-655a-4c1c-aaf6-97b61874e6ea",
+   "id": "6dd113c2-e6fc-4436-81dd-3046bb424596",
    "slug": "women-gathering"
   },
   {
@@ -1247,7 +1250,7 @@
    "imageAlt": "Two women in black Aigiri T-shirts",
    "category": "community",
    "featured": false,
-   "id": "1c2300c1-13ae-4127-b530-19a498fc8b03",
+   "id": "4db94198-423a-4e4a-a1d1-c74bd042c1e2",
    "slug": "volunteers-tshirt"
   }
  ],
@@ -1257,7 +1260,7 @@
    "url": "https://www.youtube.com/watch?v=mUQEdfy5_Mk",
    "credit": "Princess_Makeover",
    "featured": true,
-   "id": "9fa254db-bba3-471e-aa6e-c31c7e24b4d8",
+   "id": "68811307-19da-41dd-be07-18db12d09320",
    "slug": "street-collection-for-chirasvi"
   },
   {
@@ -1265,7 +1268,7 @@
    "url": "https://www.youtube.com/watch?v=ph_5oQ-Krh8",
    "credit": "Shiva gowda mohan",
    "featured": true,
-   "id": "9bd1b190-de6a-4cc9-8eb2-47284a8e37e8",
+   "id": "de856344-1caf-42f4-8cc2-dc75e4a2f854",
    "slug": "bringing-funds-for-chirasvi"
   }
  ],
@@ -1279,7 +1282,7 @@
    "body": "On 24 November 2026 we shared the first part of Chirasvi’s story.\n\nShe is a baby with Spinal Muscular Atrophy Type 1, and her treatment costs around ₹11 crore. After visiting the family, we made her our one active campaign.\n\nIn the weeks since, people across Karnataka have collected on streets, in shops and online.\n\n[Read about Chirasvi and help](/missions/chirasvi)",
    "image": "/images/chirasvi-visit.webp",
    "imageAlt": "Two women sitting on the floor of a home, talking closely",
-   "id": "e5aa8486-884b-41ee-8c06-c3491516fc07",
+   "id": "fe86c968-2cff-415a-b058-8e02f21e95f8",
    "slug": "save-chirasvi-begins"
   }
  ],
@@ -1292,7 +1295,7 @@
    "image": "/images/press-kannadaprabha.webp",
    "imageAlt": "Kannada newspaper article with a photo of people planting a sapling",
    "link": "",
-   "id": "7d533d64-5e8f-411e-94f0-f1cd236afe5d",
+   "id": "2d59cc77-741a-4f24-b3bc-c0a879aadf09",
    "slug": "kannada-prabha-tree-planting"
   }
  ],
@@ -1302,7 +1305,7 @@
    "role": "Founder",
    "bio": "A breast cancer survivor who turned her second chance into a foundation.",
    "photo": "",
-   "id": "210ea3d9-0007-4cc7-b223-b144eaefb89a",
+   "id": "180176b8-d77d-4c0c-b2a0-2ca5fcc31052",
    "slug": "rithiksha"
   }
  ],
@@ -1311,25 +1314,25 @@
   {
    "question": "How do you choose which child to help?",
    "answer": "We consider children under 18 who need critical treatment. Medical records, the hospital’s estimate and the family’s financial situation are checked before we decide. We run one major campaign at a time.",
-   "id": "ab2a9be9-79b8-4a21-b111-6909182e5f34",
+   "id": "39fcf067-1d4a-4573-8f24-df7a30d1e539",
    "slug": "how-chosen"
   },
   {
    "question": "Will I get a tax benefit?",
    "answer": "Aigiri Foundation has provisional 80G approval (AAMTA5680JF20261), valid for tax years 2026–27 to 2028–29. Eligible donations may qualify for a deduction, subject to the Income Tax Act. Please ask your tax advisor about your own case.",
-   "id": "15ca586c-d6eb-4827-9b70-e5e472c2d119",
+   "id": "bf01e6fd-6471-475b-bcbd-9aaf95f072de",
    "slug": "tax-benefit"
   },
   {
    "question": "Why do you ask for my PAN?",
    "answer": "Only if you want an 80G receipt. The law asks us to report the donor’s PAN for those donations. It is stored encrypted and never shown on the website.",
-   "id": "39ea0250-931b-415c-b16a-53b1f912cf4a",
+   "id": "1fea15f7-fc9e-475b-ac13-e5356b5e0b6c",
    "slug": "pan"
   },
   {
    "question": "Can I get a refund?",
    "answer": "No. Once a donation is received for a cause, it cannot be refunded or cancelled. Please check the amount before you pay.",
-   "id": "da060f14-3aa4-40bb-afe4-392d2e4318fe",
+   "id": "9fd03233-543c-42dd-a6f4-0ab2b17085ca",
    "slug": "refund"
   }
  ],
@@ -1338,13 +1341,13 @@
   {
    "title": "Privacy policy",
    "body": "Aigiri Foundation collects personal information only when you choose to give it: when you donate, send us a form, volunteer or join the blood donor list.\n\n## What we collect\n\n- Your name, phone number, email and address\n- Donation details, and your PAN if you ask for an 80G receipt\n- What you write to us, including details of a child who needs help\n\nGeneral browsing of this website is anonymous. We do not see or store your card, UPI PIN or bank password.\n\n## How we use it\n\n- To keep an accurate record of donations and send receipts\n- To reply to you and contact you about what you asked for\n- To check requests for medical help\n- To call blood donors when there is a need\n\nYour information is kept confidential and is used only by authorised people at the foundation. We do not sell, rent or lend it to anyone.\n\n## Payments\n\nPayments are made through UPI, your bank or a recognised payment gateway over a secure connection.\n\n## Cookies and other websites\n\nThis website does not use advertising cookies. Videos are shown from YouTube and Instagram, which may set their own cookies, and links may lead to other websites. Their own privacy policies apply there.\n\n## Asking us to delete your information\n\nWrite to us and we will delete information you have given within two working days, except donation records we must keep by law.\n\n## Contact\n\nQuestions about this policy: aigirifoundation.org@gmail.com",
-   "id": "b1babeb2-1eb5-45ea-903f-5fa7884263de",
+   "id": "2758b22c-f831-4a87-b807-c81f78a98236",
    "slug": "privacy"
   },
   {
    "title": "Refunds and cancellations",
    "body": "- Donations made through this website cannot be refunded or cancelled.\n- No cash refunds will be issued.\n- Support given in kind is passed on to the communities and individuals most in need.\n- Donations are used for children’s treatment, healthcare, education, community development and related welfare work.\n\nIf you think a payment was made by mistake, please write to aigirifoundation.org@gmail.com with the payment reference.",
-   "id": "5d4b25cf-de0e-4890-9577-d14e47ae9ba8",
+   "id": "7484ec2f-b207-4950-ba08-a7cef3253788",
    "slug": "refunds"
   }
  ],

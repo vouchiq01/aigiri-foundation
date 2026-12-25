@@ -13,12 +13,12 @@ export default async function Contact() {
   return (
     <>
       <PageTop title={pages.contactTitle} intro={pages.contactIntro} photos={pages.contactPhotos} />
-      <div className="wrap band grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+      <div className="tone tone-cream wrap band grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
         <div>
           {site.whatsapp && <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-wa mb-8 w-full"><WhatsApp className="-mt-1 size-6 text-[#25d366]" />Message us on WhatsApp</a>}
           <dl className="border-t border-line">
-            {site.phone && <div className={row}><dt className="text-soft">Phone</dt><dd className="h-md font-[640]"><a href={`tel:${site.phone.replace(/\s/g, '')}`} className="hover:text-ribbon">{site.phone}</a></dd></div>}
-            {site.email && <div className={row}><dt className="text-soft">Email</dt><dd className="font-semibold break-words"><a href={`mailto:${site.email}`} className="hover:text-ribbon">{site.email}</a></dd></div>}
+            {site.phone && <div className={row}><dt className="text-soft">Phone</dt><dd className="h-md font-[640]"><a href={`tel:${site.phone.replace(/\s/g, '')}`} className="-my-2 inline-block py-2 hover:text-ribbon">{site.phone}</a></dd></div>}
+            {site.email && <div className={row}><dt className="text-soft">Email</dt><dd className="font-semibold break-words"><a href={`mailto:${site.email}`} className="-my-2 inline-block py-2 hover:text-ribbon">{site.email}</a></dd></div>}
             {site.address && <div className={row}><dt className="text-soft">Address</dt><dd className="font-semibold">{site.address}</dd>{site.mapUrl && <dd className="mt-1"><More href={site.mapUrl}>Open in Google Maps</More></dd>}</div>}
           </dl>
         </div>

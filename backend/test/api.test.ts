@@ -111,3 +111,14 @@ test('changing a password signs out other devices', async () => {
   assert.equal((await call('GET', '/api/admin/me', undefined, other)).status, 401)
   assert.equal((await call('GET', '/api/admin/me', undefined, editor)).status, 200, 'this device stays signed in')
 })
+
+test('a mission takes Instagram and YouTube links, and refuses anything the website cannot play', async () => {
+  const k = (await content()).campaigns[0]
+  const save = (url: string) => call('POST', '/api/admin/entries/campaigns', { data: { name: 'Test', headline: 'Test', summary: 'Test', status: 'past', videos: [{ url, title: 'A video' }] } }, editor)
+  assert.equal(k.videos.length, 2)
+  for (const url of ['https://www.instagram.com/reel/DhX0EcSuSVV/?igsh=abc', 'https://www.instagram.com/some.name/p/DgHwg8-hSCj/', 'https://youtu.be/mUQEdfy5_Mk?si=x', 'https://www.youtube.com/shorts/mUQEdfy5_Mk', 'https://m.youtube.com/watch?app=desktop&v=mUQEdfy5_Mk']) {
+    const r = await save(url); assert.equal(r.status < 300, true, url)
+    await call('DELETE', `/api/admin/entries/campaigns/${r.body.id}`, undefined, editor)
+  }
+  for (const url of ['https://www.instagram.com/aigiri_foundation/', 'https://www.youtube.com/@channel', 'https://example.org/video', 'javascript:alert(1)//youtu.be/mUQEdfy5_Mk', '']) assert.equal((await save(url)).status, 400, url || 'empty')
+})

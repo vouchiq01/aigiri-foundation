@@ -5,6 +5,7 @@ export interface Campaign extends Entry, Photo {
   name: string; headline: string; summary: string; status: 'active' | 'paused' | 'completed' | 'past'
   age: string; condition: string; treatment: string; place: string; goal: number | null; raised: number | null; raisedAsOf: string; onlineDonors: number
   story: string; updates: { date: string; title: string; text: string; image: string }[]; documents: { label: string; file: string }[]
+  videos?: { url: string; title: string; cover: string }[]
 }
 export interface Programme extends Entry, Photo { title: string; summary: string; focus: string; body: string; initiatives: string[]; quote: string; photos: Photo[]; ctaLabel: string; ctaLink: string }
 export interface SocialPost { id: string; provider: 'instagram' | 'youtube'; externalId: string; kind: string; caption: string; permalink: string; thumb: string; publishedAt: string }

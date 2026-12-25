@@ -3,6 +3,7 @@ import { Bold, ChevronDown, ChevronUp, FileText, GripVertical, Heading2, ImagePl
 import NextImage from 'next/image'
 import { useId, useRef, useState } from 'react'
 import { Rich } from '@/components/site/ui'
+import { video } from '@/lib/video'
 import { btn, emptyFor, iconBtn, type Field } from './kit'
 import { MediaPicker } from './Media'
 
@@ -28,11 +29,18 @@ export function Input({ f, value, onChange, errors, path }: P) {
     case 'select': control = <select {...common} value={value ?? ''} onChange={(e) => onChange(e.target.value)}>{f.options!.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select>; break
     case 'date': control = <input type="date" {...common} value={value ?? ''} onChange={(e) => onChange(e.target.value)} />; break
     case 'color': control = <div className="flex gap-3"><input type="color" value={value || '#000000'} onChange={(e) => onChange(e.target.value)} aria-label={`${f.label}: choose`} className="h-[3.1rem] w-20 rounded-lg" /><input {...common} value={value ?? ''} onChange={(e) => onChange(e.target.value)} /></div>; break
-    case 'link': control = <><input {...common} value={value ?? ''} onChange={(e) => onChange(e.target.value)} list={id + 'l'} placeholder="Choose a page or paste a link" /><datalist id={id + 'l'}>{PAGES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</datalist></>; break
+    case 'link': control = <><input {...common} value={value ?? ''} onChange={(e) => onChange(e.target.value)} list={id + 'l'} placeholder={f.video ? 'https://www.instagram.com/reel/…' : 'Choose a page or paste a link'} /><datalist id={id + 'l'}>{!f.video && PAGES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</datalist>{f.video && value && <VideoFound url={value} />}</>; break
     case 'image': case 'file': control = <FileInput f={f} value={value} onChange={onChange} id={id} described={described} />; break
     default: control = <input type={f.type === 'email' ? 'email' : 'text'} {...common} value={value ?? ''} onChange={(e) => onChange(e.target.value)} />
   }
   return <div><label htmlFor={id} className="mb-1 block font-semibold">{f.label}{f.required && <span className="font-normal text-soft"> (needed)</span>}</label>{control}{note}</div>
+}
+
+/** Says at once whether the website can play the pasted link. */
+function VideoFound({ url }: { url: string }) {
+  const v = video(url)
+  if (!v) return <p className="mt-1 text-base text-[#9b2c1f]">This is not the link of one video yet. Open the reel or video, press Share, then Copy link.</p>
+  return <p className="mt-2 flex items-center gap-3 text-base">{v.thumb && <NextImage src={v.thumb} alt="" width={96} height={72} className="rounded-md" />}<span>{v.provider === 'youtube' ? 'YouTube video found.' : 'Instagram post found.'} <a className="link" href={v.href} target="_blank" rel="noreferrer">Open it</a></span></p>
 }
 
 function FileInput({ f, value, onChange, id, described }: { f: Field; value: string; onChange: (v: string) => void; id: string; described?: string }) {

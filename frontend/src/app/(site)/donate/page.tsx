@@ -20,12 +20,12 @@ export default async function Donate() {
           </div>
         </div>
       </section>
-      <div className="wrap band grid gap-14 lg:grid-cols-2 lg:gap-20">
+      <div className="tone tone-cream wrap band grid gap-14 lg:grid-cols-2 lg:gap-20">
         <div className="space-y-12">
           {bank.every(([, v]) => v) && <section><h2 className="h-md">Bank transfer</h2><dl className="mt-4 border-t border-line">{bank.map(([k, v]) => <div key={k} className="flex gap-4 border-b border-line py-3"><dt className="w-36 shrink-0 text-soft">{k}</dt><dd className="font-semibold break-all">{v}</dd></div>)}</dl></section>}
           {c.faqs.length > 0 && <section><h2 className="h-md mb-4">Questions people ask</h2><div className="border-t border-line">{c.faqs.map((f) => <details key={f.id} className="group border-b border-line"><summary className="flex list-none items-center justify-between gap-4 py-4 pt-5 text-xl font-semibold [&::-webkit-details-marker]:hidden">{f.question}<span aria-hidden className="text-2xl leading-none text-ribbon transition-transform group-open:rotate-45">+</span></summary><p className="pb-6 text-soft">{f.answer}</p></details>)}</div></section>}
         </div>
-        <section className="space-y-4 self-start rounded-3xl bg-mist p-7 sm:p-9"><h2 className="h-md">Good to know</h2>{[d.taxNote, d.refundNote, d.foreignNote].filter(Boolean).map((t) => <p key={t}>{t}</p>)}</section>
+        <section className="space-y-4 self-start rounded-3xl bg-white p-7 sm:p-9"><h2 className="h-md">Good to know</h2>{[d.taxNote, d.refundNote, d.foreignNote].filter(Boolean).map((t) => <p key={t}>{t}</p>)}</section>
       </div>
     </>
   )

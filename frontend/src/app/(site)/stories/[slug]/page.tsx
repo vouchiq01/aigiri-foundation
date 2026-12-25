@@ -17,7 +17,7 @@ export async function generateMetadata(p: P): Promise<Metadata> { const s = awai
 export default async function Story(p: P) {
   const s = await find(p); if (!s) notFound()
   return (
-    <article className="wrap max-w-[860px] py-14 md:py-20">
+    <article className="tone tone-cream wrap max-w-[860px] py-14 md:py-20">
       <p className="font-semibold text-ribbon">{[day(s.date), s.time, s.place].filter(Boolean).join(', ')}</p>
       <h1 className="h-xl mt-3 !text-[clamp(2.3rem,4.6vw,3.9rem)]">{s.title}</h1>
       {s.summary && <p className="lead mt-5 text-soft">{s.summary}</p>}

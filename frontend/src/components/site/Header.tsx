@@ -4,9 +4,11 @@ import NextImage from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
+import type { Spotlight } from '@/lib/missions'
+import { MissionPill, MissionStrip } from './Mission'
 
 type L = { label: string; href: string; sub?: L[] }
-export function Header({ site, menu }: { site: Record<string, any>; menu: Record<string, any> }) {
+export function Header({ site, menu, mission }: { site: Record<string, any>; menu: Record<string, any>; mission: Spotlight | null }) {
   const path = usePathname()
   const dialog = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState(false)
@@ -25,32 +27,35 @@ export function Header({ site, menu }: { site: Record<string, any>; menu: Record
           </p>
         </div>
       )}
-      <header className="no-print sticky top-0 z-40 border-b border-line bg-white">
+      <header className="site-head no-print sticky top-0 z-40 border-b border-line bg-white">
         <div className="wrap flex h-[4.75rem] items-center gap-4">
-          <Link href="/" className="mr-auto flex items-center gap-3" aria-label={`${site.name}, home`}>
+          <Link href="/" className="mr-auto flex items-center gap-3">
             {site.logo && <NextImage src={site.logo} alt="" width={58} height={58} className="size-[3.6rem]" />}
             <span className="pt-1 leading-none">
               <b className="block text-[1.35rem] font-[680] tracking-tight" style={{ fontStretch: '92%' }}>{site.name}</b>
               {site.nameLocal && <span lang="kn" className="font-kannada mt-1 block text-[.95rem] leading-[1.35] text-soft">{site.nameLocal}</span>}
+              <span className="sr-only">, home</span>
             </span>
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
             {links.map((l) => (
               <div key={l.href + l.label} className="group relative">
-                <Link href={l.href} onClick={leave} aria-current={here(l.href)} className="flex items-center gap-1 rounded-md px-3 pt-2.5 pb-1.5 font-medium decoration-marigold decoration-[3px] underline-offset-8 hover:underline aria-[current=page]:underline">{l.label}{!!l.sub?.length && <ChevronDown className="-mt-0.5 size-4 transition-transform group-hover:rotate-180" aria-hidden />}</Link>
+                <Link href={l.href} onClick={leave} aria-current={here(l.href)} className="nav-link flex items-center gap-1 px-3 pt-2.5 pb-1.5 font-medium">{l.label}{!!l.sub?.length && <ChevronDown className="-mt-0.5 size-4 transition-transform group-hover:rotate-180" aria-hidden />}</Link>
                 {!!l.sub?.length && (
-                  <div className="invisible absolute top-full left-0 pt-3 opacity-0 transition-opacity duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <div className="invisible absolute top-full left-0 translate-y-2 pt-3 opacity-0 transition-all duration-200 group-focus-within:translate-y-0 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                     <ul className="min-w-64 rounded-xl bg-white p-2 shadow-[0_24px_50px_-18px_rgb(18_56_43/.4)] ring-1 ring-line">{l.sub.map((s) => <li key={s.href + s.label}><Link href={s.href} onClick={leave} className="block rounded-lg px-4 pt-2.5 pb-2 font-medium hover:bg-mist">{s.label}</Link></li>)}</ul>
                   </div>
                 )}
               </div>
             ))}
           </nav>
+          {mission && <MissionPill m={mission} />}
           <Link href={menu.donateLink || '/donate'} className="btn btn-give !min-h-11 !px-5 max-sm:hidden">{menu.donateLabel || 'Donate'}</Link>
           <button type="button" onClick={() => { dialog.current?.showModal(); setOpen(true) }} aria-expanded={open} aria-label="Open menu" className="grid size-11 place-items-center rounded-md hover:bg-mist xl:hidden"><Menu aria-hidden /></button>
         </div>
       </header>
-      <dialog ref={dialog} onClose={() => setOpen(false)} aria-label="Menu" className="on-dark m-0 h-dvh max-h-none w-full max-w-none bg-leaf text-white backdrop:bg-black/50 sm:ml-auto sm:max-w-md">
+      {mission && <MissionStrip m={mission} />}
+      <dialog ref={dialog} onClose={() => setOpen(false)} aria-label="Menu" className="drawer on-dark m-0 h-dvh max-h-none w-full max-w-none bg-leaf text-white backdrop:bg-black/50 sm:ml-auto sm:max-w-md">
         <div className="flex min-h-full flex-col px-6 py-5" onClick={(e) => { if ((e.target as Element).closest('a')) dialog.current?.close() }}>
           <button type="button" onClick={() => dialog.current?.close()} aria-label="Close menu" className="ml-auto grid size-11 place-items-center rounded-md hover:bg-white/10"><X aria-hidden /></button>
           <nav aria-label="Mobile" className="mt-2 flex flex-col">

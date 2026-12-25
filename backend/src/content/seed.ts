@@ -18,6 +18,10 @@ export const seedSingletons: Record<string, unknown> = {
       { text: 'Your birthday can be a blessing for a child', href: '/celebrate' }, { text: 'Scan, pay, done: giving takes less than a minute', href: '/donate' },
       { text: 'Government hospitals need blood. Join our donor list', href: '/blood-donors' }, { text: 'Know a child who needs treatment? Tell us', href: '/ask-for-help' },
     ],
+    missionButton: true, missionLabel: 'Help {name}', missionCard: true, missionTitle: 'Right now we are helping',
+    missionPopup: true, popupAfter: 8, popupTitle: '{name} is waiting for a new day',
+    togetherOn: true, togetherTitle: 'What if everyone gave a little?', togetherText: 'No one has to do this alone. For some it is the price of a cup of tea, for others a day’s lunch. Put together, it can give {name} the chance to see a new day.',
+    togetherAmounts: [{ value: 10 }, { value: 50 }, { value: 100 }, { value: 500 }], togetherPlace: 'Karnataka', togetherPopulation: 61_095_297,
     registrations: [
       { label: 'PAN', value: 'AAMTA5680J', note: '' },
       { label: '12AB (provisional registration)', value: 'AAMTA5680JE20261', note: 'Dated 19 August 2026. Valid for tax years 2026–27 to 2028–29.' },
@@ -164,7 +168,7 @@ export const seedEntries: Record<string, Seed[]> = {
       name: 'Chirasvi', headline: 'Chirasvi needs treatment for SMA Type 1', status: 'active',
       summary: 'Chirasvi is a baby girl with Spinal Muscular Atrophy Type 1, a rare genetic condition that weakens the muscles a child needs to move, swallow and breathe. Her treatment costs around ₹11 crore.',
       age: '4 months (December 2026)', condition: 'Spinal Muscular Atrophy, Type 1', treatment: 'Specialised SMA treatment', place: 'Karnataka',
-      image: I('chirasvi-visit'), imageAlt: 'Two women sitting on the floor of a home, talking closely, during the Save Chirasvi campaign', goal: 110000000, raisedBase: null, raisedAsOf: '',
+      image: I('chirasvi'), imageAlt: 'Baby Chirasvi, in a white cap, smiling in the arms of a woman in a blue sweater', videos: [{ url: 'https://www.youtube.com/watch?v=mUQEdfy5_Mk', title: 'A street collection for little Chirasvi', cover: '' }, { url: 'https://www.instagram.com/reel/DhX0EcSuSVV/', title: 'Chirasvi’s story, told by the foundation', cover: '' }], goal: 110000000, raisedBase: null, raisedAsOf: '',
       story: 'Spinal Muscular Atrophy (SMA) is a rare genetic disease. In Type 1, the most serious form, a baby’s muscles grow weaker from the first months of life. Treatment works best when it is given early.\n\nThe treatment Chirasvi needs costs around **₹11 crore**. No ordinary family can find that amount alone.\n\nWe met Chirasvi’s family in November 2026 and began the #SaveChirasvi campaign. Since then people across Karnataka have come forward: neighbours, students, shopkeepers and Kannada creators who collected on the streets and brought the money to us.\n\nIf you can give, please give. If you cannot, share her story with one person who might.',
       updates: [{ date: '2026-11-24', title: 'The #SaveChirasvi campaign begins', text: 'We visited the family and shared the first part of Chirasvi’s story.', image: '' }], documents: [] } },
     { slug: 'mokshagna', data: {
@@ -289,7 +293,7 @@ Payments are made through UPI, your bank or a recognised payment gateway over a 
 
 ## Cookies and other websites
 
-This website does not use advertising cookies. Videos are shown from YouTube, and links may lead to other websites such as Instagram. Their own privacy policies apply there.
+This website does not use advertising cookies. Videos are shown from YouTube and Instagram, which may set their own cookies, and links may lead to other websites. Their own privacy policies apply there.
 
 ## Asking us to delete your information
 

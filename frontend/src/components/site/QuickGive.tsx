@@ -9,7 +9,7 @@ export function QuickGive({ amounts, campaign = '', label = 'Donate' }: { amount
   const [v, setV] = useState(list[1]?.value ?? list[0]?.value ?? 1000)
   return (
     <>
-      <fieldset className="grid grid-cols-4 gap-2">
+      <fieldset className="grid grid-cols-4 gap-2 max-[359px]:gap-1.5 max-[359px]:text-[.95rem]">
         <legend className="sr-only">Choose an amount</legend>
         {list.map((a) => (
           <label key={a.value} className="grid min-h-12 cursor-pointer place-items-center rounded-lg bg-white pt-1 font-semibold ring-[1.5px] ring-line ring-inset has-checked:bg-leaf has-checked:text-white has-checked:ring-leaf has-focus-visible:outline-3">

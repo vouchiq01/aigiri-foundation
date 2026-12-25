@@ -458,6 +458,32 @@
   "youtube": "",
   "facebook": "",
   "tickerOn": true,
+  "missionButton": true,
+  "missionLabel": "Help {name}",
+  "missionCard": true,
+  "missionTitle": "Right now we are helping",
+  "missionPopup": true,
+  "popupAfter": 8,
+  "popupTitle": "{name} is waiting for a new day",
+  "togetherOn": true,
+  "togetherTitle": "What if everyone gave a little?",
+  "togetherText": "No one has to do this alone. For some it is the price of a cup of tea, for others a day’s lunch. Put together, it can give {name} the chance to see a new day.",
+  "togetherAmounts": [
+   {
+    "value": 10
+   },
+   {
+    "value": 50
+   },
+   {
+    "value": 100
+   },
+   {
+    "value": 500
+   }
+  ],
+  "togetherPlace": "Karnataka",
+  "togetherPopulation": 61095297,
   "noticeOn": true,
   "noticeText": "Chirasvi, a baby with SMA Type 1, needs treatment now.",
   "noticeLinkLabel": "Help her",
@@ -652,8 +678,8 @@
    "condition": "Spinal Muscular Atrophy, Type 1",
    "treatment": "Specialised SMA treatment",
    "place": "Karnataka",
-   "image": "/images/chirasvi-visit.webp",
-   "imageAlt": "Two women sitting on the floor of a home, talking closely, during the Save Chirasvi campaign",
+   "image": "/images/chirasvi.webp",
+   "imageAlt": "Baby Chirasvi, in a white cap, smiling in the arms of a woman in a blue sweater",
    "goal": 110000000,
    "raisedAsOf": "",
    "story": "Spinal Muscular Atrophy (SMA) is a rare genetic disease. In Type 1, the most serious form, a baby’s muscles grow weaker from the first months of life. Treatment works best when it is given early.\n\nThe treatment Chirasvi needs costs around **₹11 crore**. No ordinary family can find that amount alone.\n\nWe met Chirasvi’s family in November 2026 and began the #SaveChirasvi campaign. Since then people across Karnataka have come forward: neighbours, students, shopkeepers and Kannada creators who collected on the streets and brought the money to us.\n\nIf you can give, please give. If you cannot, share her story with one person who might.",
@@ -669,7 +695,19 @@
    "id": "c8ad004e-e74e-4b21-b067-feecdfc760c5",
    "slug": "chirasvi",
    "raised": null,
-   "onlineDonors": 0
+   "onlineDonors": 0,
+   "videos": [
+    {
+     "url": "https://www.youtube.com/watch?v=mUQEdfy5_Mk",
+     "title": "A street collection for little Chirasvi",
+     "cover": ""
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhX0EcSuSVV/",
+     "title": "Chirasvi’s story, told by the foundation",
+     "cover": ""
+    }
+   ]
   },
   {
    "name": "Mokshagna",
@@ -1299,7 +1337,7 @@
  "legal": [
   {
    "title": "Privacy policy",
-   "body": "Aigiri Foundation collects personal information only when you choose to give it: when you donate, send us a form, volunteer or join the blood donor list.\n\n## What we collect\n\n- Your name, phone number, email and address\n- Donation details, and your PAN if you ask for an 80G receipt\n- What you write to us, including details of a child who needs help\n\nGeneral browsing of this website is anonymous. We do not see or store your card, UPI PIN or bank password.\n\n## How we use it\n\n- To keep an accurate record of donations and send receipts\n- To reply to you and contact you about what you asked for\n- To check requests for medical help\n- To call blood donors when there is a need\n\nYour information is kept confidential and is used only by authorised people at the foundation. We do not sell, rent or lend it to anyone.\n\n## Payments\n\nPayments are made through UPI, your bank or a recognised payment gateway over a secure connection.\n\n## Cookies and other websites\n\nThis website does not use advertising cookies. Videos are shown from YouTube, and links may lead to other websites such as Instagram. Their own privacy policies apply there.\n\n## Asking us to delete your information\n\nWrite to us and we will delete information you have given within two working days, except donation records we must keep by law.\n\n## Contact\n\nQuestions about this policy: aigirifoundation.org@gmail.com",
+   "body": "Aigiri Foundation collects personal information only when you choose to give it: when you donate, send us a form, volunteer or join the blood donor list.\n\n## What we collect\n\n- Your name, phone number, email and address\n- Donation details, and your PAN if you ask for an 80G receipt\n- What you write to us, including details of a child who needs help\n\nGeneral browsing of this website is anonymous. We do not see or store your card, UPI PIN or bank password.\n\n## How we use it\n\n- To keep an accurate record of donations and send receipts\n- To reply to you and contact you about what you asked for\n- To check requests for medical help\n- To call blood donors when there is a need\n\nYour information is kept confidential and is used only by authorised people at the foundation. We do not sell, rent or lend it to anyone.\n\n## Payments\n\nPayments are made through UPI, your bank or a recognised payment gateway over a secure connection.\n\n## Cookies and other websites\n\nThis website does not use advertising cookies. Videos are shown from YouTube and Instagram, which may set their own cookies, and links may lead to other websites. Their own privacy policies apply there.\n\n## Asking us to delete your information\n\nWrite to us and we will delete information you have given within two working days, except donation records we must keep by law.\n\n## Contact\n\nQuestions about this policy: aigirifoundation.org@gmail.com",
    "id": "b1babeb2-1eb5-45ea-903f-5fa7884263de",
    "slug": "privacy"
   },

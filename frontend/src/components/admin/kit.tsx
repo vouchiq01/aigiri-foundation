@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { X } from 'lucide-react'
 import { ApiError, api } from '@/lib/client'
 
-export interface Field { key: string; label: string; type: string; help?: string; required?: boolean; options?: { value: string; label: string }[]; fields?: Field[]; itemLabel?: string; group?: string; default?: unknown }
+export interface Field { key: string; label: string; type: string; help?: string; required?: boolean; options?: { value: string; label: string }[]; fields?: Field[]; itemLabel?: string; video?: true; group?: string; default?: unknown }
 export interface Singleton { key: string; label: string; help: string; preview: string; section: string; ownerOnly?: boolean; fields: Field[] }
 export interface Collection { key: string; label: string; singular: string; help: string; preview: string; titleField: string; imageField?: string; fields: Field[] }
 export interface Schema { singletons: Singleton[]; collections: Collection[]; forms: Record<string, { label: string; fields: Field[] }> }

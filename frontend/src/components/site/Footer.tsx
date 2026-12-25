@@ -11,7 +11,7 @@ export function Footer({ c }: { c: Content }) {
   for (const l of menu.footer) { const k = l.group || 'Explore'; groups.set(k, [...(groups.get(k) ?? []), l]) }
   const contact = [[Phone, site.phone, site.phone && `tel:${site.phone.replace(/\s/g, '')}`], [Mail, site.email, `mailto:${site.email}`], [MapPin, site.address, site.mapUrl]] as const
   return (
-    <footer className="no-print border-t-4 border-ribbon bg-mist">
+    <footer className="no-print relative border-t-4 border-ribbon bg-mist">
       <div className="wrap grid gap-x-12 gap-y-12 pt-14 pb-12 lg:grid-cols-[1.35fr_2fr]">
         <div>
           <div className="flex items-center gap-4">
@@ -26,17 +26,17 @@ export function Footer({ c }: { c: Content }) {
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">
           {[...groups].map(([name, links]) => (
             <nav key={name} aria-label={name}><h2 className="text-[1.15rem] font-[680] text-leaf">{name}</h2>
-              <ul className="mt-3">{links.map((l) => <li key={l.href + l.label}><To href={l.href} className="block py-1.5 text-[1.0625rem] leading-snug underline-offset-4 hover:text-ribbon hover:underline">{l.label}</To></li>)}</ul></nav>
+              <ul className="mt-3">{links.map((l) => <li key={l.href + l.label}><To href={l.href} className="block py-1.5 text-[1.0625rem] max-sm:py-2.5 leading-snug underline-offset-4 hover:text-ribbon hover:underline">{l.label}</To></li>)}</ul></nav>
           ))}
         </div>
         <address className="grid gap-4 rounded-2xl bg-white p-5 not-italic ring-1 ring-line sm:grid-cols-3 sm:p-6 lg:col-span-2">
-          {contact.map(([Icon, text, href], i) => text && <p key={i} className="flex items-start gap-3 leading-snug"><Icon className="mt-0.5 size-5 shrink-0 text-ribbon" aria-hidden />{href ? <a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="min-w-0 font-medium break-words underline-offset-4 hover:underline">{text}</a> : <span>{text}</span>}</p>)}
+          {contact.map(([Icon, text, href], i) => text && <p key={i} className="flex items-start gap-3 leading-snug"><Icon className="mt-0.5 size-5 shrink-0 text-ribbon" aria-hidden />{href ? <a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="-my-2.5 min-w-0 py-2.5 font-medium break-words underline-offset-4 hover:underline">{text}</a> : <span>{text}</span>}</p>)}
         </address>
       </div>
       <div className="border-t border-leaf/12">
-        <div className="wrap flex flex-wrap gap-x-6 gap-y-2 py-5 pb-24 text-base text-soft sm:pr-24 sm:pb-5">
-          <p className="mr-auto">© {new Date().getFullYear()} {site.name}. {site.nameLocal && <span lang="kn" className="font-kannada">{site.nameLocal}</span>}</p>
-          {menu.legal.map((l: any) => <To key={l.href} href={l.href} className="hover:text-ink hover:underline">{l.label}</To>)}
+        <div className="wrap flex flex-wrap gap-x-6 gap-y-2 py-5 pb-24 max-sm:gap-y-0 text-base text-soft sm:pr-24 sm:pb-5">
+          <p className="mr-auto max-sm:w-full max-sm:pb-1">© {new Date().getFullYear()} {site.name}. {site.nameLocal && <span lang="kn" className="font-kannada">{site.nameLocal}</span>}</p>
+          {menu.legal.map((l: any) => <To key={l.href} href={l.href} className="hover:text-ink hover:underline max-sm:py-2.5">{l.label}</To>)}
         </div>
       </div>
     </footer>

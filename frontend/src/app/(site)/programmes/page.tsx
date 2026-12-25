@@ -13,13 +13,13 @@ export default async function Seva() {
   return (
     <>
       <PageTop title={pages.programmesTitle} intro={pages.programmesIntro} photos={pages.programmesPhotos} />
-      <nav aria-label="Areas of work" className="wrap pt-12"><ul className="flex flex-wrap gap-2">{programmes.map((p) => <li key={p.id}><a href={`#${p.slug}`} className="block rounded-lg px-4 pt-2.5 pb-1.5 font-medium ring-[1.5px] ring-line ring-inset hover:bg-mist hover:ring-leaf/50">{p.title}</a></li>)}</ul></nav>
+      <nav aria-label="Areas of work" className="wrap pb-12"><ul className="flex flex-wrap gap-2">{programmes.map((p) => <li key={p.id}><a href={`#${p.slug}`} className="block rounded-lg px-4 pt-2.5 pb-1.5 font-medium ring-[1.5px] ring-line ring-inset hover:bg-mist hover:ring-leaf/50">{p.title}</a></li>)}</ul></nav>
       {programmes.map((p, i) => (
-        <section key={p.id} id={p.slug} className={i % 2 ? 'bg-mist' : ''}>
+        <section key={p.id} id={p.slug} className={`tone ${['tone-lilac', 'tone-cream', 'tone-mist'][i % 3]}`}>
           <div className={`wrap band grid items-start gap-9 lg:gap-20 ${i % 2 ? 'lg:grid-cols-[1.15fr_1fr]' : 'lg:grid-cols-[1fr_1.15fr]'}`}>
             <Link href={`/programmes/${p.slug}`} tabIndex={-1} aria-hidden className={`w-full ${i % 2 ? 'lg:order-2' : ''}`}><Photo src={p.image} sizes="(min-width:1024px) 45vw, 100vw" maxH={38} className={i % 2 ? 'lg:ml-auto' : ''} /></Link>
             <div>
-              <h2 className="h-lg"><Link href={`/programmes/${p.slug}`} className="hover:text-ribbon">{p.title}</Link></h2>
+              <h2 className="h-lg"><Link href={`/programmes/${p.slug}`} className="-my-1.5 inline-block py-1.5 hover:text-ribbon">{p.title}</Link></h2>
               <p className="lead mt-4 max-w-[48ch] font-medium text-ribbon">{p.focus || p.summary}</p>
               {p.body && <p className="mt-4 max-w-[60ch]">{opening(p.body)}</p>}
               {p.initiatives.length > 0 && <ul className="mt-6 grid gap-x-8 border-t border-leaf/15 sm:grid-cols-2">{p.initiatives.slice(0, 6).map((x) => <li key={x} className="border-b border-leaf/15 py-2.5 leading-snug">{x}</li>)}</ul>}

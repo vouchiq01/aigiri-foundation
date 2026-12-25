@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from 'node:util'
 import type { Query } from '../db.js'
 import { singletons } from './schema.js'
-import { seedSingletons } from './seed.js'
+import { seedEntries, seedSingletons } from './seed.js'
 
 /**
  * Brings a website that already has content up to the current version of the code.
@@ -54,6 +54,23 @@ export async function upgradeContent(q: Query): Promise<boolean> {
       changed = true
     }
     await q("insert into _migrations (name) values ('content:missions')")
+  }
+  // Chirasvi's own photo and her first videos. Runs once, and leaves a photo or videos chosen by hand alone.
+  if (!(await q("select 1 from _migrations where name = 'content:mission-videos'")).length) {
+    const seed = seedEntries.campaigns.find((s) => s.slug === 'chirasvi')!.data as Record<string, any>
+    for (const e of await q("select id, collection, slug, data from entries where (collection = 'campaigns' and slug = 'chirasvi') or collection = 'legal'")) {
+      const data = structuredClone(e.data)
+      if (e.collection === 'legal') data.body = String(data.body ?? '').replace('Videos are shown from YouTube, and links may lead to other websites such as Instagram.', 'Videos are shown from YouTube and Instagram, which may set their own cookies, and links may lead to other websites.')
+      else {
+        if (data.image === '/images/chirasvi-visit.webp') { data.image = seed.image; data.imageAlt = seed.imageAlt }
+        if (!('videos' in data)) data.videos = seed.videos
+      }
+      if (isDeepStrictEqual(data, e.data)) continue
+      await keep(`entry:${e.id}`, e.data)
+      await q('update entries set data = $2, updated_at = now() where id = $1', [e.id, JSON.stringify(data)])
+      changed = true
+    }
+    await q("insert into _migrations (name) values ('content:mission-videos')")
   }
   return changed
 }

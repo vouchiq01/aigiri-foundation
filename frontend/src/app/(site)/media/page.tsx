@@ -11,8 +11,8 @@ export default async function Media() {
   return (
     <>
       <PageTop title={c.pages.mediaTitle} intro={c.pages.mediaIntro} photos={c.pages.mediaPhotos} />
-      {feed.length > 0 && <section className="wrap band border-b border-line"><h2 className="h-lg mb-10">Latest videos and posts</h2><Feed items={feed} /></section>}
-      <section className="wrap band"><h2 className="h-lg mb-8">Photos</h2><Albums items={c.gallery.map((g) => ({ ...g, r: ratio(c, g.image) }))} /></section>
+      {feed.length > 0 && <section className="tone tone-lilac wrap band"><h2 className="h-lg mb-10">Latest videos and posts</h2><Feed items={feed} /></section>}
+      <section className="tone tone-cream wrap band"><h2 className="h-lg mb-8">Photos</h2><Albums items={c.gallery.map((g) => ({ ...g, r: ratio(c, g.image) }))} /></section>
     </>
   )
 }

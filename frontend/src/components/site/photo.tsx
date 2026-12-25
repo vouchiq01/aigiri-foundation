@@ -13,16 +13,16 @@ const box = (r: number | null) => ({ '--r': r ?? 4 / 3 }) as React.CSSProperties
 const fit = (r: number | null) => (r ? '' : '!object-contain')
 
 /** One photo in its own shape. `maxH` (rem) keeps tall ones from filling the screen. `fold` (rem) is what else must fit on the screen with it. */
-export async function Photo({ src, alt = '', sizes, eager, maxH = 60, fold, className = '' }: { src?: string; alt?: string; sizes?: string; eager?: boolean; maxH?: number; fold?: number; className?: string }) {
+export async function Photo({ src, alt = '', sizes, eager, maxH = 60, fold, className = '', children }: { src?: string; alt?: string; sizes?: string; eager?: boolean; maxH?: number; fold?: number; className?: string; children?: React.ReactNode }) {
   if (!src) return null
   const r = ratio(await getContent(), src), tall = fold ? `min(${maxH}rem, max(17rem, 100svh - ${fold}rem))` : `${maxH}rem`
-  return <div className={`relative w-full overflow-hidden rounded-2xl bg-mist ${className}`} style={{ aspectRatio: r ?? 4 / 3, maxWidth: `calc(${tall} * ${(r ?? 4 / 3).toFixed(4)})` }}><Pic src={src} alt={alt} sizes={sizes} eager={eager} className={fit(r)} /></div>
+  return <div className={`photo relative w-full overflow-hidden rounded-2xl bg-mist ${className}`} style={{ aspectRatio: r ?? 4 / 3, maxWidth: `calc(${tall} * ${(r ?? 4 / 3).toFixed(4)})` }}><Pic src={src} alt={alt} sizes={sizes} eager={eager} className={fit(r)} />{children}</div>
 }
 /** Several photos at one height, all of them whole. */
 export async function PhotoRow({ photos, eager, sizes = '(min-width:1024px) 40vw, 80vw', className = '' }: { photos: Shot[]; eager?: boolean; sizes?: string; className?: string }) {
   const c = await getContent(), list = photos.filter((p) => p.image)
   if (!list.length) return null
-  return <div className={`photo-row ${list.length > 1 ? 'many' : ''} ${className}`}>{list.map((p, i) => { const r = ratio(c, p.image); return <div key={i} style={box(r)} className="relative overflow-hidden rounded-2xl bg-mist"><Pic src={p.image} alt={p.imageAlt} sizes={sizes} eager={eager} className={fit(r)} /></div> })}</div>
+  return <div className={`photo-row ${list.length > 1 ? 'many' : ''} ${className}`}>{list.map((p, i) => { const r = ratio(c, p.image); return <div key={i} style={box(r)} className="photo relative overflow-hidden rounded-2xl bg-mist"><Pic src={p.image} alt={p.imageAlt} sizes={sizes} eager={eager} className={fit(r)} /></div> })}</div>
 }
 
 /** The awareness ribbon from the foundation's logo, drawn as one long loop. */
@@ -35,7 +35,7 @@ const TONE = { leaf: 'bg-mist text-leaf', gold: 'bg-[color-mix(in_oklab,var(--ma
 export async function PageTop({ title, intro, photos = [], tone = 'leaf', children }: { title: string; intro?: string; photos?: Shot[]; tone?: keyof typeof TONE; children?: React.ReactNode }) {
   const c = await getContent(), list = (photos ?? []).filter((p) => p.image).slice(0, 4), wide = list.reduce((n, p) => n + (ratio(c, p.image) ?? 4 / 3), 0)
   const words = (row: boolean) => (
-    <div className={row ? 'grid text-ink gap-x-16 gap-y-5 lg:grid-cols-[1.05fr_1fr] lg:items-end' : 'self-center text-ink'}>
+    <div className={row ? 'enter grid text-ink gap-x-16 gap-y-5 lg:grid-cols-[1.05fr_1fr] lg:items-end' : 'enter self-center text-ink'}>
       <h1 className="h-xl max-w-[16ch] text-leaf">{title}</h1>
       <div>{intro && <p className={`lead max-w-[54ch] text-ink ${row ? '' : 'mt-5'}`}>{intro}</p>}{children && <div className="mt-6 flex flex-wrap gap-3">{children}</div>}</div>
     </div>
@@ -44,7 +44,7 @@ export async function PageTop({ title, intro, photos = [], tone = 'leaf', childr
   if (wide >= 2.6) return (
     <header>
       <div className={`relative isolate overflow-hidden ${TONE[tone]}`}>{art}<div className="wrap pt-12 pb-44 sm:pb-52 lg:pt-9 lg:pb-62">{words(true)}</div></div>
-      <div className="wrap rise relative -mt-34 sm:-mt-42 lg:-mt-52"><PhotoRow photos={list} eager /></div>
+      <div className="wrap rise relative -mt-34 pb-12 sm:-mt-42 lg:-mt-52"><PhotoRow photos={list} eager /></div>
     </header>
   )
   return (

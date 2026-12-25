@@ -20,11 +20,11 @@ export function Wall({ w, rows = 10, heading = true, className = '' }: { w: Wall
         <>
           <div role="group" aria-label="Show" className={`grid grid-cols-2 gap-1 rounded-lg bg-mist p-1 ${heading ? 'mt-5' : ''}`}>{([['top', 'Top supporters'], ['latest', 'Latest gifts']] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)} className="min-h-10 rounded-md pt-0.5 text-base font-semibold text-soft aria-pressed:bg-white aria-pressed:text-ink aria-pressed:shadow-sm">{l}</button>)}</div>
           {tab === 'top' ? (
-            <ol className="mt-2 divide-y divide-line">{w.top.slice(0, rows).map((d, i) => (
+            <ol className="swap mt-2 divide-y divide-line">{w.top.slice(0, rows).map((d, i) => (
               <li key={i} className="flex items-center gap-3.5 py-3"><span aria-hidden className={`grid size-9 shrink-0 place-items-center rounded-full pt-0.5 font-bold ${i < 3 ? 'bg-marigold text-[#1c1503]' : 'bg-mist'}`}>{i + 1}</span><span className="min-w-0 flex-1 leading-snug"><b className="block truncate">{who(d.name)}</b>{d.gifts > 1 && <span className="text-base text-soft">{d.gifts} gifts</span>}</span><b className="text-ribbon tabular-nums">{inr(d.amount, true)}</b></li>
             ))}</ol>
           ) : (
-            <ul className="mt-2 divide-y divide-line">{w.latest.slice(0, rows).map((d, i) => (
+            <ul className="swap mt-2 divide-y divide-line">{w.latest.slice(0, rows).map((d, i) => (
               <li key={i} className="flex items-start gap-3.5 py-3"><span className="min-w-0 flex-1 leading-snug"><b className="block truncate">{who(d.name)}</b>{giftFor(d) && <span className="block text-base text-soft">{giftFor(d)}</span>}{d.message && <span className="mt-1 block">{d.message}</span>}</span><b className="text-ribbon tabular-nums">{inr(d.amount, true)}</b></li>
             ))}</ul>
           )}

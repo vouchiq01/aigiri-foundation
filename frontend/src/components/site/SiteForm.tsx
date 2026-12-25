@@ -32,7 +32,7 @@ export function SiteForm({ type, fields, button, done }: { type: string; fields:
       {fields.map((f) => f.as === 'checks' ? (
         <fieldset key={f.name} className="sm:col-span-2">
           <legend className="mb-2 font-semibold">{f.label}</legend>
-          <div className="flex flex-wrap gap-2">{f.options!.map((o) => <label key={o} className="cursor-pointer rounded-lg px-4 pt-2.5 pb-1.5 ring-[1.5px] ring-line ring-inset has-checked:bg-leaf has-checked:text-white has-focus-visible:outline-3"><input type="checkbox" name={f.name} value={o} className="sr-only" />{o}</label>)}</div>
+          <div className="flex flex-wrap gap-2">{f.options!.map((o) => <label key={o} className="cursor-pointer rounded-lg bg-white px-4 pt-2.5 pb-1.5 ring-[1.5px] ring-leaf/25 ring-inset has-checked:bg-leaf has-checked:text-white has-focus-visible:outline-3"><input type="checkbox" name={f.name} value={o} className="sr-only" />{o}</label>)}</div>
         </fieldset>
       ) : f.as === 'select' ? (
         <Field key={f.name} as="select" name={f.name} label={f.label} optional={f.optional} error={err?.fields[f.name]} hint={f.hint} defaultValue="" className={f.half ? '' : 'sm:col-span-2'}><option value="" disabled>Choose</option>{f.options!.map((o) => <option key={o}>{o}</option>)}</Field>

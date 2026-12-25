@@ -33,12 +33,12 @@ export function Feed({ items }: { items: FeedItem[] }) {
       <ul className={`snap-row max-lg:-mx-5 max-lg:px-5 lg:grid lg:gap-x-5 lg:gap-y-10 lg:overflow-visible ${wide ? (items.length <= 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3') : 'lg:grid-cols-4'}`}>
         {items.map((it) => (
           <li key={it.id} className={wide ? 'max-lg:w-[84vw] max-lg:max-w-[26rem]' : 'max-lg:w-[68vw] max-lg:max-w-[19rem]'}>
-            {it.videoId ? <button type="button" onClick={() => setPlay(it)} className="group block w-full text-left" aria-label={`Play video: ${it.title}`}>{inner(it)}</button>
+            {it.videoId ? <button type="button" onClick={() => setPlay(it)} className="group block w-full text-left"><span className="sr-only">Play video: </span>{inner(it)}</button>
               : <a href={it.href} target="_blank" rel="noopener noreferrer" className="group block">{inner(it)}</a>}
           </li>
         ))}
       </ul>
-      <dialog ref={ref} onClose={() => setPlay(null)} onClick={(e) => { if (e.target === ref.current) ref.current?.close() }} aria-label="Video" className="on-dark m-auto w-[min(1100px,94vw)] max-w-none bg-transparent text-white backdrop:bg-black/85">
+      <dialog ref={ref} onClose={() => setPlay(null)} onClick={(e) => { if (e.target === ref.current) ref.current?.close() }} aria-label="Video" className="pop on-dark m-auto w-[min(1100px,94vw)] max-w-none bg-transparent text-white backdrop:bg-black/85">
         <button type="button" onClick={() => ref.current?.close()} aria-label="Close video" className="mb-2 ml-auto grid size-11 place-items-center rounded-md hover:bg-white/15"><X aria-hidden /></button>
         {play && <iframe className="aspect-video max-h-[80dvh] w-full rounded-xl bg-black" src={`https://www.youtube-nocookie.com/embed/${play.videoId}?autoplay=1&rel=0`} title={play.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />}
       </dialog>

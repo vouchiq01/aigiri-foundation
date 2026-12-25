@@ -10,7 +10,7 @@ const photos = process.env.SUPABASE_URL ? new URL(process.env.SUPABASE_URL).host
 const csp = [
   "default-src 'self'", `script-src 'self' 'unsafe-inline' https://checkout.razorpay.com${dev ? " 'unsafe-eval'" : ''}`, "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: https://${photos} https://i.ytimg.com https://*.razorpay.com`, `connect-src 'self' ${live} https://*.razorpay.com${dev ? ' ws:' : ''}`,
-  "frame-src https://www.youtube-nocookie.com https://*.razorpay.com", "frame-ancestors 'self'", "form-action 'self' https://*.razorpay.com", "base-uri 'self'", "object-src 'none'",
+  "frame-src https://www.youtube-nocookie.com https://www.instagram.com https://*.razorpay.com", "frame-ancestors 'self'", "form-action 'self' https://*.razorpay.com", "base-uri 'self'", "object-src 'none'",
 ].join('; ')
 
 const config: NextConfig = {

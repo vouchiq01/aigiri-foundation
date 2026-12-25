@@ -5,7 +5,10 @@ import { QuickGive } from '@/components/site/QuickGive'
 import { Share } from '@/components/site/Share'
 import { Photo } from '@/components/site/photo'
 import { More, Progress, Rich } from '@/components/site/ui'
-import { STATUS, WHERE } from '@/lib/missions'
+import { Together } from '@/components/site/Together'
+import { together } from '@/lib/together'
+import { Clip } from '@/components/site/Clip'
+import { clips, STATUS, WHERE } from '@/lib/missions'
 import { getContent } from '@/lib/content'
 import { day, inr, shareImage } from '@/lib/format'
 
@@ -21,15 +24,17 @@ export default async function Mission(p: P) {
   if (!k) notFound()
   const facts = [['Age', k.age], ['Condition', k.condition], ['Treatment', k.treatment], ['From', k.place]].filter(([, v]) => v)
   const share = `${k.headline}. ${k.goal ? `The treatment costs ${inr(k.goal)}. ` : ''}Please help, or pass this on.`
-  return (
-    <div className="wrap grid gap-x-16 gap-y-8 py-10 lg:grid-cols-[1.55fr_1fr] lg:grid-rows-[auto_1fr] lg:py-16">
+  const t = together(c, k), films = clips(k)
+  return (<>
+    <div className="tone tone-cream wrap grid gap-x-16 gap-y-8 py-10 lg:grid-cols-[1.55fr_1fr] lg:grid-rows-[auto_1fr] lg:py-16">
       <header>
         <p className="mb-3"><More href={`/missions#${WHERE[k.status]}`}>{STATUS[k.status]}</More></p>
         <h1 className="h-xl !text-[clamp(2.3rem,4.6vw,4rem)]">{k.headline}</h1>
-        <Photo src={k.image} alt={k.imageAlt} sizes="(min-width:1024px) 60vw, 100vw" eager className="mt-8" />
+        <Photo src={k.image} alt={k.imageAlt} sizes="(min-width:1024px) 60vw, 100vw" eager maxH={38} className="mt-8" />
       </header>
       <article className="max-lg:order-last lg:row-start-2">
         <Rich className="lead max-w-[62ch] lg:mt-2">{k.story || k.summary}</Rich>
+        {films.length > 0 && <section id="videos" className="mt-12 scroll-mt-32"><h2 className="h-md">Videos</h2><ul className="mt-5 grid items-start gap-6 sm:grid-cols-2">{films.map((f, i) => <li key={i} className={f.v.tall ? '' : 'sm:col-span-2'}><Clip {...f} /></li>)}</ul></section>}
         {k.documents.length > 0 && <section className="mt-12"><h2 className="h-md">Medical papers</h2><ul className="mt-4 space-y-2">{k.documents.filter((d) => d.file).map((d, i) => <li key={i}><a href={d.file} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2"><FileText className="size-5" aria-hidden />{d.label}</a></li>)}</ul></section>}
         {k.updates.length > 0 && (
           <section className="mt-14"><h2 className="h-md">Updates</h2>
@@ -39,7 +44,7 @@ export default async function Mission(p: P) {
         )}
       </article>
       <aside className="lg:sticky lg:top-28 lg:row-span-2 lg:self-start">
-        <div className="rounded-3xl bg-mist p-6 sm:p-8">
+        <div className="rounded-3xl bg-white p-6 sm:p-8">
           <Progress c={k} />
           {k.raised != null && (k.raisedAsOf || k.onlineDonors > 0) && <p className="mt-2 text-base text-soft">{k.onlineDonors > 0 && `${k.onlineDonors} ${k.onlineDonors === 1 ? 'person has' : 'people have'} given on this website. `}{k.raisedAsOf && `As of ${day(k.raisedAsOf)}.`}</p>}
           {k.status === 'active' ? <div className="mt-6"><QuickGive amounts={c.donate.amounts} campaign={k.slug} label={`Donate for ${k.name}`} /></div> : <p className="mt-5 font-medium">This mission is not collecting donations now.</p>}
@@ -48,5 +53,6 @@ export default async function Mission(p: P) {
         <div className="mt-4"><Share path={`/missions/${k.slug}`} text={share} /></div>
       </aside>
     </div>
-  )
+    {t && <Together t={t} />}
+  </>)
 }

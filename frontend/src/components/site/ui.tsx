@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Markdown from 'react-markdown'
 import { inr } from '@/lib/format'
 import type { Campaign } from '@/lib/types'
+import { CountUp, Fill } from './Motion'
 
 /** Fills its (relative, sized) parent. Renders nothing when no photo is set, so an empty field never breaks a page. */
 export function Pic({ src, alt = '', sizes = '100vw', className = '', eager = false }: { src?: string; alt?: string; sizes?: string; className?: string; eager?: boolean }) {
@@ -34,9 +35,9 @@ export function Progress({ c, dark = false }: { c: Campaign; dark?: boolean }) {
   const pct = Math.min(100, (c.raised / c.goal) * 100)
   return (
     <div>
-      <p className={soft}><b className={`h-md font-[650] ${dark ? 'text-white' : 'text-ink'}`} style={{ fontStretch: '88%' }}>{inr(c.raised)}</b> raised of {inr(c.goal)}</p>
+      <p className={soft}><b className={`h-md font-[650] ${dark ? 'text-white' : 'text-ink'}`} style={{ fontStretch: '88%' }}><CountUp text={inr(c.raised)} /></b> raised of {inr(c.goal)}</p>
       <div className={`mt-2 h-2.5 overflow-hidden rounded-full ${dark ? 'bg-white/20' : 'bg-line'}`} role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} aria-label={`${pct < 1 ? 'Less than 1' : Math.round(pct)} percent of the goal raised`}>
-        <div className="h-full rounded-full bg-marigold" style={{ width: `${Math.max(pct, 1.5)}%` }} />
+        <Fill pct={pct} />
       </div>
     </div>
   )

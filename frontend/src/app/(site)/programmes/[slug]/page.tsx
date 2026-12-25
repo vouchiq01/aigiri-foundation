@@ -19,7 +19,7 @@ export default async function Programme({ params }: P) {
   return (
     <>
       <PageTop title={p.title} intro={p.focus || p.summary} photos={[{ image: p.image, imageAlt: p.imageAlt }]} tone={(['leaf', 'gold', 'ribbon'] as const)[i % 3]} />
-      <div className="wrap band grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+      <div className="tone tone-lilac wrap band grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
         <div>{p.body && <Rich className="lead max-w-[60ch]">{p.body}</Rich>}
           {p.quote && <blockquote className="mt-10 max-w-[34ch] text-[1.6rem] leading-snug font-[580] text-ribbon" style={{ fontStretch: '90%' }}>&ldquo;{p.quote}&rdquo;</blockquote>}
         </div>
@@ -28,8 +28,8 @@ export default async function Programme({ params }: P) {
           {p.ctaLabel && p.ctaLink && <To href={p.ctaLink} className="btn btn-give mt-10">{p.ctaLabel}</To>}
         </div>
       </div>
-      {p.photos.length > 0 && <div className="wrap pb-20">{p.photos.length === 1 ? <Photo src={p.photos[0].image} alt={p.photos[0].imageAlt} maxH={36} /> : <PhotoRow photos={p.photos} />}</div>}
-      {next && next !== p && <div className="border-t border-line"><div className="wrap flex flex-wrap items-baseline justify-between gap-4 py-10"><p className="text-soft">Next</p><More href={`/programmes/${next.slug}`} className="h-md">{next.title}</More></div></div>}
+      {p.photos.length > 0 && <div className="tone tone-cream wrap band">{p.photos.length === 1 ? <Photo src={p.photos[0].image} alt={p.photos[0].imageAlt} maxH={36} /> : <PhotoRow photos={p.photos} />}</div>}
+      {next && next !== p && <div className="tone tone-mist"><div className="wrap flex flex-wrap items-baseline justify-between gap-4 py-10"><p className="text-soft">Next</p><More href={`/programmes/${next.slug}`} className="h-md">{next.title}</More></div></div>}
     </>
   )
 }

@@ -17,6 +17,9 @@
   fieldset { min-width: 0; } /* browsers otherwise refuse to shrink it on phones */
   :root { --leaf: #12382b; --marigold: #f5a524; --ribbon: #51318f; --mist: #eef4ea; }
   html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  /* Laptops: everything one step smaller, so a whole section fits on the screen. Large monitors keep the full size. */
+  @media (min-width: 1024px) { html { font-size: 90%; } }
+  @media (min-width: 1700px) and (min-height: 900px) { html { font-size: 100%; } }
   body { @apply bg-white text-ink font-sans antialiased; font-size: 1.125rem; line-height: 1.6; overflow-x: clip; }
   h1, h2, h3 { font-stretch: 88%; font-weight: 650; letter-spacing: -0.012em; line-height: 1.06; text-wrap: balance; }
   p { text-wrap: pretty; }
@@ -32,8 +35,8 @@
 @layer components {
   .wrap { width: min(1240px, 100% - 2.5rem); margin-inline: auto; }
   .band { padding-block: clamp(3.5rem, 7vw, 6rem); }
-  .h-xl { font-size: clamp(2.6rem, 5.6vw, 4.75rem); }
-  .h-lg { font-size: clamp(2.1rem, 4vw, 3.4rem); }
+  .h-xl { font-size: clamp(2.6rem, min(5.6vw, 9vh), 4.75rem); }
+  .h-lg { font-size: clamp(2.1rem, min(4vw, 7vh), 3.4rem); }
   .h-md { font-size: clamp(1.5rem, 2.2vw, 2rem); }
   .lead { font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.55; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3.25rem; padding: .7rem 1.6rem .55rem; border-radius: .6rem; font-weight: 650; line-height: 1.2; text-align: center; transition: background-color .18s, color .18s, transform .18s; }

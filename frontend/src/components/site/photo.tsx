@@ -12,11 +12,11 @@ const box = (r: number | null) => ({ '--r': r ?? 4 / 3 }) as React.CSSProperties
 /** Without a known size the whole photo is fitted inside instead, so nothing is ever cut. */
 const fit = (r: number | null) => (r ? '' : '!object-contain')
 
-/** One photo in its own shape. `maxH` (rem) keeps tall ones from filling the screen. */
-export async function Photo({ src, alt = '', sizes, eager, maxH, className = '' }: { src?: string; alt?: string; sizes?: string; eager?: boolean; maxH?: number; className?: string }) {
+/** One photo in its own shape. `maxH` (rem) keeps tall ones from filling the screen. `fold` (rem) is what else must fit on the screen with it. */
+export async function Photo({ src, alt = '', sizes, eager, maxH = 60, fold, className = '' }: { src?: string; alt?: string; sizes?: string; eager?: boolean; maxH?: number; fold?: number; className?: string }) {
   if (!src) return null
-  const r = ratio(await getContent(), src)
-  return <div className={`relative w-full overflow-hidden rounded-2xl bg-mist ${className}`} style={{ aspectRatio: r ?? 4 / 3, maxWidth: maxH ? `${(maxH * (r ?? 4 / 3)).toFixed(2)}rem` : undefined }}><Pic src={src} alt={alt} sizes={sizes} eager={eager} className={fit(r)} /></div>
+  const r = ratio(await getContent(), src), tall = fold ? `min(${maxH}rem, max(17rem, 100svh - ${fold}rem))` : `${maxH}rem`
+  return <div className={`relative w-full overflow-hidden rounded-2xl bg-mist ${className}`} style={{ aspectRatio: r ?? 4 / 3, maxWidth: `calc(${tall} * ${(r ?? 4 / 3).toFixed(4)})` }}><Pic src={src} alt={alt} sizes={sizes} eager={eager} className={fit(r)} /></div>
 }
 /** Several photos at one height, all of them whole. */
 export async function PhotoRow({ photos, eager, sizes = '(min-width:1024px) 40vw, 80vw', className = '' }: { photos: Shot[]; eager?: boolean; sizes?: string; className?: string }) {
@@ -43,14 +43,14 @@ export async function PageTop({ title, intro, photos = [], tone = 'leaf', childr
   const art = <Ribbon className="pointer-events-none absolute inset-0 -z-10 size-full opacity-[.13]" />
   if (wide >= 2.6) return (
     <header>
-      <div className={`relative isolate overflow-hidden ${TONE[tone]}`}>{art}<div className="wrap pt-12 pb-44 sm:pb-52 md:pt-16 lg:pb-64">{words(true)}</div></div>
+      <div className={`relative isolate overflow-hidden ${TONE[tone]}`}>{art}<div className="wrap pt-12 pb-44 sm:pb-52 lg:pt-9 lg:pb-62">{words(true)}</div></div>
       <div className="wrap rise relative -mt-34 sm:-mt-42 lg:-mt-52"><PhotoRow photos={list} eager /></div>
     </header>
   )
   return (
     <header className={`relative isolate overflow-hidden ${TONE[tone]}`}>{art}
-      <div className={`wrap grid gap-10 py-12 md:py-16 ${list.length ? 'lg:grid-cols-[1fr_1.15fr] lg:gap-16' : ''}`}>{words(!list.length)}
-        {list.length === 1 ? <Photo src={list[0].image} alt={list[0].imageAlt} eager maxH={32} sizes="(min-width:1024px) 52vw, 100vw" className="rise lg:justify-self-end" /> : list.length > 1 && <PhotoRow photos={list} eager className="rise self-center" />}
+      <div className={`wrap grid gap-10 py-12 ${list.length ? 'lg:grid-cols-[1fr_1.15fr] lg:gap-16' : ''}`}>{words(!list.length)}
+        {list.length === 1 ? <Photo src={list[0].image} alt={list[0].imageAlt} eager maxH={32} fold={14} sizes="(min-width:1024px) 52vw, 100vw" className="rise lg:justify-self-end" /> : list.length > 1 && <PhotoRow photos={list} eager className="rise self-center" />}
       </div>
     </header>
   )

@@ -10,8 +10,8 @@ export default async function Home() {
     <>
       <section className="relative isolate overflow-hidden bg-mist">
         <Ribbon className="pointer-events-none absolute inset-0 -z-10 size-full text-ribbon opacity-[.13]" />
-        <div className="wrap grid gap-10 py-10 lg:min-h-[min(44rem,calc(100dvh-7.25rem))] lg:grid-cols-[1fr_1.02fr] lg:items-center lg:gap-14 lg:py-12">
-          <div className="lg:py-6">
+        <div className="wrap grid gap-10 py-10 lg:min-h-[min(44rem,calc(100dvh-7.25rem))] lg:grid-cols-[1fr_1.02fr] lg:items-center lg:gap-14 lg:py-8">
+          <div>
             <h1 className="h-xl max-w-[13.5ch] text-leaf">{h.heroTitle}</h1>
             <p className="lead mt-5 max-w-[44ch]">{h.heroText}</p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -19,10 +19,10 @@ export default async function Home() {
               {h.heroSecondaryLabel && <To href={h.heroSecondaryLink || '/programmes'} className="btn bg-white ring-[1.5px] ring-leaf/25 ring-inset hover:ring-leaf">{h.heroSecondaryLabel}</To>}
             </div>
           </div>
-          <div className="relative w-full max-w-[38rem] sm:pb-14 lg:justify-self-end">
-            <Photo src={h.heroImage} alt={h.heroImageAlt} sizes="(min-width:1024px) 48vw, 100vw" eager className="rise shadow-[0_30px_70px_-30px_rgb(18_56_43/.55)]" />
+          <div className="relative w-full sm:pb-8 lg:justify-self-end">
+            <Photo src={h.heroImage} alt={h.heroImageAlt} sizes="(min-width:1024px) 48vw, 100vw" eager maxH={37} fold={14.5} className="rise lg:ml-auto shadow-[0_30px_70px_-30px_rgb(18_56_43/.55)]" />
             {k && (
-              <div className="relative z-10 mx-3 -mt-8 rounded-2xl bg-white p-5 sm:absolute sm:bottom-0 sm:mx-0 sm:mt-0 sm:w-[21rem] shadow-[0_24px_50px_-20px_rgb(18_56_43/.5)] sm:left-8">
+              <div className="relative z-10 mx-3 -mt-8 rounded-2xl bg-white p-5 sm:absolute sm:bottom-0 sm:mx-0 sm:mt-0 sm:w-[21rem] shadow-[0_24px_50px_-20px_rgb(18_56_43/.5)] sm:left-8 lg:left-0">
                 <p className="font-semibold text-ribbon">Active mission: {k.name}</p>
                 <div className="mt-1"><Progress c={k} /></div>
                 <To href={`/donate?for=${k.slug}`} className="btn btn-leaf mt-3 !min-h-11 w-full">Give now</To>
